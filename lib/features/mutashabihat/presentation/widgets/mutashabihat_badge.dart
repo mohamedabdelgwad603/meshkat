@@ -11,6 +11,7 @@ import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/features/mutashabihat/presentation/cubit/mutashabihat_index_cubit.dart';
 import 'package:mishkat/features/mutashabihat/presentation/cubit/mutashabihat_index_state.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Small tag warning that an ayah has similar phrases, opening them when tapped.
 class MutashabihatBadge extends StatelessWidget {
@@ -39,7 +40,7 @@ class MutashabihatBadge extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.compare_arrows_rounded, size: 14.r, color: ColorsManager.secondryDark),
+                Icon(AppIcons.compare, size: 14.r, color: ColorsManager.secondryDark),
                 horizontalSpace(4.w),
                 CustomText(
                   text: TextManager.mutashabihatBadge,

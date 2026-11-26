@@ -10,6 +10,7 @@ import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/features/hifz/presentation/widgets/hifz_surah_picker_sheet.dart';
 import 'package:mishkat/features/mutashabihat/presentation/cubit/mutashabihat_browse_cubit.dart';
 import 'package:mishkat/features/mutashabihat/presentation/cubit/mutashabihat_browse_state.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Search box, surah filter, order switch and the result count of the browse list.
 class MutashabihatBrowseFilters extends StatelessWidget {
@@ -39,7 +40,7 @@ class MutashabihatBrowseFilters extends StatelessWidget {
             decoration: InputDecoration(
               hintText: TextManager.mutashabihatSearchHint.tr(context: context),
               hintStyle: getRegularStyle(context: context, fontSize: 15.sp, color: ColorsManager.grey),
-              prefixIcon: Icon(Icons.search_rounded, size: 20.r, color: ColorsManager.grey),
+              prefixIcon: Icon(AppIcons.search, size: 20.r, color: ColorsManager.grey),
               filled: true,
               fillColor: ColorsManager.surface,
               isDense: true,
@@ -59,7 +60,7 @@ class MutashabihatBrowseFilters extends StatelessWidget {
                   label: data.surah == null
                       ? TextManager.mutashabihatAllSurahs.tr(context: context)
                       : (isArabic ? data.surah!.shortName : data.surah!.englishName),
-                  icon: data.surah == null ? Icons.filter_list_rounded : Icons.close_rounded,
+                  icon: data.surah == null ? AppIcons.filter : AppIcons.close,
                   selected: data.surah != null,
                   onTap: () async {
                     if (data.surah != null) return cubit.filterBySurah(null);

@@ -6,6 +6,7 @@ import 'package:mishkat/core/utills/functions/localized_digits.dart';
 import 'package:mishkat/core/utills/functions/spacing.dart';
 import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Shows the installed version and the new version side by side with an arrow between them.
 class AppUpdateVersionsRow extends StatelessWidget {
@@ -25,7 +26,7 @@ class AppUpdateVersionsRow extends StatelessWidget {
         ),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 10.w),
-          child: Icon(Icons.arrow_forward_rounded, size: 20.r, color: ColorsManager.secondry),
+          child: Icon(AppIcons.forward, size: 20.r, color: ColorsManager.secondry),
         ),
         Expanded(
           child: _VersionCard(label: TextManager.updateNewVersion, version: latestVersion, highlighted: true),

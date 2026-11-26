@@ -1,0 +1,93 @@
+{
+  "_readme": "Fajr morning messages. Verses are copied verbatim from assets/quran/hafs_v18.json, the King Fahd Complex text the app's mushaf and Quran font use. Hadiths are limited to Sahih al-Bukhari and Sahih Muslim. Every entry has needs_review: true; verify the wording and the reference number, then set it to false. Entries still marked true are shown in the app.",
+  "dismiss_verse": "17:78",
+  "messages": [
+    {
+      "type": "verse",
+      "ayah": "17:78",
+      "text": "أَقِمِ ٱلصَّلَوٰةَ لِدُلُوكِ ٱلشَّمۡسِ إِلَىٰ غَسَقِ ٱلَّيۡلِ وَقُرۡءَانَ ٱلۡفَجۡرِۖ إِنَّ قُرۡءَانَ ٱلۡفَجۡرِ كَانَ مَشۡهُودٗا",
+      "source_ar": "سورة الإسراء (78)",
+      "source_en": "Surah Al-Isra (78)",
+      "text_source": "Tanzil quran-uthmani via api.alquran.cloud",
+      "needs_review": true
+    },
+    {
+      "type": "verse",
+      "ayah": "11:114",
+      "text": "وَأَقِمِ ٱلصَّلَوٰةَ طَرَفَيِ ٱلنَّهَارِ وَزُلَفٗا مِّنَ ٱلَّيۡلِۚ إِنَّ ٱلۡحَسَنَٰتِ يُذۡهِبۡنَ ٱلسَّيِّـَٔاتِۚ ذَٰلِكَ ذِكۡرَىٰ لِلذَّٰكِرِينَ",
+      "source_ar": "سورة هود (114)",
+      "source_en": "Surah Hud (114)",
+      "text_source": "Tanzil quran-uthmani via api.alquran.cloud",
+      "needs_review": true
+    },
+    {
+      "type": "verse",
+      "ayah": "20:130",
+      "text": "فَٱصۡبِرۡ عَلَىٰ مَا يَقُولُونَ وَسَبِّحۡ بِحَمۡدِ رَبِّكَ قَبۡلَ طُلُوعِ ٱلشَّمۡسِ وَقَبۡلَ غُرُوبِهَاۖ وَمِنۡ ءَانَآيِٕ ٱلَّيۡلِ فَسَبِّحۡ وَأَطۡرَافَ ٱلنَّهَارِ لَعَلَّكَ تَرۡضَىٰ",
+      "source_ar": "سورة طه (130)",
+      "source_en": "Surah Ta-Ha (130)",
+      "text_source": "Tanzil quran-uthmani via api.alquran.cloud",
+      "needs_review": true
+    },
+    {
+      "type": "verse",
+      "ayah": "50:39",
+      "text": "فَٱصۡبِرۡ عَلَىٰ مَا يَقُولُونَ وَسَبِّحۡ بِحَمۡدِ رَبِّكَ قَبۡلَ طُلُوعِ ٱلشَّمۡسِ وَقَبۡلَ ٱلۡغُرُوبِ",
+      "source_ar": "سورة ق (39)",
+      "source_en": "Surah Qaf (39)",
+      "text_source": "Tanzil quran-uthmani via api.alquran.cloud",
+      "needs_review": true
+    },
+    {
+      "type": "verse",
+      "ayah": "2:238",
+      "text": "حَٰفِظُواْ عَلَى ٱلصَّلَوَٰتِ وَٱلصَّلَوٰةِ ٱلۡوُسۡطَىٰ وَقُومُواْ لِلَّهِ قَٰنِتِينَ",
+      "source_ar": "سورة البقرة (238)",
+      "source_en": "Surah Al-Baqarah (238)",
+      "text_source": "Tanzil quran-uthmani via api.alquran.cloud",
+      "needs_review": true
+    },
+    {
+      "type": "hadith",
+      "text": "من صلّى الصبح فهو في ذمة الله",
+      "source_ar": "رواه مسلم (657)",
+      "source_en": "Narrated by Muslim (657)",
+      "needs_review": true
+    },
+    {
+      "type": "hadith",
+      "text": "من صلّى البردين دخل الجنة",
+      "source_ar": "متفق عليه: البخاري (574) ومسلم (635)",
+      "source_en": "Agreed upon: al-Bukhari (574) and Muslim (635)",
+      "needs_review": true
+    },
+    {
+      "type": "hadith",
+      "text": "ركعتا الفجر خيرٌ من الدنيا وما فيها",
+      "source_ar": "رواه مسلم (725)",
+      "source_en": "Narrated by Muslim (725)",
+      "needs_review": true
+    },
+    {
+      "type": "hadith",
+      "text": "من صلّى العشاء في جماعة فكأنما قام نصف الليل، ومن صلّى الصبح في جماعة فكأنما صلّى الليل كله",
+      "source_ar": "رواه مسلم (656)",
+      "source_en": "Narrated by Muslim (656)",
+      "needs_review": true
+    },
+    {
+      "type": "hadith",
+      "text": "لن يلج النار أحدٌ صلّى قبل طلوع الشمس وقبل غروبها",
+      "source_ar": "رواه مسلم (634)",
+      "source_en": "Narrated by Muslim (634)",
+      "needs_review": true
+    },
+    {
+      "type": "hadith",
+      "text": "ليس صلاةٌ أثقل على المنافقين من الفجر والعشاء، ولو يعلمون ما فيهما لأتوهما ولو حبوًا",
+      "source_ar": "متفق عليه: البخاري (657) ومسلم (651)",
+      "source_en": "Agreed upon: al-Bukhari (657) and Muslim (651)",
+      "needs_review": true
+    }
+  ]
+}

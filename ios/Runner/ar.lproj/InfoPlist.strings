@@ -1,0 +1,5 @@
+/* Shown when the app asks for location to calculate prayer times. */
+"NSLocationWhenInUseUsageDescription" = "يستخدم مِشكاة موقعك لحساب مواقيت الصلاة على جهازك فقط، ولا يُرسله إلى أي مكان.";
+
+/* Shown when the app asks to schedule the Fajr alarm on iOS 26 and later. */
+"NSAlarmKitUsageDescription" = "يستخدم مِشكاة المنبّه فقط لإيقاظك لصلاة الفجر في الوقت الذي تختاره.";

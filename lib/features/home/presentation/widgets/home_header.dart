@@ -10,6 +10,7 @@ import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/core/utills/widgets/islamic_star_painter.dart';
 import 'package:mishkat/core/utills/widgets/round_icon_button.dart';
 import 'package:mishkat/features/layout/presentation/cubit/layout_cubit.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Green header with geometric decoration, greeting, app name and search button.
 class HomeHeader extends StatelessWidget {
@@ -31,7 +32,8 @@ class HomeHeader extends StatelessWidget {
           PositionedDirectional(
             end: -60.w,
             top: -40.h,
-            child: IslamicStar(size: 220.r, color: ColorsManager.secondry, strokeWidth: 0.9, withRings: true, opacity: 0.18),
+            child: IslamicStar(
+                size: 220.r, color: ColorsManager.secondry, strokeWidth: 0.9, withRings: true, opacity: 0.18),
           ),
           PositionedDirectional(
             end: 150.w,
@@ -47,7 +49,7 @@ class HomeHeader extends StatelessWidget {
                 children: [
                   Expanded(child: _HeaderTitle()),
                   RoundIconButton(
-                    icon: Icons.search_rounded,
+                    icon: AppIcons.search,
                     semanticLabel: TextManager.searchQuran,
                     iconColor: ColorsManager.white,
                     backgroundColor: ColorsManager.whiteOverlay,

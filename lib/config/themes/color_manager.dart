@@ -44,6 +44,13 @@ class ColorsManager {
   static const Color instagramPurple = Color(0xFF962FBF);
   static const Color instagramBlue = Color(0xFF4F5BD5);
 
+  // Fajr dawn scene
+  static const Color nightSky = Color(0xFF061C15);
+  static const Color dawnGlow = Color(0xFFE8B45A);
+  static const Color mosqueSilhouette = Color(0xFF04140E);
+  static const Color windowLight = Color(0xFFF3CF7A);
+  static const Color starLight = Color(0xFFFFF6E0);
+
   // Translucent overlays
   static const Color whiteOverlay = Color(0x0FFFFFFF);
   static const Color whiteBorder = Color(0x24FFFFFF);

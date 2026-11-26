@@ -6,7 +6,12 @@ import 'package:mishkat/features/home/presentation/cubit/home_cubit.dart';
 import 'package:mishkat/features/home/presentation/widgets/continue_reading_card.dart';
 import 'package:mishkat/features/home/presentation/widgets/daily_ayah_section.dart';
 import 'package:mishkat/features/home/presentation/widgets/home_header.dart';
+import 'package:mishkat/features/home/presentation/widgets/home_section_title.dart';
+import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/features/home/presentation/widgets/quick_actions_row.dart';
+import 'package:mishkat/features/adhkar/presentation/widgets/adhkar_home_row.dart';
+import 'package:mishkat/features/calendar/presentation/widgets/today_date_home_card.dart';
+import 'package:mishkat/features/fajr_campaign/presentation/widgets/fajr_home_card.dart';
 import 'package:mishkat/features/mutashabihat/presentation/widgets/mutashabihat_home_card.dart';
 
 // Scrollable home layout with the card overlapping the green header.
@@ -35,11 +40,19 @@ class HomeBody extends StatelessWidget {
                     const ContinueReadingCard(),
                     verticalSpace(24.h),
                     const QuickActionsRow(),
-                    verticalSpace(20.h),
-                    const MutashabihatHomeCard(),
+                    verticalSpace(28.h),
+                    const HomeSectionTitle(title: TextManager.homeSectionToday),
+                    verticalSpace(12.h),
+                    const FajrHomeCard(),
+                    verticalSpace(12.h),
+                    const AdhkarHomeRow(),
+                    verticalSpace(12.h),
+                    const TodayDateHomeCard(),
                     verticalSpace(28.h),
                     const DailyAyahSection(),
-                    verticalSpace(24.h),
+                    verticalSpace(12.h),
+                    const MutashabihatHomeCard(),
+                    verticalSpace(28.h),
                   ],
                 ),
               ),

@@ -8,6 +8,7 @@ import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/features/tafsir/presentation/cubit/tafsir_cubit.dart';
 import 'package:mishkat/features/tafsir/presentation/cubit/tafsir_state.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Bottom bar with previous and next ayah buttons.
 class TafsirNavBar extends StatelessWidget {
@@ -42,7 +43,7 @@ class TafsirNavBar extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.arrow_back_ios_new_rounded, size: 14.r),
+                        Icon(AppIcons.backCaret, size: 14.r),
                         horizontalSpace(8.w),
                         CustomText(
                           text: TextManager.prevAyah,
@@ -69,7 +70,7 @@ class TafsirNavBar extends StatelessWidget {
                           style: getSemiBoldStyle(context: context, color: ColorsManager.white),
                         ),
                         horizontalSpace(8.w),
-                        Icon(Icons.arrow_forward_ios_rounded, size: 14.r, color: ColorsManager.white),
+                        Icon(AppIcons.chevron, size: 14.r, color: ColorsManager.white),
                       ],
                     ),
                   ),

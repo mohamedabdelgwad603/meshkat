@@ -12,6 +12,7 @@ import 'package:mishkat/features/hifz/presentation/cubit/hifz_test_state.dart';
 import 'package:mishkat/features/hifz/presentation/widgets/hifz_hidden_word.dart';
 import 'package:mishkat/features/hifz/presentation/widgets/hifz_test_actions.dart';
 import 'package:mishkat/features/mutashabihat/presentation/widgets/mutashabihat_badge.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // One ayah of the test: shown words, blanks for hidden ones, its rating and the reveal or rate buttons.
 class HifzTestAyahCard extends StatelessWidget {
@@ -97,7 +98,7 @@ class HifzTestAyahCard extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(memorized ? Icons.check_circle_rounded : Icons.refresh_rounded, size: 14.r, color: color),
+          Icon(memorized ? AppIcons.checkCircle : AppIcons.refresh, size: 14.r, color: color),
           horizontalSpace(4.w),
           CustomText(
             text: memorized ? TextManager.hifzMemorized : TextManager.hifzNeedsReview,

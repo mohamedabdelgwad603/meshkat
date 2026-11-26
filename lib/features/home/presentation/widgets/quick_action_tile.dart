@@ -29,8 +29,10 @@ class QuickActionTile extends StatelessWidget {
                 width: 60.r,
                 height: 60.r,
                 decoration: BoxDecoration(
-                  color: ColorsManager.primaryLight,
-                  borderRadius: BorderRadius.circular(20.r),
+                  color: ColorsManager.surface,
+                  borderRadius: BorderRadius.circular(18.r),
+                  border: Border.all(color: ColorsManager.goldBorder, width: 0.8),
+                  boxShadow: [BoxShadow(color: ColorsManager.shadow, blurRadius: 10.r, offset: Offset(0, 3.h))],
                 ),
                 child: Icon(icon, size: 26.r, color: ColorsManager.primary),
               ),

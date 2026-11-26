@@ -11,6 +11,7 @@ import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/core/utills/widgets/round_icon_button.dart';
 import 'package:mishkat/features/tafsir/presentation/cubit/tafsir_cubit.dart';
 import 'package:mishkat/features/tafsir/presentation/cubit/tafsir_state.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Tafsir top bar: back, title and share.
 class TafsirTopBar extends StatelessWidget {
@@ -25,7 +26,7 @@ class TafsirTopBar extends StatelessWidget {
       child: Row(
         children: [
           RoundIconButton(
-            icon: Icons.arrow_back_rounded,
+            icon: AppIcons.back,
             semanticLabel: TextManager.backAction,
             onPressed: () => context.pop(),
           ),
@@ -43,7 +44,7 @@ class TafsirTopBar extends StatelessWidget {
           ),
           Builder(
             builder: (buttonContext) => RoundIconButton(
-              icon: Icons.share_outlined,
+              icon: AppIcons.share,
               semanticLabel: TextManager.shareAction,
               onPressed: () => _share(buttonContext),
             ),

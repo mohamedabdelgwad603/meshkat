@@ -7,6 +7,7 @@ import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/app_logo.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/core/utills/widgets/islamic_star_painter.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Green banner with the faint star pattern, the logo and a "new update" badge.
 class AppUpdateHeader extends StatelessWidget {
@@ -69,7 +70,7 @@ class _UpdateBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.auto_awesome_rounded, size: 14.r, color: ColorsManager.secondry),
+          Icon(AppIcons.sparkle, size: 14.r, color: ColorsManager.secondry),
           horizontalSpace(6.w),
           CustomText(
             text: TextManager.updateBadge,

@@ -11,6 +11,7 @@ import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/core/utills/widgets/round_icon_button.dart';
 import 'package:mishkat/features/settings/presentation/widgets/credit_card.dart';
 import 'package:mishkat/features/settings/presentation/widgets/credits_version_text.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Logo header followed by one card per content source.
 class CreditsBody extends StatelessWidget {
@@ -28,7 +29,7 @@ class CreditsBody extends StatelessWidget {
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: RoundIconButton(
-                icon: Icons.arrow_back_rounded,
+                icon: AppIcons.back,
                 semanticLabel: TextManager.backAction,
                 onPressed: () => context.pop(),
               ),
@@ -62,6 +63,12 @@ class CreditsBody extends StatelessWidget {
             const CreditCard(title: TextManager.creditsFontsTitle, body: TextManager.creditsFontsBody),
             verticalSpace(12.h),
             const CreditCard(title: TextManager.creditsMutashabihatTitle, body: TextManager.creditsMutashabihatBody),
+            verticalSpace(12.h),
+            const CreditCard(title: TextManager.creditsPrayerTimesTitle, body: TextManager.creditsPrayerTimesBody),
+            verticalSpace(12.h),
+            const CreditCard(title: TextManager.creditsAdhkarTitle, body: TextManager.creditsAdhkarBody),
+            verticalSpace(12.h),
+            const CreditCard(title: TextManager.creditsCalendarTitle, body: TextManager.creditsCalendarBody),
             verticalSpace(20.h),
             const CreditsVersionText(),
           ],

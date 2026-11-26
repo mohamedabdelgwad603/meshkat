@@ -10,6 +10,7 @@ import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/features/hifz/presentation/cubit/hifz_setup_cubit.dart';
 import 'package:mishkat/features/hifz/presentation/cubit/hifz_setup_state.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Bottom bar with the start-session button and the self-test button.
 class HifzSetupActions extends StatelessWidget {
@@ -38,7 +39,7 @@ class HifzSetupActions extends StatelessWidget {
                     shape: const StadiumBorder(),
                     side: const BorderSide(color: ColorsManager.primary),
                   ),
-                  child: _buildLabel(context, Icons.quiz_outlined, TextManager.hifzTest, ColorsManager.primary),
+                  child: _buildLabel(context, AppIcons.exam, TextManager.hifzTest, ColorsManager.primary),
                 ),
               ),
               horizontalSpace(10.w),
@@ -50,7 +51,7 @@ class HifzSetupActions extends StatelessWidget {
                     minimumSize: Size(0, 52.h),
                     shape: const StadiumBorder(),
                   ),
-                  child: _buildLabel(context, Icons.play_arrow_rounded, TextManager.hifzStart, ColorsManager.white),
+                  child: _buildLabel(context, AppIcons.play, TextManager.hifzStart, ColorsManager.white),
                 ),
               ),
             ],

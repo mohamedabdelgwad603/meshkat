@@ -10,6 +10,7 @@ import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/core/utills/widgets/state_message_view.dart';
 import 'package:mishkat/features/player/data/models/reciter_model.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Opens a bottom sheet listing reciters and returns the one the user picks.
 Future<ReciterModel?> showReciterPicker(
@@ -83,9 +84,8 @@ class ReciterPickerSheet extends StatelessWidget {
                             translate: false,
                             style: getSemiBoldStyle(context: context, fontSize: 15.sp),
                           ),
-                          trailing: selected
-                              ? Icon(Icons.check_circle_rounded, color: ColorsManager.secondry, size: 22.r)
-                              : null,
+                          trailing:
+                              selected ? Icon(AppIcons.checkCircle, color: ColorsManager.secondry, size: 22.r) : null,
                         );
                       },
                     ),

@@ -14,6 +14,7 @@ import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/core/utills/widgets/round_icon_button.dart';
 import 'package:mishkat/features/bookmarks/data/models/bookmark_model.dart';
 import 'package:mishkat/features/bookmarks/presentation/cubit/bookmarks_cubit.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Card for one saved ayah that opens the reader and can be removed.
 class BookmarkTile extends StatelessWidget {
@@ -45,7 +46,7 @@ class BookmarkTile extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Icon(Icons.bookmark_rounded, size: 18.r, color: ColorsManager.secondry),
+                  Icon(AppIcons.bookmarkFilled, size: 18.r, color: ColorsManager.secondry),
                   horizontalSpace(6.w),
                   Expanded(
                     child: CustomText(
@@ -58,7 +59,7 @@ class BookmarkTile extends StatelessWidget {
                     ),
                   ),
                   RoundIconButton(
-                    icon: Icons.close_rounded,
+                    icon: AppIcons.close,
                     semanticLabel: TextManager.removeBookmark,
                     iconColor: ColorsManager.grey,
                     size: 40,

@@ -13,9 +13,11 @@ import 'package:mishkat/core/utills/functions/share_text.dart';
 import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/core/utills/widgets/round_icon_button.dart';
+import 'package:mishkat/features/fajr_campaign/presentation/widgets/fajr_pattern_card.dart';
 import 'package:mishkat/features/home/data/models/daily_ayah_model.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
-// Cream card with the ayah of the day and listen, tafsir and share actions.
+// Patterned cream card with the ayah of the day and listen, tafsir and share actions.
 class DailyAyahCard extends StatelessWidget {
   final DailyAyahModel ayah;
 
@@ -27,13 +29,8 @@ class DailyAyahCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isArabic = context.locale.languageCode == 'ar';
     final surahName = isArabic ? ayah.surahName : ayah.surahEnglishName;
-    return Container(
-      padding: EdgeInsets.fromLTRB(20.w, 22.h, 20.w, 12.h),
-      decoration: BoxDecoration(
-        color: ColorsManager.surface,
-        borderRadius: BorderRadius.circular(24.r),
-        border: Border.all(color: ColorsManager.greyLight),
-      ),
+    return FajrPatternCard(
+      padding: EdgeInsets.fromLTRB(18.w, 18.h, 18.w, 8.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -49,15 +46,15 @@ class DailyAyahCard extends StatelessWidget {
               textDirection: TextDirection.rtl,
               style: getRegularStyle(
                 context: context,
-                fontSize: 24.sp,
-                height: 2.1,
+                fontSize: 20.sp,
+                height: 1.9,
                 color: ColorsManager.primary,
                 fontFamily: FontManager.quran,
               ),
             ),
           ),
-          verticalSpace(14.h),
-          const Divider(height: 1, color: ColorsManager.track),
+          verticalSpace(10.h),
+          const Divider(height: 1, color: ColorsManager.divider),
           verticalSpace(6.h),
           Row(
             children: [
@@ -69,7 +66,7 @@ class DailyAyahCard extends StatelessWidget {
                 ),
               ),
               RoundIconButton(
-                icon: Icons.play_arrow_rounded,
+                icon: AppIcons.play,
                 semanticLabel: TextManager.listenAction,
                 onPressed: () => context.pushNamed(
                   PageName.player,
@@ -77,7 +74,7 @@ class DailyAyahCard extends StatelessWidget {
                 ),
               ),
               RoundIconButton(
-                icon: Icons.article_outlined,
+                icon: AppIcons.tafsir,
                 semanticLabel: TextManager.tafsirAction,
                 onPressed: () => context.pushNamed(
                   PageName.tafsir,
@@ -86,7 +83,7 @@ class DailyAyahCard extends StatelessWidget {
               ),
               Builder(
                 builder: (buttonContext) => RoundIconButton(
-                  icon: Icons.share_outlined,
+                  icon: AppIcons.share,
                   semanticLabel: TextManager.shareAction,
                   onPressed: () => _share(buttonContext, surahName),
                 ),

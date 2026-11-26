@@ -10,6 +10,7 @@ import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/core/utills/widgets/star_number_badge.dart';
 import 'package:mishkat/features/reader/data/models/mushaf_surah_model.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Opens a searchable list of surahs and returns the one the user picks.
 Future<MushafSurahModel?> showHifzSurahPicker(
@@ -77,7 +78,7 @@ class _HifzSurahPickerSheetState extends State<HifzSurahPickerSheet> {
                 decoration: InputDecoration(
                   hintText: TextManager.searchSurahHint.tr(context: context),
                   hintStyle: getRegularStyle(context: context, fontSize: 15.sp, color: ColorsManager.grey),
-                  prefixIcon: Icon(Icons.search_rounded, size: 20.r, color: ColorsManager.grey),
+                  prefixIcon: Icon(AppIcons.search, size: 20.r, color: ColorsManager.grey),
                   filled: true,
                   fillColor: ColorsManager.greyBackground,
                   isDense: true,
@@ -121,7 +122,7 @@ class _HifzSurahPickerSheetState extends State<HifzSurahPickerSheet> {
         args: [localizedDigits(context, surah.ayahCount)],
         style: getRegularStyle(context: context, fontSize: 12.sp, color: ColorsManager.grey),
       ),
-      trailing: isSelected ? Icon(Icons.check_rounded, size: 20.r, color: ColorsManager.secondry) : null,
+      trailing: isSelected ? Icon(AppIcons.check, size: 20.r, color: ColorsManager.secondry) : null,
     );
   }
 

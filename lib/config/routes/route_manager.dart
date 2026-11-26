@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:mishkat/config/routes/page_name.dart';
 import 'package:mishkat/config/routes/route_arguments.dart';
+import 'package:mishkat/features/adhkar/presentation/screens/adhkar_screen.dart';
+import 'package:mishkat/features/adhkar/presentation/screens/sleep_adhkar_screen.dart';
+import 'package:mishkat/features/calendar/presentation/screens/calendar_screen.dart';
+import 'package:mishkat/features/fajr_campaign/presentation/screens/fajr_alarm_screen.dart';
+import 'package:mishkat/features/fajr_campaign/presentation/screens/fajr_campaign_screen.dart';
+import 'package:mishkat/features/fajr_campaign/presentation/screens/fajr_notifications_screen.dart';
 import 'package:mishkat/features/hifz/data/requests_params/hifz_session_params.dart';
 import 'package:mishkat/features/hifz/presentation/screens/hifz_session_screen.dart';
 import 'package:mishkat/features/hifz/presentation/screens/hifz_setup_screen.dart';
@@ -10,6 +16,8 @@ import 'package:mishkat/features/mutashabihat/presentation/screens/mutashabih_ph
 import 'package:mishkat/features/mutashabihat/presentation/screens/mutashabihat_browse_screen.dart';
 import 'package:mishkat/features/mutashabihat/presentation/screens/mutashabihat_screen.dart';
 import 'package:mishkat/features/player/presentation/screens/player_screen.dart';
+import 'package:mishkat/features/prayer_times/presentation/screens/prayer_settings_screen.dart';
+import 'package:mishkat/features/prayer_times/presentation/screens/prayer_times_screen.dart';
 import 'package:mishkat/features/reader/presentation/screens/reader_screen.dart';
 import 'package:mishkat/features/settings/presentation/screens/credits_screen.dart';
 import 'package:mishkat/features/splash/presentation/screens/splash_screen.dart';
@@ -45,6 +53,22 @@ class RouteManager {
         return _getPageTransition(MutashabihatScreen(args: settings.arguments as MutashabihatArgs), settings);
       case PageName.mutashabihatBrowse:
         return _getPageTransition(const MutashabihatBrowseScreen(), settings);
+      case PageName.fajrCampaign:
+        return _getPageTransition(const FajrCampaignScreen(), settings);
+      case PageName.fajrNotifications:
+        return _getPageTransition(const FajrNotificationsScreen(), settings);
+      case PageName.fajrAlarm:
+        return _getPageTransition(FajrAlarmScreen(payload: settings.arguments as String?), settings, fromBottom: true);
+      case PageName.adhkar:
+        return _getPageTransition(const AdhkarScreen(), settings);
+      case PageName.sleepAdhkar:
+        return _getPageTransition(const SleepAdhkarScreen(), settings);
+      case PageName.calendar:
+        return _getPageTransition(const CalendarScreen(), settings);
+      case PageName.prayerTimes:
+        return _getPageTransition(const PrayerTimesScreen(), settings);
+      case PageName.prayerSettings:
+        return _getPageTransition(const PrayerSettingsScreen(), settings);
       case PageName.mutashabihPhrase:
         return _getPageTransition(MutashabihPhraseScreen(args: settings.arguments as MutashabihPhraseArgs), settings);
       default:

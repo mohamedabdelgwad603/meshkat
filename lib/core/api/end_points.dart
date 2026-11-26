@@ -39,6 +39,10 @@ class EndPoints {
   // Returns one ayah (global number or "surah:ayah") in the given edition.
   static String ayah(String reference, String edition) => '/ayah/$reference/$edition';
 
+  // Store pages shared in the Fajr campaign invitation.
+  static const String appStoreUrl = 'https://apps.apple.com/app/id6829432292';
+  static const String googlePlayUrl = 'https://play.google.com/store/apps/details?id=com.mishkat.mishkat';
+
   // Official social media pages of the app.
   static const String instagramPage = 'https://www.instagram.com/meshkat1244';
   static const String facebookPage = 'https://www.facebook.com/mshkat.874925';

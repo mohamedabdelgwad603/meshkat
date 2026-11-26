@@ -31,8 +31,8 @@ class ContinueReadingCard extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: ColorsManager.surface,
-          borderRadius: BorderRadius.circular(24.r),
-          border: Border.all(color: ColorsManager.greyLight),
+          borderRadius: BorderRadius.circular(22.r),
+          border: Border.all(color: ColorsManager.goldBorder, width: 0.8),
           boxShadow: [BoxShadow(color: ColorsManager.shadow, blurRadius: 32.r, offset: Offset(0, 12.h))],
         ),
         child: Padding(
@@ -79,7 +79,8 @@ class _LastReadContent extends StatelessWidget {
                     text: TextManager.surahName,
                     args: [isArabic ? lastRead.surahName : lastRead.surahEnglishName],
                     maxLines: 1,
-                    style: getBoldStyle(context: context, fontSize: 25.sp, fontFamily: FontManager.heading, height: 1.3),
+                    style:
+                        getBoldStyle(context: context, fontSize: 25.sp, fontFamily: FontManager.heading, height: 1.3),
                   ),
                   verticalSpace(2.h),
                   CustomText(

@@ -1,0 +1,5 @@
+/* Shown when the app asks for location to calculate prayer times. */
+"NSLocationWhenInUseUsageDescription" = "Mishkat uses your location only to calculate prayer times on your device. It is never sent anywhere.";
+
+/* Shown when the app asks to schedule the Fajr alarm on iOS 26 and later. */
+"NSAlarmKitUsageDescription" = "Mishkat uses alarms only to wake you for Fajr at the time you choose.";

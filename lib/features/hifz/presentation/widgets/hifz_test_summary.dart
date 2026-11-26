@@ -8,6 +8,7 @@ import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/features/hifz/presentation/cubit/hifz_test_cubit.dart';
 import 'package:mishkat/features/hifz/presentation/cubit/hifz_test_state.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Bottom bar with the running score and a button to start the test over.
 class HifzTestSummary extends StatelessWidget {
@@ -59,7 +60,7 @@ class HifzTestSummary extends StatelessWidget {
               shape: const StadiumBorder(),
               side: const BorderSide(color: ColorsManager.primary),
             ),
-            icon: Icon(Icons.replay_rounded, size: 18.r, color: ColorsManager.primary),
+            icon: Icon(AppIcons.restart, size: 18.r, color: ColorsManager.primary),
             label: CustomText(
               text: TextManager.hifzTestAgain,
               style: getSemiBoldStyle(context: context, fontSize: 13.sp, color: ColorsManager.primary),

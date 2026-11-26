@@ -4,6 +4,7 @@ import 'package:mishkat/config/themes/color_manager.dart';
 import 'package:mishkat/config/themes/text_styles.dart';
 import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Pill-shaped switch between the bookmarks and the reflection notebook.
 class SavedTabBar extends StatelessWidget {
@@ -28,8 +29,8 @@ class SavedTabBar extends StatelessWidget {
         labelStyle: getSemiBoldStyle(context: context, fontSize: 14.sp),
         unselectedLabelStyle: getMediumStyle(context: context, fontSize: 14.sp),
         tabs: const [
-          Tab(child: _TabLabel(icon: Icons.bookmark_rounded, text: TextManager.bookmarksTab)),
-          Tab(child: _TabLabel(icon: Icons.edit_note_rounded, text: TextManager.reflectionsTab)),
+          Tab(child: _TabLabel(icon: AppIcons.bookmarkFilled, text: TextManager.bookmarksTab)),
+          Tab(child: _TabLabel(icon: AppIcons.note, text: TextManager.reflectionsTab)),
         ],
       ),
     );

@@ -7,6 +7,7 @@ import 'package:mishkat/core/utills/functions/spacing.dart';
 import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/core/utills/widgets/round_icon_button.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Labeled number picker with minus and plus buttons limited to a range.
 class HifzStepper extends StatelessWidget {
@@ -40,7 +41,7 @@ class HifzStepper extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               RoundIconButton(
-                icon: Icons.remove_rounded,
+                icon: AppIcons.minus,
                 semanticLabel: TextManager.hifzPrevious,
                 size: 36,
                 iconSize: 18,
@@ -54,7 +55,7 @@ class HifzStepper extends StatelessWidget {
                 style: getBoldStyle(context: context, fontSize: 20.sp, color: ColorsManager.primary),
               ),
               RoundIconButton(
-                icon: Icons.add_rounded,
+                icon: AppIcons.plus,
                 semanticLabel: TextManager.hifzNext,
                 size: 36,
                 iconSize: 18,

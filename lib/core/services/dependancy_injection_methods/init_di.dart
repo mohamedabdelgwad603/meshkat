@@ -1,11 +1,15 @@
 import 'package:get_it/get_it.dart';
+import 'package:mishkat/core/services/dependancy_injection_methods/adhkar_di.dart';
+import 'package:mishkat/core/services/dependancy_injection_methods/calendar_di.dart';
 import 'package:mishkat/core/services/dependancy_injection_methods/app_update_di.dart';
 import 'package:mishkat/core/services/dependancy_injection_methods/bookmarks_di.dart';
 import 'package:mishkat/core/services/dependancy_injection_methods/core_di.dart';
+import 'package:mishkat/core/services/dependancy_injection_methods/fajr_campaign_di.dart';
 import 'package:mishkat/core/services/dependancy_injection_methods/hifz_di.dart';
 import 'package:mishkat/core/services/dependancy_injection_methods/home_di.dart';
 import 'package:mishkat/core/services/dependancy_injection_methods/mutashabihat_di.dart';
 import 'package:mishkat/core/services/dependancy_injection_methods/player_di.dart';
+import 'package:mishkat/core/services/dependancy_injection_methods/prayer_times_di.dart';
 import 'package:mishkat/core/services/dependancy_injection_methods/reader_di.dart';
 import 'package:mishkat/core/services/dependancy_injection_methods/reflections_di.dart';
 import 'package:mishkat/core/services/dependancy_injection_methods/reminders_di.dart';
@@ -32,4 +36,8 @@ Future<void> initDi() async {
   setupAppUpdateDi();
   setupHifzDi();
   setupMutashabihatDi();
+  setupPrayerTimesDi();
+  setupFajrCampaignDi();
+  setupAdhkarDi();
+  setupCalendarDi();
 }

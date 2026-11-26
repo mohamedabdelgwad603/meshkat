@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mishkat/config/themes/color_manager.dart';
 import 'package:mishkat/core/utills/text_manager.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Large gold circle that toggles playback and shows a spinner while buffering.
 class PlayPauseButton extends StatelessWidget {
@@ -37,7 +38,7 @@ class PlayPauseButton extends StatelessWidget {
                       child: const CircularProgressIndicator(strokeWidth: 3, color: ColorsManager.primary),
                     )
                   : Icon(
-                      isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                      isPlaying ? AppIcons.pause : AppIcons.play,
                       size: 38.r,
                       color: ColorsManager.primary,
                     ),

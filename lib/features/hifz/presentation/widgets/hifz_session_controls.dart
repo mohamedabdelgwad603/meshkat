@@ -6,6 +6,7 @@ import 'package:mishkat/core/utills/widgets/round_icon_button.dart';
 import 'package:mishkat/features/hifz/presentation/cubit/hifz_session_cubit.dart';
 import 'package:mishkat/features/hifz/presentation/cubit/hifz_session_state.dart';
 import 'package:mishkat/features/player/presentation/widgets/play_pause_button.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Restart, previous ayah, play or pause and next ayah buttons.
 class HifzSessionControls extends StatelessWidget {
@@ -22,13 +23,13 @@ class HifzSessionControls extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
         RoundIconButton(
-          icon: Icons.replay_rounded,
+          icon: AppIcons.restart,
           semanticLabel: TextManager.hifzRestart,
           iconColor: ColorsManager.mutedOnDark,
           onPressed: cubit.restart,
         ),
         RoundIconButton(
-          icon: Icons.skip_previous_rounded,
+          icon: AppIcons.skipPrevious,
           semanticLabel: TextManager.hifzPrevious,
           iconColor: ColorsManager.white,
           size: 52,
@@ -37,7 +38,7 @@ class HifzSessionControls extends StatelessWidget {
         ),
         PlayPauseButton(isPlaying: data.isPlaying, isBuffering: data.isBuffering, onPressed: cubit.togglePlay),
         RoundIconButton(
-          icon: Icons.skip_next_rounded,
+          icon: AppIcons.skipNext,
           semanticLabel: TextManager.hifzNext,
           iconColor: data.isLastAyah ? ColorsManager.darkLight : ColorsManager.white,
           size: 52,

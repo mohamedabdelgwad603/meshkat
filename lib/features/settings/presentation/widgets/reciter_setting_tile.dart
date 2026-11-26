@@ -6,6 +6,7 @@ import 'package:mishkat/features/player/presentation/widgets/reciter_picker_shee
 import 'package:mishkat/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:mishkat/features/settings/presentation/cubit/settings_state.dart';
 import 'package:mishkat/features/settings/presentation/widgets/settings_link_tile.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Row showing the default reciter that opens the reciter picker.
 class ReciterSettingTile extends StatelessWidget {
@@ -20,7 +21,7 @@ class ReciterSettingTile extends StatelessWidget {
       builder: (context, state) {
         final data = state is SettingsSuccess ? state.data : null;
         return SettingsLinkTile(
-          icon: Icons.record_voice_over_outlined,
+          icon: AppIcons.reciter,
           title: TextManager.defaultReciter,
           value: data?.reciter.displayName(isArabic),
           onTap: () async {

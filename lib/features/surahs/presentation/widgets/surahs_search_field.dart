@@ -5,6 +5,7 @@ import 'package:mishkat/config/themes/color_manager.dart';
 import 'package:mishkat/config/themes/text_styles.dart';
 import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/features/surahs/presentation/cubit/surahs_cubit.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Search box that filters surahs by name or number as the user types.
 class SurahsSearchField extends StatelessWidget {
@@ -28,7 +29,7 @@ class SurahsSearchField extends StatelessWidget {
       decoration: InputDecoration(
         hintText: TextManager.searchSurahHint.tr(context: context),
         hintStyle: getRegularStyle(context: context, fontSize: 15.sp, color: ColorsManager.grey),
-        prefixIcon: Icon(Icons.search_rounded, size: 20.r, color: ColorsManager.grey),
+        prefixIcon: Icon(AppIcons.search, size: 20.r, color: ColorsManager.grey),
         filled: true,
         fillColor: ColorsManager.surface,
         isDense: true,

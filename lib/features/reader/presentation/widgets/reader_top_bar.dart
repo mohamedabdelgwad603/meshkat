@@ -14,6 +14,7 @@ import 'package:mishkat/features/bookmarks/presentation/cubit/bookmarks_cubit.da
 import 'package:mishkat/features/bookmarks/presentation/cubit/bookmarks_state.dart';
 import 'package:mishkat/features/reader/presentation/cubit/reader_cubit.dart';
 import 'package:mishkat/features/reader/presentation/cubit/reader_state.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Reader top bar: back, the page's surah with its juz and page, and the bookmark button.
 class ReaderTopBar extends StatelessWidget {
@@ -31,7 +32,7 @@ class ReaderTopBar extends StatelessWidget {
           return Row(
             children: [
               RoundIconButton(
-                icon: Icons.arrow_back_rounded,
+                icon: AppIcons.back,
                 semanticLabel: TextManager.backAction,
                 onPressed: () => context.pop(),
               ),
@@ -100,7 +101,7 @@ class _BookmarkButton extends StatelessWidget {
       builder: (context, bookmarks) {
         final saved = bookmarks is BookmarksSuccess && bookmarks.isSaved(target.surah, target.ayah);
         return RoundIconButton(
-          icon: saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+          icon: saved ? AppIcons.bookmarkFilled : AppIcons.bookmark,
           semanticLabel: TextManager.bookmarkPage,
           iconColor: saved ? ColorsManager.secondry : ColorsManager.primary,
           onPressed: () async {

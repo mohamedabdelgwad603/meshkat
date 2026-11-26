@@ -11,6 +11,7 @@ import 'package:mishkat/features/settings/data/models/store_links_model.dart';
 import 'package:mishkat/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:mishkat/features/settings/presentation/widgets/settings_card.dart';
 import 'package:mishkat/features/settings/presentation/widgets/settings_link_tile.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Card with the share and rate actions of the app.
 class AppActionsCard extends StatelessWidget {
@@ -25,14 +26,14 @@ class AppActionsCard extends StatelessWidget {
         children: [
           Builder(
             builder: (tileContext) => SettingsLinkTile(
-              icon: Icons.share_outlined,
+              icon: AppIcons.share,
               title: TextManager.shareApp,
               onTap: () => _shareApp(tileContext),
             ),
           ),
           Divider(height: 16.h, color: ColorsManager.greyLight),
           SettingsLinkTile(
-            icon: Icons.star_outline_rounded,
+            icon: AppIcons.star,
             title: TextManager.rateApp,
             onTap: () => _rateApp(context),
           ),

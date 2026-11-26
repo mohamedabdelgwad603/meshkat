@@ -14,6 +14,7 @@ import 'package:mishkat/features/reflections/data/models/reflection_model.dart';
 import 'package:mishkat/features/reflections/data/requests_params/save_reflection_params.dart';
 import 'package:mishkat/features/reflections/presentation/widgets/reflection_ayah_quote.dart';
 import 'package:mishkat/features/reflections/presentation/widgets/reflection_editor_sheet.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Card for one reflection that opens the editor and can jump to the ayah in the mushaf.
 class ReflectionTile extends StatelessWidget {
@@ -56,7 +57,7 @@ class ReflectionTile extends StatelessWidget {
               verticalSpace(6.h),
               Row(
                 children: [
-                  Icon(Icons.edit_note_rounded, size: 16.r, color: ColorsManager.grey),
+                  Icon(AppIcons.note, size: 16.r, color: ColorsManager.grey),
                   horizontalSpace(4.w),
                   Expanded(
                     child: CustomText(
@@ -66,7 +67,7 @@ class ReflectionTile extends StatelessWidget {
                     ),
                   ),
                   RoundIconButton(
-                    icon: Icons.menu_book_rounded,
+                    icon: AppIcons.book,
                     semanticLabel: TextManager.openInMushaf,
                     iconColor: ColorsManager.primary,
                     backgroundColor: ColorsManager.primaryLight,

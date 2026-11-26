@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mishkat/core/services/dependancy_injection_methods/init_di.dart';
 import 'package:mishkat/features/app_update/presentation/cubit/app_update_cubit.dart';
 import 'package:mishkat/features/app_update/presentation/widgets/app_update_listener.dart';
+import 'package:mishkat/features/fajr_campaign/presentation/widgets/fajr_alarm_launcher.dart';
 import 'package:mishkat/features/layout/presentation/cubit/layout_cubit.dart';
 import 'package:mishkat/features/layout/presentation/widgets/main_layout_body.dart';
 
@@ -19,7 +20,7 @@ class MainLayoutScreen extends StatelessWidget {
         BlocProvider(create: (_) => LayoutCubit()),
         BlocProvider(create: (_) => getIt<AppUpdateCubit>()..checkForUpdate()),
       ],
-      child: const AppUpdateListener(child: MainLayoutBody()),
+      child: const FajrAlarmLauncher(child: AppUpdateListener(child: MainLayoutBody())),
     );
   }
 }

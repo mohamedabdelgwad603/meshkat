@@ -4,6 +4,7 @@ import 'package:mishkat/config/themes/color_manager.dart';
 import 'package:mishkat/config/themes/text_styles.dart';
 import 'package:mishkat/core/utills/functions/spacing.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Rounded green button with a label and a forward chevron.
 class PrimaryPillButton extends StatelessWidget {
@@ -30,7 +31,7 @@ class PrimaryPillButton extends StatelessWidget {
         children: [
           CustomText(text: label, style: getSemiBoldStyle(context: context, color: ColorsManager.white)),
           horizontalSpace(6.w),
-          Icon(Icons.arrow_forward_ios_rounded, size: 14.r),
+          Icon(AppIcons.chevron, size: 14.r),
         ],
       ),
     );

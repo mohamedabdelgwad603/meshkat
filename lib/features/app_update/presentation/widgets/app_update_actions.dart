@@ -7,6 +7,7 @@ import 'package:mishkat/core/utills/functions/spacing.dart';
 import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/features/app_update/presentation/cubit/app_update_cubit.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // "Update now" button and, unless the update is forced, a "later" button.
 class AppUpdateActions extends StatelessWidget {
@@ -32,7 +33,7 @@ class AppUpdateActions extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.system_update_alt_rounded, size: 20.r, color: ColorsManager.secondry),
+              Icon(AppIcons.download, size: 20.r, color: ColorsManager.secondry),
               horizontalSpace(8.w),
               CustomText(
                 text: TextManager.updateNow,

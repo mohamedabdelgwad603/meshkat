@@ -18,6 +18,7 @@ import 'package:mishkat/features/settings/presentation/widgets/reciter_setting_t
 import 'package:mishkat/features/settings/presentation/widgets/settings_card.dart';
 import 'package:mishkat/features/settings/presentation/widgets/settings_link_tile.dart';
 import 'package:mishkat/features/settings/presentation/widgets/social_links_card.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Scrollable list of settings cards.
 class SettingsBody extends StatelessWidget {
@@ -54,7 +55,23 @@ class SettingsBody extends StatelessWidget {
               verticalSpace(12.h),
               SettingsCard(
                 child: SettingsLinkTile(
-                  icon: Icons.verified_outlined,
+                  icon: AppIcons.mosque,
+                  title: TextManager.prayerTimesTitle,
+                  onTap: () => context.pushNamed(PageName.prayerTimes),
+                ),
+              ),
+              verticalSpace(12.h),
+              SettingsCard(
+                child: SettingsLinkTile(
+                  icon: AppIcons.bell,
+                  title: TextManager.fajrNotificationsTitle,
+                  onTap: () => context.pushNamed(PageName.fajrNotifications),
+                ),
+              ),
+              verticalSpace(12.h),
+              SettingsCard(
+                child: SettingsLinkTile(
+                  icon: AppIcons.verified,
                   title: TextManager.sourcesTitle,
                   onTap: () => context.pushNamed(PageName.credits),
                 ),

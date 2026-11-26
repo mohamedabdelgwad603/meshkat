@@ -9,6 +9,7 @@ import 'package:mishkat/features/bookmarks/presentation/cubit/bookmarks_cubit.da
 import 'package:mishkat/features/bookmarks/presentation/cubit/bookmarks_state.dart';
 import 'package:mishkat/features/home/presentation/widgets/quick_action_tile.dart';
 import 'package:mishkat/features/layout/presentation/cubit/layout_cubit.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Five shortcuts: surahs, juz, tafsir of the last-read ayah, recitations and memorization.
 class QuickActionsRow extends StatelessWidget {
@@ -24,27 +25,27 @@ class QuickActionsRow extends StatelessWidget {
       child: Row(
         children: [
           QuickActionTile(
-            icon: Icons.menu_book_outlined,
+            icon: AppIcons.book,
             label: TextManager.quickSurahs,
             onTap: () => layout.openMushaf(),
           ),
           QuickActionTile(
-            icon: Icons.grid_view_rounded,
+            icon: AppIcons.grid,
             label: TextManager.quickJuz,
             onTap: () => layout.openMushaf(surahsTab: 1),
           ),
           QuickActionTile(
-            icon: Icons.article_outlined,
+            icon: AppIcons.tafsir,
             label: TextManager.quickTafsir,
             onTap: () => _openTafsir(context),
           ),
           QuickActionTile(
-            icon: Icons.headphones_outlined,
+            icon: AppIcons.headphones,
             label: TextManager.quickRecitations,
             onTap: () => context.pushNamed(PageName.player),
           ),
           QuickActionTile(
-            icon: Icons.record_voice_over_outlined,
+            icon: AppIcons.reciter,
             label: TextManager.quickHifz,
             onTap: () => _openHifz(context),
           ),

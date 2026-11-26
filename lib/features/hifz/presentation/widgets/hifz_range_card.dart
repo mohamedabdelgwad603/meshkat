@@ -13,6 +13,7 @@ import 'package:mishkat/features/hifz/presentation/widgets/hifz_stepper.dart';
 import 'package:mishkat/features/hifz/presentation/widgets/hifz_surah_picker_sheet.dart';
 import 'package:mishkat/features/settings/presentation/widgets/settings_card.dart';
 import 'package:mishkat/features/settings/presentation/widgets/settings_link_tile.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Card for choosing the surah and the first and last ayah of the range.
 class HifzRangeCard extends StatelessWidget {
@@ -31,7 +32,7 @@ class HifzRangeCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               SettingsLinkTile(
-                icon: Icons.menu_book_outlined,
+                icon: AppIcons.book,
                 title: TextManager.hifzSurah,
                 value: isArabic ? data.surah.shortName : data.surah.englishName,
                 onTap: () async {

@@ -16,6 +16,7 @@ import 'package:mishkat/features/mutashabihat/presentation/cubit/mutashabihat_st
 import 'package:mishkat/features/mutashabihat/presentation/widgets/mutashabih_phrase_card.dart';
 import 'package:mishkat/features/mutashabihat/presentation/widgets/mutashabihat_header.dart';
 import 'package:skeletonizer/skeletonizer.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Page with the title, the opened ayah and one card per similar phrase.
 class MutashabihatBody extends StatelessWidget {
@@ -36,7 +37,7 @@ class MutashabihatBody extends StatelessWidget {
               child: Row(
                 children: [
                   RoundIconButton(
-                    icon: Icons.arrow_back_rounded,
+                    icon: AppIcons.back,
                     semanticLabel: TextManager.backAction,
                     onPressed: () => context.pop(),
                   ),

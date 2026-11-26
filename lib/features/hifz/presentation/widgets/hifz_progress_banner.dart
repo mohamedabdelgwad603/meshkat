@@ -7,6 +7,7 @@ import 'package:mishkat/core/utills/functions/spacing.dart';
 import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/features/hifz/presentation/widgets/hifz_setup_selector.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Shows how many ayahs of the chosen range the user marked as memorized.
 class HifzProgressBanner extends StatelessWidget {
@@ -33,7 +34,7 @@ class HifzProgressBanner extends StatelessWidget {
                 height: 40.r,
                 decoration: const BoxDecoration(color: ColorsManager.whiteOverlay, shape: BoxShape.circle),
                 child: Icon(
-                  done == total ? Icons.workspace_premium_rounded : Icons.auto_graph_rounded,
+                  done == total ? AppIcons.medal : AppIcons.progress,
                   size: 22.r,
                   color: ColorsManager.secondry,
                 ),

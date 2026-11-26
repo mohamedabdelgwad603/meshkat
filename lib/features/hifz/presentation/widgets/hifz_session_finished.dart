@@ -10,6 +10,7 @@ import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/features/hifz/data/requests_params/hifz_session_params.dart';
 import 'package:mishkat/features/hifz/presentation/cubit/hifz_session_cubit.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // End of the session: congratulations, a button to test yourself and one to repeat the session.
 class HifzSessionFinished extends StatelessWidget {
@@ -33,7 +34,7 @@ class HifzSessionFinished extends StatelessWidget {
                 width: 88.r,
                 height: 88.r,
                 decoration: const BoxDecoration(color: ColorsManager.secondry, shape: BoxShape.circle),
-                child: Icon(Icons.check_rounded, size: 48.r, color: ColorsManager.primary),
+                child: Icon(AppIcons.check, size: 48.r, color: ColorsManager.primary),
               ),
             ),
             verticalSpace(20.h),

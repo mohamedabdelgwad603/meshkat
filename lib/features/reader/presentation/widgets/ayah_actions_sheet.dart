@@ -28,6 +28,7 @@ import 'package:mishkat/features/mutashabihat/presentation/widgets/mutashabihat_
 import 'package:mishkat/features/reflections/data/requests_params/save_reflection_params.dart';
 import 'package:mishkat/features/reflections/presentation/widgets/reflect_action_button.dart';
 import 'package:mishkat/features/tafsir/presentation/cubit/tafsir_cubit.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Bottom panel that slides up when an ayah is selected, with actions and a tafsir preview.
 class AyahActionsSheet extends StatelessWidget {
@@ -135,7 +136,7 @@ class _SheetContent extends StatelessWidget {
                 ),
               ),
               RoundIconButton(
-                icon: Icons.close_rounded,
+                icon: AppIcons.close,
                 semanticLabel: TextManager.close,
                 backgroundColor: ColorsManager.track,
                 iconColor: ColorsManager.darkLight,
@@ -201,7 +202,7 @@ class _ActionsGrid extends StatelessWidget {
     return Row(
       children: [
         AyahActionButton(
-          icon: Icons.article_outlined,
+          icon: AppIcons.tafsir,
           label: TextManager.tafsirAction,
           isPrimary: true,
           onTap: () => context.pushNamed(
@@ -210,17 +211,17 @@ class _ActionsGrid extends StatelessWidget {
           ),
         ),
         AyahActionButton(
-          icon: Icons.play_arrow_rounded,
+          icon: AppIcons.play,
           label: TextManager.listenAction,
           onTap: () => context.pushNamed(
             PageName.player,
             arguments: PlayerArgs(surahNumber: surahNumber, startAyah: ayah.numberInSurah),
           ),
         ),
-        AyahActionButton(icon: Icons.copy_rounded, label: TextManager.copyAction, onTap: () => _copy(context)),
+        AyahActionButton(icon: AppIcons.copy, label: TextManager.copyAction, onTap: () => _copy(context)),
         Builder(
           builder: (buttonContext) => AyahActionButton(
-            icon: Icons.share_outlined,
+            icon: AppIcons.share,
             label: TextManager.shareAction,
             onTap: () => _share(buttonContext),
           ),
@@ -229,7 +230,7 @@ class _ActionsGrid extends StatelessWidget {
           builder: (context, state) {
             final saved = state is BookmarksSuccess && state.isSaved(surahNumber, ayah.numberInSurah);
             return AyahActionButton(
-              icon: saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+              icon: saved ? AppIcons.bookmarkFilled : AppIcons.bookmark,
               label: saved ? TextManager.savedAction : TextManager.saveAction,
               onTap: () => ReaderCubit.get(context).toggleBookmark(surahNumber, ayah.numberInSurah),
             );

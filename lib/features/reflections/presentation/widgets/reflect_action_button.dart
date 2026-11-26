@@ -6,6 +6,7 @@ import 'package:mishkat/features/reflections/data/requests_params/save_reflectio
 import 'package:mishkat/features/reflections/presentation/cubit/reflections_cubit.dart';
 import 'package:mishkat/features/reflections/presentation/cubit/reflections_state.dart';
 import 'package:mishkat/features/reflections/presentation/widgets/reflection_editor_sheet.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Ayah panel action that opens the reflection editor and shows when the ayah already has a note.
 class ReflectActionButton extends StatelessWidget {
@@ -20,7 +21,7 @@ class ReflectActionButton extends StatelessWidget {
     return BlocSelector<ReflectionsCubit, ReflectionsState, bool>(
       selector: (state) => state is ReflectionsSuccess && state.find(target.surahNumber, target.ayahNumber) != null,
       builder: (context, hasNote) => AyahActionButton(
-        icon: hasNote ? Icons.edit_note_rounded : Icons.edit_outlined,
+        icon: hasNote ? AppIcons.note : AppIcons.edit,
         label: hasNote ? TextManager.reflectedAction : TextManager.reflectAction,
         onTap: () => showReflectionEditor(context, target),
       ),

@@ -5,6 +5,7 @@ import 'package:mishkat/config/themes/text_styles.dart';
 import 'package:mishkat/core/utills/functions/spacing.dart';
 import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Pill telling the user to listen, to recite now (gently pulsing) or that the session is paused.
 class HifzRecitePill extends StatefulWidget {
@@ -65,7 +66,7 @@ class _HifzRecitePillState extends State<HifzRecitePill> with SingleTickerProvid
     final paused = !widget.isPlaying;
     final background = paused ? ColorsManager.track : (recite ? ColorsManager.secondry : ColorsManager.primaryLight);
     final foreground = paused ? ColorsManager.grey : ColorsManager.primary;
-    final icon = paused ? Icons.pause_rounded : (recite ? Icons.mic_none_rounded : Icons.headphones_rounded);
+    final icon = paused ? AppIcons.pause : (recite ? AppIcons.microphone : AppIcons.headphones);
     final label = paused ? TextManager.hifzPaused : (recite ? TextManager.hifzReciteNow : TextManager.hifzListen);
     return FadeTransition(
       opacity: _pulse,

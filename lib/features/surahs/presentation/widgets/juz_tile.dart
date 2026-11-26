@@ -14,6 +14,7 @@ import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/core/utills/widgets/star_number_badge.dart';
 import 'package:mishkat/features/surahs/data/models/juz_model.dart';
 import 'package:mishkat/features/surahs/data/models/surah_model.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // One juz row: star number, juz title and where it starts.
 class JuzTile extends StatelessWidget {
@@ -46,7 +47,8 @@ class JuzTile extends StatelessWidget {
                   CustomText(
                     text: TextManager.juzNumber,
                     args: [localizedDigits(context, juz.number)],
-                    style: getBoldStyle(context: context, fontSize: 19.sp, fontFamily: FontManager.heading, height: 1.3),
+                    style:
+                        getBoldStyle(context: context, fontSize: 19.sp, fontFamily: FontManager.heading, height: 1.3),
                   ),
                   CustomText(
                     text: TextManager.juzStart,
@@ -57,7 +59,7 @@ class JuzTile extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(Icons.arrow_forward_ios_rounded, size: 16.r, color: ColorsManager.mutedOnDark),
+            Icon(AppIcons.chevron, size: 16.r, color: ColorsManager.mutedOnDark),
           ],
         ),
       ),

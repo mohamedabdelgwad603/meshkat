@@ -6,6 +6,7 @@ import 'package:mishkat/core/utills/extentions/build_context_extention.dart';
 import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/core/utills/widgets/round_icon_button.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Player top bar: minimize button and the "now playing" label.
 class PlayerTopBar extends StatelessWidget {
@@ -20,7 +21,7 @@ class PlayerTopBar extends StatelessWidget {
       child: Row(
         children: [
           RoundIconButton(
-            icon: Icons.keyboard_arrow_down_rounded,
+            icon: AppIcons.expand,
             semanticLabel: TextManager.minimizePlayer,
             iconColor: ColorsManager.white,
             iconSize: 26,

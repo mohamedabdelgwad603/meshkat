@@ -8,6 +8,7 @@ import 'package:mishkat/core/utills/functions/spacing.dart';
 import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/core/utills/widgets/round_icon_button.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Back button with a title and optional subtitle, used at the top of the memorization screens.
 class HifzTopBar extends StatelessWidget {
@@ -32,7 +33,7 @@ class HifzTopBar extends StatelessWidget {
     return Row(
       children: [
         RoundIconButton(
-          icon: Icons.arrow_back_rounded,
+          icon: AppIcons.back,
           semanticLabel: TextManager.backAction,
           iconColor: foreground,
           onPressed: () => context.pop(),

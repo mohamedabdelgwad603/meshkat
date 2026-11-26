@@ -11,6 +11,7 @@ import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/features/mutashabihat/presentation/cubit/mutashabihat_index_cubit.dart';
 import 'package:mishkat/features/mutashabihat/presentation/cubit/mutashabihat_index_state.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Tappable strip in the ayah panel, shown only when the ayah has similar phrases.
 class MutashabihatBanner extends StatelessWidget {
@@ -42,7 +43,7 @@ class MutashabihatBanner extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
                 child: Row(
                   children: [
-                    Icon(Icons.compare_arrows_rounded, size: 20.r, color: ColorsManager.secondryDark),
+                    Icon(AppIcons.compare, size: 20.r, color: ColorsManager.secondryDark),
                     horizontalSpace(8.w),
                     Expanded(
                       child: CustomText(
@@ -55,7 +56,7 @@ class MutashabihatBanner extends StatelessWidget {
                       text: TextManager.mutashabihatView,
                       style: getBoldStyle(context: context, fontSize: 13.sp, color: ColorsManager.primary),
                     ),
-                    Icon(Icons.chevron_right_rounded, size: 18.r, color: ColorsManager.primary),
+                    Icon(AppIcons.chevron, size: 18.r, color: ColorsManager.primary),
                   ],
                 ),
               ),

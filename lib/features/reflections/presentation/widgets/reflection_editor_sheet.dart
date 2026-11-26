@@ -11,6 +11,7 @@ import 'package:mishkat/features/reflections/data/requests_params/save_reflectio
 import 'package:mishkat/features/reflections/presentation/cubit/reflections_cubit.dart';
 import 'package:mishkat/features/reflections/presentation/widgets/reflection_ayah_quote.dart';
 import 'package:mishkat/features/reflections/presentation/widgets/reflection_delete_dialog.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Opens the sheet for writing or editing the reflection of the given ayah.
 Future<void> showReflectionEditor(BuildContext context, SaveReflectionParams target) {
@@ -103,7 +104,7 @@ class _ReflectionEditorSheetState extends State<ReflectionEditorSheet> {
                 TextButton.icon(
                   onPressed: _busy ? null : _delete,
                   style: TextButton.styleFrom(minimumSize: Size(0, 44.h), shape: const StadiumBorder()),
-                  icon: Icon(Icons.delete_outline_rounded, size: 18.r, color: ColorsManager.red),
+                  icon: Icon(AppIcons.trash, size: 18.r, color: ColorsManager.red),
                   label: CustomText(
                     text: TextManager.deleteReflection,
                     style: getSemiBoldStyle(context: context, color: ColorsManager.red),
@@ -161,7 +162,7 @@ class _ReflectionEditorSheetState extends State<ReflectionEditorSheet> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.check_rounded, size: 20.r, color: _canSave ? ColorsManager.secondry : ColorsManager.grey),
+          Icon(AppIcons.check, size: 20.r, color: _canSave ? ColorsManager.secondry : ColorsManager.grey),
           horizontalSpace(8.w),
           CustomText(
             text: TextManager.saveReflection,

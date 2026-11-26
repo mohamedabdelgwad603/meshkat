@@ -12,6 +12,7 @@ import 'package:mishkat/core/utills/functions/spacing.dart';
 import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/features/mutashabihat/data/models/mutashabih_phrase_summary_model.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Row of the browse list: the phrase, its counts and first place, opening all its ayahs when tapped.
 class MutashabihPhraseTile extends StatelessWidget {
@@ -74,7 +75,7 @@ class MutashabihPhraseTile extends StatelessWidget {
                 ),
               ),
               horizontalSpace(6.w),
-              Icon(Icons.chevron_right_rounded, size: 20.r, color: ColorsManager.grey),
+              Icon(AppIcons.chevron, size: 20.r, color: ColorsManager.grey),
             ],
           ),
         ),

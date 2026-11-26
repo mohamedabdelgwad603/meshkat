@@ -6,6 +6,7 @@ import 'package:mishkat/core/utills/functions/spacing.dart';
 import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/features/hifz/presentation/cubit/hifz_test_cubit.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // How the test works and a switch for showing the first word of each ayah as a hint.
 class HifzTestHeader extends StatelessWidget {
@@ -25,7 +26,7 @@ class HifzTestHeader extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.lightbulb_outline_rounded, size: 18.r, color: ColorsManager.secondryDark),
+              Icon(AppIcons.lightbulb, size: 18.r, color: ColorsManager.secondryDark),
               horizontalSpace(8.w),
               Expanded(
                 child: CustomText(

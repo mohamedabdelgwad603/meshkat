@@ -6,6 +6,7 @@ import 'package:mishkat/core/utills/extentions/build_context_extention.dart';
 import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/features/layout/presentation/cubit/layout_cubit.dart';
 import 'package:mishkat/features/layout/presentation/widgets/app_bottom_nav_item.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Five-item bottom bar: four tabs plus "Listen", which opens the full-screen player.
 class AppBottomNav extends StatelessWidget {
@@ -30,36 +31,36 @@ class AppBottomNav extends StatelessWidget {
           child: Row(
             children: [
               AppBottomNavItem(
-                icon: Icons.home_outlined,
-                activeIcon: Icons.home_rounded,
+                icon: AppIcons.home,
+                activeIcon: AppIcons.homeFilled,
                 label: TextManager.navHome,
                 isActive: currentTab == LayoutCubit.homeTab,
                 onTap: () => cubit.changeTab(LayoutCubit.homeTab),
               ),
               AppBottomNavItem(
-                icon: Icons.menu_book_outlined,
-                activeIcon: Icons.menu_book_rounded,
+                icon: AppIcons.book,
+                activeIcon: AppIcons.bookFilled,
                 label: TextManager.navMushaf,
                 isActive: currentTab == LayoutCubit.mushafTab,
                 onTap: () => cubit.changeTab(LayoutCubit.mushafTab),
               ),
               AppBottomNavItem(
-                icon: Icons.headphones_outlined,
-                activeIcon: Icons.headphones_rounded,
+                icon: AppIcons.headphones,
+                activeIcon: AppIcons.headphonesFilled,
                 label: TextManager.navListen,
                 isActive: false,
                 onTap: () => context.pushNamed(PageName.player),
               ),
               AppBottomNavItem(
-                icon: Icons.bookmark_border_rounded,
-                activeIcon: Icons.bookmark_rounded,
+                icon: AppIcons.bookmarks,
+                activeIcon: AppIcons.bookmarksFilled,
                 label: TextManager.navSaved,
                 isActive: currentTab == LayoutCubit.savedTab,
                 onTap: () => cubit.changeTab(LayoutCubit.savedTab),
               ),
               AppBottomNavItem(
-                icon: Icons.tune_rounded,
-                activeIcon: Icons.tune_rounded,
+                icon: AppIcons.settings,
+                activeIcon: AppIcons.settingsFilled,
                 label: TextManager.navSettings,
                 isActive: currentTab == LayoutCubit.settingsTab,
                 onTap: () => cubit.changeTab(LayoutCubit.settingsTab),

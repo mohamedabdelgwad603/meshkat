@@ -12,6 +12,7 @@ import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/features/mutashabihat/data/models/mutashabih_ayah_model.dart';
 import 'package:mishkat/features/mutashabihat/presentation/widgets/mutashabih_ayah_text.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Another ayah containing the phrase, which opens in the mushaf when tapped.
 class MutashabihOccurrenceTile extends StatelessWidget {
@@ -44,7 +45,7 @@ class MutashabihOccurrenceTile extends StatelessWidget {
                     style: getSemiBoldStyle(context: context, fontSize: 12.sp, color: ColorsManager.primary),
                   ),
                 ),
-                Icon(Icons.menu_book_rounded, size: 16.r, color: ColorsManager.grey),
+                Icon(AppIcons.book, size: 16.r, color: ColorsManager.grey),
               ],
             ),
             verticalSpace(2.h),

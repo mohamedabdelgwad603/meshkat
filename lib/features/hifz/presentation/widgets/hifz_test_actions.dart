@@ -6,6 +6,7 @@ import 'package:mishkat/core/utills/functions/spacing.dart';
 import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/features/hifz/presentation/cubit/hifz_test_cubit.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Buttons under a test ayah: reveal while hidden, rate once shown, hide again once rated.
 class HifzTestActions extends StatelessWidget {
@@ -32,7 +33,7 @@ class HifzTestActions extends StatelessWidget {
           Expanded(
             child: _button(
               context,
-              icon: Icons.add_rounded,
+              icon: AppIcons.plus,
               label: TextManager.hifzRevealWord,
               color: ColorsManager.primary,
               background: ColorsManager.primaryLight,
@@ -43,7 +44,7 @@ class HifzTestActions extends StatelessWidget {
           Expanded(
             child: _button(
               context,
-              icon: Icons.visibility_outlined,
+              icon: AppIcons.eye,
               label: TextManager.hifzRevealAyah,
               color: ColorsManager.white,
               background: ColorsManager.primary,
@@ -58,7 +59,7 @@ class HifzTestActions extends StatelessWidget {
         alignment: AlignmentDirectional.centerEnd,
         child: TextButton.icon(
           onPressed: () => cubit.hideAyah(index),
-          icon: Icon(Icons.visibility_off_outlined, size: 16.r, color: ColorsManager.grey),
+          icon: Icon(AppIcons.eyeOff, size: 16.r, color: ColorsManager.grey),
           label: CustomText(
             text: TextManager.hifzHide,
             style: getSemiBoldStyle(context: context, fontSize: 13.sp, color: ColorsManager.grey),
@@ -71,7 +72,7 @@ class HifzTestActions extends StatelessWidget {
         Expanded(
           child: _button(
             context,
-            icon: Icons.refresh_rounded,
+            icon: AppIcons.refresh,
             label: TextManager.hifzNeedsReview,
             color: ColorsManager.red,
             background: ColorsManager.redLight,
@@ -82,7 +83,7 @@ class HifzTestActions extends StatelessWidget {
         Expanded(
           child: _button(
             context,
-            icon: Icons.check_rounded,
+            icon: AppIcons.check,
             label: TextManager.hifzMemorized,
             color: ColorsManager.white,
             background: ColorsManager.green,

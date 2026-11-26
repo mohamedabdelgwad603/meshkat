@@ -11,6 +11,7 @@ import 'package:mishkat/core/utills/widgets/round_icon_button.dart';
 import 'package:mishkat/features/player/presentation/cubit/player_cubit.dart';
 import 'package:mishkat/features/player/presentation/cubit/player_state.dart';
 import 'package:mishkat/features/player/presentation/widgets/play_pause_button.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Transport controls: loop surah, previous, play/pause, next and speed.
 class PlayerControls extends StatelessWidget {
@@ -30,7 +31,7 @@ class PlayerControls extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               RoundIconButton(
-                icon: Icons.repeat_rounded,
+                icon: AppIcons.repeat,
                 semanticLabel: TextManager.loopSurah,
                 iconSize: 22,
                 iconColor: data.loopSurah ? ColorsManager.secondry : ColorsManager.mutedOnDark,
@@ -38,7 +39,7 @@ class PlayerControls extends StatelessWidget {
                 onPressed: cubit.toggleLoopSurah,
               ),
               RoundIconButton(
-                icon: Icons.skip_previous_rounded,
+                icon: AppIcons.skipPrevious,
                 semanticLabel: TextManager.prevAyah,
                 iconColor: ColorsManager.white,
                 size: 52,
@@ -47,7 +48,7 @@ class PlayerControls extends StatelessWidget {
               ),
               PlayPauseButton(isPlaying: data.isPlaying, isBuffering: data.isBuffering, onPressed: cubit.togglePlay),
               RoundIconButton(
-                icon: Icons.skip_next_rounded,
+                icon: AppIcons.skipNext,
                 semanticLabel: TextManager.nextAyah,
                 iconColor: ColorsManager.white,
                 size: 52,

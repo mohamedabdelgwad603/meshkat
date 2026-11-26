@@ -17,6 +17,7 @@ import 'package:mishkat/core/utills/widgets/round_icon_button.dart';
 import 'package:mishkat/features/reader/data/models/ayah_model.dart';
 import 'package:mishkat/features/tafsir/presentation/cubit/tafsir_cubit.dart';
 import 'package:mishkat/features/tafsir/presentation/cubit/tafsir_state.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Dark green card with the explained ayah, its reference and a listen button.
 class TafsirAyahCard extends StatelessWidget {
@@ -41,7 +42,8 @@ class TafsirAyahCard extends StatelessWidget {
               PositionedDirectional(
                 end: -50.w,
                 bottom: -60.h,
-                child: IslamicStar(size: 160.r, color: ColorsManager.secondry, strokeWidth: 0.8, withRings: true, opacity: 0.2),
+                child: IslamicStar(
+                    size: 160.r, color: ColorsManager.secondry, strokeWidth: 0.8, withRings: true, opacity: 0.2),
               ),
               Padding(
                 padding: EdgeInsets.all(20.r),
@@ -72,7 +74,7 @@ class TafsirAyahCard extends StatelessWidget {
                           ),
                         ),
                         RoundIconButton(
-                          icon: Icons.play_arrow_rounded,
+                          icon: AppIcons.play,
                           semanticLabel: TextManager.listenAction,
                           backgroundColor: ColorsManager.secondry,
                           iconColor: ColorsManager.primary,

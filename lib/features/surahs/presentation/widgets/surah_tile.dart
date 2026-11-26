@@ -13,6 +13,7 @@ import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/core/utills/widgets/star_number_badge.dart';
 import 'package:mishkat/features/surahs/data/models/surah_model.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // One surah row: star number, name, revelation place and ayah count.
 class SurahTile extends StatelessWidget {
@@ -42,7 +43,8 @@ class SurahTile extends StatelessWidget {
                     text: TextManager.surahName,
                     args: [surah.displayName(isArabic)],
                     maxLines: 1,
-                    style: getBoldStyle(context: context, fontSize: 19.sp, fontFamily: FontManager.heading, height: 1.3),
+                    style:
+                        getBoldStyle(context: context, fontSize: 19.sp, fontFamily: FontManager.heading, height: 1.3),
                   ),
                   CustomText(
                     text: TextManager.ayahsCount,
@@ -67,7 +69,7 @@ class SurahTile extends StatelessWidget {
                 ),
               ),
             horizontalSpace(8.w),
-            Icon(Icons.arrow_forward_ios_rounded, size: 16.r, color: ColorsManager.mutedOnDark),
+            Icon(AppIcons.chevron, size: 16.r, color: ColorsManager.mutedOnDark),
           ],
         ),
       ),

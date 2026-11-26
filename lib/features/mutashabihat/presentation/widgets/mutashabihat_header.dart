@@ -9,6 +9,7 @@ import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/features/mutashabihat/data/models/mutashabih_ayah_model.dart';
 import 'package:mishkat/features/mutashabihat/presentation/widgets/mutashabih_ayah_text.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // The opened ayah with all its similar words shaded and a short explanation.
 class MutashabihatHeader extends StatelessWidget {
@@ -42,7 +43,7 @@ class MutashabihatHeader extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.info_outline_rounded, size: 16.r, color: ColorsManager.grey),
+              Icon(AppIcons.info, size: 16.r, color: ColorsManager.grey),
               horizontalSpace(6.w),
               Expanded(
                 child: CustomText(

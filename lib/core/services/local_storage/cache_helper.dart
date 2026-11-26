@@ -44,6 +44,13 @@ class CacheKeys {
   static const String reflections = 'reflections';
   static const String hifzSettings = 'hifz_settings';
   static const String hifzMemorized = 'hifz_memorized';
+  static const String prayerLocation = 'prayer_location';
+  static const String prayerSettings = 'prayer_settings';
+  static const String fajrSettings = 'fajr_settings';
+  static const String fajrTexts = 'fajr_texts';
+  static const String fajrPrayedDays = 'fajr_prayed_days';
+  static const String fajrChallenge = 'fajr_challenge';
+  static const String hijriOffset = 'hijri_offset';
   static const String reciter = 'reciter';
   static const String quranFontSize = 'quran_font_size';
   static const String tafsirEdition = 'tafsir_edition';

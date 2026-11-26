@@ -8,6 +8,7 @@ import 'package:mishkat/core/utills/functions/spacing.dart';
 import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/core/utills/widgets/round_icon_button.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Back button and title at the top of the mutashabihat screens.
 class MutashabihatTopBar extends StatelessWidget {
@@ -24,7 +25,7 @@ class MutashabihatTopBar extends StatelessWidget {
       child: Row(
         children: [
           RoundIconButton(
-            icon: Icons.arrow_back_rounded,
+            icon: AppIcons.back,
             semanticLabel: TextManager.backAction,
             onPressed: () => context.pop(),
           ),

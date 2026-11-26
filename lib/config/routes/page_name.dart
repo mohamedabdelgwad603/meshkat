@@ -14,4 +14,12 @@ class PageName {
   static const String mutashabihat = '/mutashabihat';
   static const String mutashabihatBrowse = '/mutashabihatBrowse';
   static const String mutashabihPhrase = '/mutashabihPhrase';
+  static const String prayerTimes = '/prayerTimes';
+  static const String prayerSettings = '/prayerSettings';
+  static const String fajrCampaign = '/fajrCampaign';
+  static const String fajrNotifications = '/fajrNotifications';
+  static const String fajrAlarm = '/fajrAlarm';
+  static const String adhkar = '/adhkar';
+  static const String sleepAdhkar = '/sleepAdhkar';
+  static const String calendar = '/calendar';
 }

@@ -4,6 +4,7 @@ import 'package:mishkat/config/themes/color_manager.dart';
 import 'package:mishkat/config/themes/text_styles.dart';
 import 'package:mishkat/core/utills/functions/spacing.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
+import 'package:mishkat/core/utills/app_icons.dart';
 
 // Tappable row with an icon, a title, an optional value and a chevron.
 class SettingsLinkTile extends StatelessWidget {
@@ -51,7 +52,7 @@ class SettingsLinkTile extends StatelessWidget {
                 ),
               ),
             horizontalSpace(6.w),
-            Icon(Icons.arrow_forward_ios_rounded, size: 14.r, color: ColorsManager.mutedOnDark),
+            Icon(AppIcons.chevron, size: 14.r, color: ColorsManager.mutedOnDark),
           ],
         ),
       ),
