@@ -34,7 +34,7 @@ class FajrMarkButtons extends StatelessWidget {
           style: FilledButton.styleFrom(
             backgroundColor: today ? ColorsManager.green : ColorsManager.secondry,
             minimumSize: Size(0, 54.h),
-            shape: const StadiumBorder(),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
           ),
           icon: Icon(today ? AppIcons.checkCircle : AppIcons.sunrise, size: 22.r, color: ColorsManager.white),
           label: CustomText(

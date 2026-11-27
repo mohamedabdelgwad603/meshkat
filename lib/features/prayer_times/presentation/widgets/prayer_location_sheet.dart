@@ -16,7 +16,7 @@ Future<void> showPrayerLocationSheet(BuildContext context) {
     context: context,
     showDragHandle: true,
     backgroundColor: ColorsManager.surface,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28.r))),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(14.r))),
     builder: (sheetContext) => SafeArea(
       child: Padding(
         padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 16.h),

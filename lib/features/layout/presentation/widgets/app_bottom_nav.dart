@@ -27,7 +27,7 @@ class AppBottomNav extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: EdgeInsets.fromLTRB(8.w, 10.h, 8.w, 8.h),
+          padding: EdgeInsets.fromLTRB(8.w, 4.h, 8.w, 8.h),
           child: Row(
             children: [
               AppBottomNavItem(

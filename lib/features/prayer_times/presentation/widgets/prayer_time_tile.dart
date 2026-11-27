@@ -28,7 +28,7 @@ class PrayerTimeTile extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
       decoration: BoxDecoration(
         color: isNext ? ColorsManager.goldOverlay : ColorsManager.surface,
-        borderRadius: BorderRadius.circular(18.r),
+        borderRadius: BorderRadius.circular(8.r),
         border: Border.all(color: isNext ? ColorsManager.secondry : ColorsManager.greyLight, width: isNext ? 1.4 : 1),
       ),
       child: Row(

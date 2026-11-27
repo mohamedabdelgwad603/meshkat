@@ -23,7 +23,7 @@ Future<MushafSurahModel?> showHifzSurahPicker(
     isScrollControlled: true,
     showDragHandle: true,
     backgroundColor: ColorsManager.surface,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28.r))),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(10.r))),
     builder: (_) => HifzSurahPickerSheet(surahs: surahs, selected: selected),
   );
 }
@@ -51,7 +51,7 @@ class _HifzSurahPickerSheetState extends State<HifzSurahPickerSheet> {
     final isArabic = context.locale.languageCode == 'ar';
     final surahs = _filtered();
     final border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16.r),
+      borderRadius: BorderRadius.circular(8.r),
       borderSide: const BorderSide(color: ColorsManager.greyLight),
     );
     return Padding(
@@ -109,7 +109,7 @@ class _HifzSurahPickerSheetState extends State<HifzSurahPickerSheet> {
     final isSelected = surah.number == widget.selected;
     return ListTile(
       onTap: () => context.pop(surah),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14.r)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
       tileColor: isSelected ? ColorsManager.primaryLight : null,
       leading: StarNumberBadge(number: surah.number),
       title: CustomText(

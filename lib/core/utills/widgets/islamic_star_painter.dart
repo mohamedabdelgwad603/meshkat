@@ -1,8 +1,7 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
+import 'package:mishkat/core/utills/widgets/ornaments.dart';
 
-// Paints the eight-point star (two overlapping squares) with optional rings used as decoration.
+// Paints a shamsa, the lobed medallion with an eight-point star used in illuminated Qurans; withRings adds a fine outer ring.
 class IslamicStarPainter extends CustomPainter {
   final Color color;
   final double strokeWidth;
@@ -10,7 +9,7 @@ class IslamicStarPainter extends CustomPainter {
   final double cornerRadius;
   final double innerRingRatio;
 
-  // Creates the painter with stroke color, width and ring option.
+  // Creates the painter with stroke color, width and ring option; cornerRadius and innerRingRatio are kept for older callers.
   const IslamicStarPainter({
     required this.color,
     this.strokeWidth = 1.5,
@@ -19,45 +18,20 @@ class IslamicStarPainter extends CustomPainter {
     this.innerRingRatio = 0.15,
   });
 
-  // Draws both rotated squares and, when enabled, two concentric rings.
+  // Draws the medallion centred in the canvas.
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth;
-    final center = size.center(Offset.zero);
-    final side = size.shortestSide * 0.6;
-    final rect = RRect.fromRectAndRadius(
-      Rect.fromCenter(center: center, width: side, height: side),
-      Radius.circular(cornerRadius),
-    );
-
-    canvas.drawRRect(rect, paint);
-    canvas.save();
-    canvas.translate(center.dx, center.dy);
-    canvas.rotate(math.pi / 4);
-    canvas.translate(-center.dx, -center.dy);
-    canvas.drawRRect(rect, paint);
-    canvas.restore();
-
-    if (withRings) {
-      canvas.drawCircle(center, size.shortestSide * innerRingRatio, paint);
-      canvas.drawCircle(center, size.shortestSide * 0.425, paint);
-    }
+    final radius = size.shortestSide * (withRings ? 0.4 : 0.46);
+    paintShamsa(canvas, size.center(Offset.zero), radius, color, strokeWidth: strokeWidth, outerRing: withRings);
   }
 
   // Repaints only when the visual parameters change.
   @override
   bool shouldRepaint(covariant IslamicStarPainter oldDelegate) =>
-      oldDelegate.color != color ||
-      oldDelegate.strokeWidth != strokeWidth ||
-      oldDelegate.withRings != withRings ||
-      oldDelegate.cornerRadius != cornerRadius ||
-      oldDelegate.innerRingRatio != innerRingRatio;
+      oldDelegate.color != color || oldDelegate.strokeWidth != strokeWidth || oldDelegate.withRings != withRings;
 }
 
-// Displays a decorative eight-point star of the given size and opacity.
+// Displays a decorative shamsa medallion of the given size and opacity.
 class IslamicStar extends StatelessWidget {
   final double size;
   final Color color;
@@ -66,7 +40,7 @@ class IslamicStar extends StatelessWidget {
   final double opacity;
   final double innerRingRatio;
 
-  // Creates a decorative star.
+  // Creates a decorative medallion.
   const IslamicStar({
     super.key,
     required this.size,
@@ -77,7 +51,7 @@ class IslamicStar extends StatelessWidget {
     this.innerRingRatio = 0.15,
   });
 
-  // Builds the star inside an excluded-from-semantics box.
+  // Builds the medallion inside an excluded-from-semantics box.
   @override
   Widget build(BuildContext context) {
     return ExcludeSemantics(

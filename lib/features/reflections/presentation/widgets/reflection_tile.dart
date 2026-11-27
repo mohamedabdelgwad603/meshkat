@@ -30,7 +30,7 @@ class ReflectionTile extends StatelessWidget {
     return Material(
       color: ColorsManager.surface,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20.r),
+        borderRadius: BorderRadius.circular(10.r),
         side: const BorderSide(color: ColorsManager.greyLight),
       ),
       clipBehavior: Clip.antiAlias,

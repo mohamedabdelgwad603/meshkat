@@ -31,7 +31,7 @@ class FajrBanner extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(14.w, 12.h, 8.w, 12.h),
       decoration: BoxDecoration(
         color: warning ? ColorsManager.redLight : ColorsManager.goldOverlay,
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(8.r),
       ),
       child: Row(
         children: [

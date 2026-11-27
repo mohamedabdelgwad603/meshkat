@@ -18,7 +18,7 @@ class SurahsSearchField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16.r),
+      borderRadius: BorderRadius.circular(8.r),
       borderSide: const BorderSide(color: ColorsManager.greyLight),
     );
     return TextField(

@@ -60,7 +60,7 @@ class HifzSessionFinished extends StatelessWidget {
               style: FilledButton.styleFrom(
                 backgroundColor: ColorsManager.secondry,
                 minimumSize: Size(0, 52.h),
-                shape: const StadiumBorder(),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
               ),
               child: CustomText(
                 text: TextManager.hifzTest,
@@ -70,7 +70,7 @@ class HifzSessionFinished extends StatelessWidget {
             verticalSpace(8.h),
             TextButton(
               onPressed: HifzSessionCubit.get(context).restart,
-              style: TextButton.styleFrom(minimumSize: Size(0, 48.h), shape: const StadiumBorder()),
+              style: TextButton.styleFrom(minimumSize: Size(0, 48.h), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r))),
               child: CustomText(
                 text: TextManager.hifzRestart,
                 style: getSemiBoldStyle(context: context, color: ColorsManager.white),

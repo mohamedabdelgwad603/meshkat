@@ -23,9 +23,9 @@ class HifzTestSummary extends StatelessWidget {
     final total = data.session.ayahs.length;
     return Container(
       padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 12.h),
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: ColorsManager.surface,
-        boxShadow: [BoxShadow(color: ColorsManager.shadow, blurRadius: 20.r, offset: Offset(0, -6.h))],
+        border: Border(top: BorderSide(color: ColorsManager.goldBorder, width: 0.8)),
       ),
       child: Row(
         children: [
@@ -57,7 +57,7 @@ class HifzTestSummary extends StatelessWidget {
             onPressed: data.ratedCount == 0 ? null : HifzTestCubit.get(context).restart,
             style: OutlinedButton.styleFrom(
               minimumSize: Size(0, 44.h),
-              shape: const StadiumBorder(),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
               side: const BorderSide(color: ColorsManager.primary),
             ),
             icon: Icon(AppIcons.restart, size: 18.r, color: ColorsManager.primary),

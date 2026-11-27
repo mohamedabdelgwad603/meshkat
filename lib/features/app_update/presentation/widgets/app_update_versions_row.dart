@@ -52,7 +52,7 @@ class _VersionCard extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: 12.h),
       decoration: BoxDecoration(
         color: highlighted ? ColorsManager.goldOverlay : ColorsManager.greyBackground,
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(8.r),
         border: Border.all(color: highlighted ? ColorsManager.goldBorder : ColorsManager.divider),
       ),
       child: Column(

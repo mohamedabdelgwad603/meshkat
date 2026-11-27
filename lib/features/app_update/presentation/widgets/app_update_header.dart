@@ -18,7 +18,7 @@ class AppUpdateHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(24.r),
+      borderRadius: BorderRadius.circular(10.r),
       child: Container(
         height: 168.h,
         color: ColorsManager.primary,
@@ -64,7 +64,7 @@ class _UpdateBadge extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
       decoration: BoxDecoration(
         color: ColorsManager.goldOverlay,
-        borderRadius: BorderRadius.circular(20.r),
+        borderRadius: BorderRadius.circular(10.r),
         border: Border.all(color: ColorsManager.goldBorder),
       ),
       child: Row(

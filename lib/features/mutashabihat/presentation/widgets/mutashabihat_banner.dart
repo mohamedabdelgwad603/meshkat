@@ -32,9 +32,9 @@ class MutashabihatBanner extends StatelessWidget {
           padding: EdgeInsets.only(top: 12.h),
           child: Material(
             color: ColorsManager.goldOverlay,
-            borderRadius: BorderRadius.circular(16.r),
+            borderRadius: BorderRadius.circular(8.r),
             child: InkWell(
-              borderRadius: BorderRadius.circular(16.r),
+              borderRadius: BorderRadius.circular(8.r),
               onTap: () => context.pushNamed(
                 PageName.mutashabihat,
                 arguments: MutashabihatArgs(surahNumber: surahNumber, ayahNumber: ayahNumber),

@@ -31,7 +31,7 @@ class TafsirTextCard extends StatelessWidget {
           padding: EdgeInsets.all(18.r),
           decoration: BoxDecoration(
             color: ColorsManager.surface,
-            borderRadius: BorderRadius.circular(22.r),
+            borderRadius: BorderRadius.circular(10.r),
             border: Border.all(color: ColorsManager.greyLight),
           ),
           child: Column(

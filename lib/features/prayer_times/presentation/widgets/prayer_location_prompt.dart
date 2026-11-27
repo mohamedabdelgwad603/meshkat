@@ -67,7 +67,7 @@ class PrayerLocationPrompt extends StatelessWidget {
               style: FilledButton.styleFrom(
                 backgroundColor: ColorsManager.primary,
                 minimumSize: Size(0, 52.h),
-                shape: const StadiumBorder(),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
               ),
               icon: Icon(AppIcons.myLocation, size: 20.r, color: ColorsManager.secondry),
               label: CustomText(
@@ -80,7 +80,7 @@ class PrayerLocationPrompt extends StatelessWidget {
               onPressed: () => pickCity(context),
               style: OutlinedButton.styleFrom(
                 minimumSize: Size(0, 52.h),
-                shape: const StadiumBorder(),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
                 side: const BorderSide(color: ColorsManager.primary),
               ),
               icon: Icon(AppIcons.city, size: 20.r, color: ColorsManager.primary),

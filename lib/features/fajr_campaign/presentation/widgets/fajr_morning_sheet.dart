@@ -23,7 +23,7 @@ Future<void> showFajrMorningSheet(BuildContext context) {
     context: context,
     showDragHandle: true,
     backgroundColor: ColorsManager.surface,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28.r))),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(10.r))),
     builder: (_) => BlocProvider(create: (_) => getIt<FajrMessageCubit>()..load(), child: const FajrMorningSheet()),
   );
 }
@@ -58,7 +58,7 @@ class FajrMorningSheet extends StatelessWidget {
                 return Container(
                   padding: EdgeInsets.all(16.r),
                   decoration:
-                      BoxDecoration(color: ColorsManager.primaryLight, borderRadius: BorderRadius.circular(18.r)),
+                      BoxDecoration(color: ColorsManager.primaryLight, borderRadius: BorderRadius.circular(8.r)),
                   child: Column(
                     children: [
                       CustomText(
@@ -94,7 +94,7 @@ class FajrMorningSheet extends StatelessWidget {
                 appNavigatorKey.currentContext?.pushNamed(PageName.adhkar);
               },
               style: FilledButton.styleFrom(
-                  backgroundColor: ColorsManager.primary, minimumSize: Size(0, 50.h), shape: const StadiumBorder()),
+                  backgroundColor: ColorsManager.primary, minimumSize: Size(0, 50.h), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r))),
               icon: Icon(AppIcons.sun, size: 20.r, color: ColorsManager.secondry),
               label: CustomText(
                   text: TextManager.fajrOpenAdhkar, style: getBoldStyle(context: context, color: ColorsManager.white)),

@@ -68,7 +68,7 @@ class _EditionChip extends StatelessWidget {
       button: true,
       child: Material(
         color: selected ? ColorsManager.primary : ColorsManager.surface,
-        shape: StadiumBorder(side: BorderSide(color: selected ? ColorsManager.primary : ColorsManager.greyLight)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r), side: BorderSide(color: selected ? ColorsManager.primary : ColorsManager.greyLight)),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,

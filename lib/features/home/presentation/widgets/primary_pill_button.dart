@@ -6,7 +6,7 @@ import 'package:mishkat/core/utills/functions/spacing.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/core/utills/app_icons.dart';
 
-// Rounded green button with a label and a forward chevron.
+// Green button with a label and a forward chevron.
 class PrimaryPillButton extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
@@ -24,7 +24,7 @@ class PrimaryPillButton extends StatelessWidget {
         foregroundColor: ColorsManager.white,
         minimumSize: Size(0, 44.h),
         padding: EdgeInsets.symmetric(horizontal: 18.w),
-        shape: const StadiumBorder(),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

@@ -21,7 +21,7 @@ class FajrShareCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(28.r),
+      borderRadius: BorderRadius.circular(10.r),
       child: SizedBox(
         width: 300.r,
         height: 360.r,

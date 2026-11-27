@@ -31,7 +31,7 @@ class TafsirPreviewCard extends StatelessWidget {
     return Material(
       color: ColorsManager.greyBackground,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18.r),
+        borderRadius: BorderRadius.circular(8.r),
         side: const BorderSide(color: ColorsManager.divider),
       ),
       clipBehavior: Clip.antiAlias,

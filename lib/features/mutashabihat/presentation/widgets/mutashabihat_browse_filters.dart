@@ -25,7 +25,7 @@ class MutashabihatBrowseFilters extends StatelessWidget {
     final cubit = MutashabihatBrowseCubit.get(context);
     final isArabic = context.locale.languageCode == 'ar';
     final border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16.r),
+      borderRadius: BorderRadius.circular(8.r),
       borderSide: const BorderSide(color: ColorsManager.greyLight),
     );
     return Padding(
@@ -106,12 +106,12 @@ class MutashabihatBrowseFilters extends StatelessWidget {
   }) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(18.r),
+      borderRadius: BorderRadius.circular(8.r),
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
         decoration: BoxDecoration(
           color: selected ? ColorsManager.primary : ColorsManager.surface,
-          borderRadius: BorderRadius.circular(18.r),
+          borderRadius: BorderRadius.circular(8.r),
           border: Border.all(color: selected ? ColorsManager.primary : ColorsManager.greyLight),
         ),
         child: Row(

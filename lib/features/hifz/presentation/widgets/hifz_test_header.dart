@@ -20,7 +20,7 @@ class HifzTestHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsetsDirectional.fromSTEB(14.w, 10.h, 6.w, 10.h),
-      decoration: BoxDecoration(color: ColorsManager.primaryLight, borderRadius: BorderRadius.circular(18.r)),
+      decoration: BoxDecoration(color: ColorsManager.primaryLight, borderRadius: BorderRadius.circular(8.r)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

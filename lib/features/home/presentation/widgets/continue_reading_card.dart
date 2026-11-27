@@ -12,6 +12,7 @@ import 'package:mishkat/core/utills/functions/localized_digits.dart';
 import 'package:mishkat/core/utills/functions/spacing.dart';
 import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
+import 'package:mishkat/core/utills/widgets/manuscript_card.dart';
 import 'package:mishkat/features/bookmarks/data/models/last_read_model.dart';
 import 'package:mishkat/features/bookmarks/presentation/cubit/bookmarks_cubit.dart';
 import 'package:mishkat/features/bookmarks/presentation/cubit/bookmarks_state.dart';
@@ -28,21 +29,13 @@ class ContinueReadingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 20.w),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: ColorsManager.surface,
-          borderRadius: BorderRadius.circular(22.r),
-          border: Border.all(color: ColorsManager.goldBorder, width: 0.8),
-          boxShadow: [BoxShadow(color: ColorsManager.shadow, blurRadius: 32.r, offset: Offset(0, 12.h))],
-        ),
-        child: Padding(
-          padding: EdgeInsets.all(20.r),
-          child: BlocBuilder<BookmarksCubit, BookmarksState>(
-            builder: (context, state) {
-              final lastRead = state is BookmarksSuccess ? state.lastRead : null;
-              return lastRead == null ? const _StartReadingContent() : _LastReadContent(lastRead: lastRead);
-            },
-          ),
+      child: ManuscriptCard(
+        padding: EdgeInsets.all(20.r),
+        child: BlocBuilder<BookmarksCubit, BookmarksState>(
+          builder: (context, state) {
+            final lastRead = state is BookmarksSuccess ? state.lastRead : null;
+            return lastRead == null ? const _StartReadingContent() : _LastReadContent(lastRead: lastRead);
+          },
         ),
       ),
     );

@@ -12,7 +12,7 @@ import 'package:mishkat/core/utills/widgets/round_icon_button.dart';
 import 'package:mishkat/features/layout/presentation/cubit/layout_cubit.dart';
 import 'package:mishkat/core/utills/app_icons.dart';
 
-// Green header with geometric decoration, greeting, app name and search button.
+// Deep green header with a gold shamsa, the greeting, the app name and the search button.
 class HomeHeader extends StatelessWidget {
   final double height;
 
@@ -30,15 +30,10 @@ class HomeHeader extends StatelessWidget {
         clipBehavior: Clip.hardEdge,
         children: [
           PositionedDirectional(
-            end: -60.w,
-            top: -40.h,
+            end: -50.w,
+            top: -30.h,
             child: IslamicStar(
-                size: 220.r, color: ColorsManager.secondry, strokeWidth: 0.9, withRings: true, opacity: 0.18),
-          ),
-          PositionedDirectional(
-            end: 150.w,
-            bottom: -50.h,
-            child: IslamicStar(size: 120.r, color: ColorsManager.secondry, strokeWidth: 1, opacity: 0.12),
+                size: 210.r, color: ColorsManager.secondry, strokeWidth: 0.8, withRings: true, opacity: 0.28),
           ),
           SafeArea(
             bottom: false,

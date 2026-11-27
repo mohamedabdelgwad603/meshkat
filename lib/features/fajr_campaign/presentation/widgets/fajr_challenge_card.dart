@@ -102,7 +102,7 @@ class FajrChallengeCard extends StatelessWidget {
                 ),
                 child: const FajrCertificateCard(),
               ),
-              style: FilledButton.styleFrom(backgroundColor: ColorsManager.primary, shape: const StadiumBorder()),
+              style: FilledButton.styleFrom(backgroundColor: ColorsManager.primary, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r))),
               icon: Icon(AppIcons.medal, size: 18.r, color: ColorsManager.secondry),
               label: CustomText(
                   text: TextManager.fajrShareCertificate,

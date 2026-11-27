@@ -22,7 +22,7 @@ Future<CityModel?> showCityPicker(BuildContext context) {
     isScrollControlled: true,
     showDragHandle: true,
     backgroundColor: ColorsManager.surface,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28.r))),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(10.r))),
     builder: (_) => BlocProvider(
       create: (_) => getIt<CitySearchCubit>()..load(),
       child: const CityPickerSheet(),
@@ -40,7 +40,7 @@ class CityPickerSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final isArabic = context.locale.languageCode == 'ar';
     final border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16.r),
+      borderRadius: BorderRadius.circular(8.r),
       borderSide: const BorderSide(color: ColorsManager.greyLight),
     );
     return Padding(
@@ -96,7 +96,7 @@ class CityPickerSheet extends StatelessWidget {
                       final city = state.cities[i];
                       return ListTile(
                         onTap: () => context.pop(city),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14.r)),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
                         leading: Icon(AppIcons.pin, size: 22.r, color: ColorsManager.secondryDark),
                         title: CustomText(
                           text: city.displayName(isArabic),

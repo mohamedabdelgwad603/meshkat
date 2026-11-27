@@ -32,7 +32,7 @@ class SurahArtwork extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
             color: ColorsManager.primaryMiddle,
-            borderRadius: BorderRadius.circular(36.r),
+            borderRadius: BorderRadius.circular(10.r),
             border: Border.all(color: ColorsManager.goldBorder),
           ),
           child: Stack(

@@ -7,6 +7,7 @@ import 'package:mishkat/config/themes/font_manager.dart';
 import 'package:mishkat/config/themes/text_styles.dart';
 import 'package:mishkat/core/utills/functions/spacing.dart';
 import 'package:mishkat/core/utills/text_manager.dart';
+import 'package:mishkat/core/utills/widgets/ornaments.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/features/prayer_times/presentation/cubit/prayer_times_cubit.dart';
 import 'package:mishkat/features/prayer_times/presentation/cubit/prayer_times_state.dart';
@@ -67,13 +68,9 @@ class _NextPrayerCardState extends State<NextPrayerCard> {
   Widget build(BuildContext context) {
     final now = DateTime.now();
     final (prayer, time) = widget.data.nextPrayer(now);
-    final radius = BorderRadius.circular(24.r);
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: radius,
-        border: Border.all(color: ColorsManager.goldBorder, width: 0.8),
-        boxShadow: [BoxShadow(color: ColorsManager.shadow, blurRadius: 18.r, offset: Offset(0, 6.h))],
-      ),
+    final radius = BorderRadius.circular(10.r);
+    return CustomPaint(
+      foregroundPainter: IlluminatedFramePainter(color: ColorsManager.goldBorder, radius: 10.r),
       child: ClipRRect(
         borderRadius: radius,
         child: NextPrayerBackground(
@@ -104,7 +101,7 @@ class _NextPrayerCardState extends State<NextPrayerCard> {
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
                   decoration:
-                      BoxDecoration(color: ColorsManager.whiteOverlay, borderRadius: BorderRadius.circular(14.r)),
+                      BoxDecoration(color: ColorsManager.whiteOverlay, borderRadius: BorderRadius.circular(8.r)),
                   child: CustomText(
                     text: TextManager.prayerRemaining,
                     args: [formatCountdown(context, time.difference(now))],

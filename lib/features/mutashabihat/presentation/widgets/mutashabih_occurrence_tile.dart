@@ -26,7 +26,7 @@ class MutashabihOccurrenceTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final isArabic = context.locale.languageCode == 'ar';
     return InkWell(
-      borderRadius: BorderRadius.circular(14.r),
+      borderRadius: BorderRadius.circular(8.r),
       onTap: () => context.pushNamed(
         PageName.reader,
         arguments: ReaderArgs(surahNumber: ayah.surahNumber, initialAyah: ayah.ayahNumber),

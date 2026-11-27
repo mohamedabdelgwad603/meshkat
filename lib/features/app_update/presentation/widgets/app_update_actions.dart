@@ -28,7 +28,7 @@ class AppUpdateActions extends StatelessWidget {
             backgroundColor: ColorsManager.primary,
             foregroundColor: ColorsManager.white,
             minimumSize: Size(0, 52.h),
-            shape: const StadiumBorder(),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -46,7 +46,7 @@ class AppUpdateActions extends StatelessWidget {
           verticalSpace(6.h),
           TextButton(
             onPressed: () => context.pop(),
-            style: TextButton.styleFrom(minimumSize: Size(0, 44.h), shape: const StadiumBorder()),
+            style: TextButton.styleFrom(minimumSize: Size(0, 44.h), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r))),
             child: CustomText(
               text: TextManager.updateLater,
               style: getSemiBoldStyle(context: context, color: ColorsManager.grey),

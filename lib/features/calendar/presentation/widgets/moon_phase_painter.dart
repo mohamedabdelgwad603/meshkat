@@ -10,21 +10,20 @@ class MoonPhasePainter extends CustomPainter {
   // Creates the painter for the given Hijri day.
   const MoonPhasePainter({required this.hijriDay});
 
-  // Draws a soft halo, the dim disk and the lit part bounded by the terminator.
+  // Draws the dim disk inside a fine gold ring and the lit part bounded by the terminator.
   @override
   void paint(Canvas canvas, Size size) {
     final center = size.center(Offset.zero);
     final r = size.shortestSide / 2 * 0.62;
-    final halo = Rect.fromCircle(center: center, radius: r * 1.6);
+    canvas.drawCircle(center, r, Paint()..color = ColorsManager.whiteOverlay);
     canvas.drawCircle(
       center,
-      r * 1.6,
+      r * 1.18,
       Paint()
-        ..shader = RadialGradient(
-          colors: [ColorsManager.dawnGlow.withValues(alpha: 0.28), ColorsManager.dawnGlow.withValues(alpha: 0)],
-        ).createShader(halo),
+        ..color = ColorsManager.secondry.withValues(alpha: 0.5)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.8,
     );
-    canvas.drawCircle(center, r, Paint()..color = ColorsManager.starLight.withValues(alpha: 0.1));
     final phase = (hijriDay / 29.53).clamp(0.0, 0.999);
     final k = math.cos(2 * math.pi * phase);
     final disk = Rect.fromCircle(center: center, radius: r);
@@ -39,12 +38,7 @@ class MoonPhasePainter extends CustomPainter {
       canvas.translate(center.dx * 2, 0);
       canvas.scale(-1, 1);
     }
-    canvas.drawPath(
-      lit,
-      Paint()
-        ..shader =
-            const RadialGradient(colors: [ColorsManager.starLight, ColorsManager.windowLight]).createShader(disk),
-    );
+    canvas.drawPath(lit, Paint()..color = ColorsManager.windowLight);
     canvas.restore();
   }
 

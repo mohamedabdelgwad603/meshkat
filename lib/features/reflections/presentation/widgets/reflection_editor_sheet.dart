@@ -20,7 +20,7 @@ Future<void> showReflectionEditor(BuildContext context, SaveReflectionParams tar
     isScrollControlled: true,
     showDragHandle: true,
     backgroundColor: ColorsManager.surface,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28.r))),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(10.r))),
     builder: (_) => ReflectionEditorSheet(target: target),
   );
 }
@@ -103,7 +103,7 @@ class _ReflectionEditorSheetState extends State<ReflectionEditorSheet> {
                 verticalSpace(4.h),
                 TextButton.icon(
                   onPressed: _busy ? null : _delete,
-                  style: TextButton.styleFrom(minimumSize: Size(0, 44.h), shape: const StadiumBorder()),
+                  style: TextButton.styleFrom(minimumSize: Size(0, 44.h), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r))),
                   icon: Icon(AppIcons.trash, size: 18.r, color: ColorsManager.red),
                   label: CustomText(
                     text: TextManager.deleteReflection,
@@ -121,7 +121,7 @@ class _ReflectionEditorSheetState extends State<ReflectionEditorSheet> {
   // Builds the multi-line box where the reflection is typed.
   Widget _buildTextField(BuildContext context) {
     final border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(18.r),
+      borderRadius: BorderRadius.circular(8.r),
       borderSide: const BorderSide(color: ColorsManager.greyLight),
     );
     return TextField(
@@ -157,7 +157,7 @@ class _ReflectionEditorSheetState extends State<ReflectionEditorSheet> {
         foregroundColor: ColorsManager.white,
         disabledBackgroundColor: ColorsManager.track,
         minimumSize: Size(0, 52.h),
-        shape: const StadiumBorder(),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

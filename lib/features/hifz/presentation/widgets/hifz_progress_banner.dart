@@ -25,7 +25,7 @@ class HifzProgressBanner extends StatelessWidget {
           padding: EdgeInsets.all(14.r),
           decoration: BoxDecoration(
             color: ColorsManager.primary,
-            borderRadius: BorderRadius.circular(20.r),
+            borderRadius: BorderRadius.circular(10.r),
           ),
           child: Row(
             children: [

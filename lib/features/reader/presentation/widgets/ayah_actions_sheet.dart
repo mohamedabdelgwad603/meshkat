@@ -100,7 +100,7 @@ class _SheetContent extends StatelessWidget {
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * _maxHeightFactor),
       decoration: BoxDecoration(
         color: ColorsManager.surface,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(14.r)),
         boxShadow: [BoxShadow(color: ColorsManager.shadow, blurRadius: 36.r, offset: Offset(0, -10.h))],
       ),
       padding: EdgeInsets.fromLTRB(20.w, 10.h, 20.w, 16.h + MediaQuery.paddingOf(context).bottom),

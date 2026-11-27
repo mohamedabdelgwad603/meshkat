@@ -65,7 +65,7 @@ class ReciterRow extends StatelessWidget {
                 minimumSize: Size(0, 40.h),
                 padding: EdgeInsets.symmetric(horizontal: 14.w),
                 side: const BorderSide(color: ColorsManager.goldBorder),
-                shape: const StadiumBorder(),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
               ),
               child: CustomText(
                 text: TextManager.changeReciter,

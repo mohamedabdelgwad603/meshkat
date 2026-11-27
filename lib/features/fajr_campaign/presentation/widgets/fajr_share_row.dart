@@ -65,7 +65,7 @@ class FajrShareRow extends StatelessWidget {
         onPressed: () => onTap(buttonContext),
         style: OutlinedButton.styleFrom(
           minimumSize: Size(0, 48.h),
-          shape: const StadiumBorder(),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
           side: const BorderSide(color: ColorsManager.goldBorder),
           backgroundColor: ColorsManager.whiteOverlay,
         ),

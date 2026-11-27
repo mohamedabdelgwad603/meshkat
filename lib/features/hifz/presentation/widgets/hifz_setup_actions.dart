@@ -25,9 +25,9 @@ class HifzSetupActions extends StatelessWidget {
         final data = state is HifzSetupSuccess ? state.data : null;
         return Container(
           padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 12.h),
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             color: ColorsManager.surface,
-            boxShadow: [BoxShadow(color: ColorsManager.shadow, blurRadius: 20.r, offset: Offset(0, -6.h))],
+            border: Border(top: BorderSide(color: ColorsManager.goldBorder, width: 0.8)),
           ),
           child: Row(
             children: [
@@ -36,7 +36,7 @@ class HifzSetupActions extends StatelessWidget {
                   onPressed: data == null ? null : () => _open(context, PageName.hifzTest, data),
                   style: OutlinedButton.styleFrom(
                     minimumSize: Size(0, 52.h),
-                    shape: const StadiumBorder(),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
                     side: const BorderSide(color: ColorsManager.primary),
                   ),
                   child: _buildLabel(context, AppIcons.exam, TextManager.hifzTest, ColorsManager.primary),
@@ -49,7 +49,7 @@ class HifzSetupActions extends StatelessWidget {
                   style: FilledButton.styleFrom(
                     backgroundColor: ColorsManager.primary,
                     minimumSize: Size(0, 52.h),
-                    shape: const StadiumBorder(),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
                   ),
                   child: _buildLabel(context, AppIcons.play, TextManager.hifzStart, ColorsManager.white),
                 ),

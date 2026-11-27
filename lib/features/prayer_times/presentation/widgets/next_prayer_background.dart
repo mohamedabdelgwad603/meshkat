@@ -2,9 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:mishkat/config/themes/color_manager.dart';
-import 'package:mishkat/core/utills/widgets/star_lattice.dart';
 
-// Green backdrop of the next prayer card: a star lattice, a gold mihrab arch framing the content and two hanging lanterns.
+// Green backdrop of the next prayer card: a gold mihrab arch framing the content and two hanging lanterns.
 class NextPrayerBackground extends StatelessWidget {
   final Widget child;
 
@@ -25,7 +24,7 @@ class NextPrayerBackground extends StatelessWidget {
   }
 }
 
-// Paints the gradient, lattice, mihrab arch and lanterns.
+// Paints the flat panel, the mihrab arch and the lanterns.
 class _NextPrayerPainter extends CustomPainter {
   // Creates the painter.
   const _NextPrayerPainter();
@@ -33,36 +32,11 @@ class _NextPrayerPainter extends CustomPainter {
   // Draws every layer from back to front.
   @override
   void paint(Canvas canvas, Size size) {
-    _paintGradient(canvas, size);
-    paintStarLattice(canvas, size, ColorsManager.secondry.withValues(alpha: 0.07));
+    canvas.drawRect(Offset.zero & size, Paint()..color = ColorsManager.primary);
     _paintArch(canvas, size);
     final lanternSize = math.min(size.width * 0.07, size.height * 0.16);
     _paintLantern(canvas, Offset(size.width * 0.09, 0), size.height * 0.2, lanternSize);
     _paintLantern(canvas, Offset(size.width * 0.91, 0), size.height * 0.32, lanternSize);
-  }
-
-  // Fills a deep green gradient with a soft gold light from the top centre.
-  void _paintGradient(Canvas canvas, Size size) {
-    final rect = Offset.zero & size;
-    canvas.drawRect(
-      rect,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [ColorsManager.primary, ColorsManager.primaryMiddle],
-        ).createShader(rect),
-    );
-    final glow = Offset(size.width / 2, size.height * 0.15);
-    final radius = size.width * 0.6;
-    canvas.drawCircle(
-      glow,
-      radius,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [ColorsManager.dawnGlow.withValues(alpha: 0.14), ColorsManager.dawnGlow.withValues(alpha: 0)],
-        ).createShader(Rect.fromCircle(center: glow, radius: radius)),
-    );
   }
 
   // Draws a pointed mihrab arch in a double gold line, rising from the bottom edge around the content.
@@ -92,22 +66,12 @@ class _NextPrayerPainter extends CustomPainter {
     canvas.drawCircle(finial, 2.2, Paint()..color = ColorsManager.secondry.withValues(alpha: 0.55));
   }
 
-  // Draws a lantern hanging on a thin chain: glow, cap, hexagonal glass body with lit core, and a bottom tip.
+  // Draws a lantern hanging on a thin chain: cap, hexagonal glass body with a centre bar, and a bottom tip.
   void _paintLantern(Canvas canvas, Offset top, double chain, double width) {
     final gold = Paint()..color = ColorsManager.secondry.withValues(alpha: 0.75);
     canvas.drawLine(top, top + Offset(0, chain), gold..strokeWidth = 0.8);
     final bodyTop = top.dy + chain + width * 0.35;
     final bodyHeight = width * 1.25;
-    final center = Offset(top.dx, bodyTop + bodyHeight / 2);
-    final haloRadius = width * 2.4;
-    canvas.drawCircle(
-      center,
-      haloRadius,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [ColorsManager.dawnGlow.withValues(alpha: 0.3), ColorsManager.dawnGlow.withValues(alpha: 0)],
-        ).createShader(Rect.fromCircle(center: center, radius: haloRadius)),
-    );
     final x = top.dx;
     final w = width / 2;
     canvas.drawPath(

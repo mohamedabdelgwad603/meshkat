@@ -32,7 +32,7 @@ class HifzStepper extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 8.h),
-      decoration: BoxDecoration(color: ColorsManager.greyBackground, borderRadius: BorderRadius.circular(16.r)),
+      decoration: BoxDecoration(color: ColorsManager.greyBackground, borderRadius: BorderRadius.circular(8.r)),
       child: Column(
         children: [
           CustomText(text: label, style: getMediumStyle(context: context, fontSize: 12.sp, color: ColorsManager.grey)),

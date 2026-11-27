@@ -26,7 +26,7 @@ class MutashabihatHeader extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(16.w, 14.h, 16.w, 14.h),
       decoration: BoxDecoration(
         color: ColorsManager.surface,
-        borderRadius: BorderRadius.circular(22.r),
+        borderRadius: BorderRadius.circular(10.r),
         border: Border.all(color: ColorsManager.secondry, width: 1.2),
       ),
       child: Column(

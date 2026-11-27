@@ -20,7 +20,7 @@ class SurahsTabSwitcher extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.all(4.r),
-      decoration: BoxDecoration(color: ColorsManager.track, borderRadius: BorderRadius.circular(16.r)),
+      decoration: BoxDecoration(color: ColorsManager.track, borderRadius: BorderRadius.circular(8.r)),
       child: Row(
         children: [
           for (var i = 0; i < _labels.length; i++)

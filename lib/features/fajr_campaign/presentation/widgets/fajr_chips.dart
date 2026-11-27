@@ -24,13 +24,13 @@ class FajrChips<T> extends StatelessWidget {
         for (final option in options)
           InkWell(
             onTap: onSelected == null ? null : () => onSelected!(option),
-            borderRadius: BorderRadius.circular(16.r),
+            borderRadius: BorderRadius.circular(8.r),
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 180),
               padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
               decoration: BoxDecoration(
                 color: option == selected ? ColorsManager.primary : ColorsManager.greyBackground,
-                borderRadius: BorderRadius.circular(16.r),
+                borderRadius: BorderRadius.circular(8.r),
                 border: Border.all(color: option == selected ? ColorsManager.primary : ColorsManager.greyLight),
               ),
               child: CustomText(

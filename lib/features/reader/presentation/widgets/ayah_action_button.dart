@@ -27,7 +27,7 @@ class AyahActionButton extends StatelessWidget {
     return Expanded(
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(18.r),
+        borderRadius: BorderRadius.circular(8.r),
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: 2.h),
           child: Column(
@@ -37,7 +37,7 @@ class AyahActionButton extends StatelessWidget {
                 height: 52.r,
                 decoration: BoxDecoration(
                   color: isPrimary ? ColorsManager.primary : ColorsManager.primaryLight,
-                  borderRadius: BorderRadius.circular(18.r),
+                  borderRadius: BorderRadius.circular(8.r),
                 ),
                 child: Icon(icon, size: 22.r, color: isPrimary ? ColorsManager.white : ColorsManager.primary),
               ),

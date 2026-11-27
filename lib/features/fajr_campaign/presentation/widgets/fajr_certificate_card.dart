@@ -8,7 +8,7 @@ import 'package:mishkat/core/utills/functions/spacing.dart';
 import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/app_logo.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
-import 'package:mishkat/features/fajr_campaign/presentation/widgets/fajr_pattern_card.dart';
+import 'package:mishkat/core/utills/widgets/ornaments.dart';
 import 'package:mishkat/features/fajr_campaign/presentation/widgets/fajr_store_qr_row.dart';
 import 'package:mishkat/core/utills/app_icons.dart';
 
@@ -23,16 +23,12 @@ class FajrCertificateCard extends StatelessWidget {
     return Container(
       width: 320.r,
       padding: EdgeInsets.all(8.r),
-      decoration: BoxDecoration(color: ColorsManager.primary, borderRadius: BorderRadius.circular(24.r)),
+      decoration: BoxDecoration(color: ColorsManager.primary, borderRadius: BorderRadius.circular(10.r)),
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
-        decoration: BoxDecoration(
-          color: ColorsManager.surface,
-          borderRadius: BorderRadius.circular(18.r),
-          border: Border.all(color: ColorsManager.secondry, width: 2),
-        ),
+        decoration: BoxDecoration(color: ColorsManager.surface, borderRadius: BorderRadius.circular(8.r)),
         child: CustomPaint(
-          painter: const StarLatticePainter(opacity: 0.08, cell: 38),
+          foregroundPainter: IlluminatedFramePainter(color: ColorsManager.secondry, radius: 8.r),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [

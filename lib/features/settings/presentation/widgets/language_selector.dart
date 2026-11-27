@@ -53,7 +53,7 @@ class _LanguageOption extends StatelessWidget {
           backgroundColor: selected ? ColorsManager.primary : ColorsManager.surface,
           disabledBackgroundColor: ColorsManager.primary,
           side: BorderSide(color: selected ? ColorsManager.primary : ColorsManager.greyLight),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14.r)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
         ),
         child: CustomText(
           text: label,

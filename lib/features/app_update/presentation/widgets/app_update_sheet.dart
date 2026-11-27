@@ -22,7 +22,7 @@ Future<void> showAppUpdateSheet(BuildContext context, AppUpdateModel update) {
     enableDrag: !update.forceUpdate,
     showDragHandle: !update.forceUpdate,
     backgroundColor: ColorsManager.surface,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28.r))),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(14.r))),
     builder: (_) => BlocProvider.value(
       value: AppUpdateCubit.get(context),
       child: AppUpdateSheet(update: update),

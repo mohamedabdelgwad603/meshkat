@@ -22,7 +22,7 @@ Future<ReciterModel?> showReciterPicker(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28.r))),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(14.r))),
     builder: (_) => ReciterPickerSheet(reciters: reciters, selectedId: selectedId),
   );
 }

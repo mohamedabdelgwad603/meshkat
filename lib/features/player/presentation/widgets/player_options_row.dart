@@ -72,7 +72,7 @@ class _OptionPill extends StatelessWidget {
       child: Material(
         color: active ? ColorsManager.goldOverlay : ColorsManager.whiteOverlay,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14.r),
+          borderRadius: BorderRadius.circular(8.r),
           side: BorderSide(color: active ? ColorsManager.goldBorder : ColorsManager.whiteBorder),
         ),
         clipBehavior: Clip.antiAlias,

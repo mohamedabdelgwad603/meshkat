@@ -65,14 +65,14 @@ class HifzChoiceChips<T> extends StatelessWidget {
       button: true,
       child: InkWell(
         onTap: () => onSelected(option),
-        borderRadius: BorderRadius.circular(14.r),
+        borderRadius: BorderRadius.circular(8.r),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
           height: 40.h,
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: isSelected ? ColorsManager.primary : ColorsManager.greyBackground,
-            borderRadius: BorderRadius.circular(14.r),
+            borderRadius: BorderRadius.circular(8.r),
             border: Border.all(color: isSelected ? ColorsManager.primary : ColorsManager.greyLight),
           ),
           child: CustomText(

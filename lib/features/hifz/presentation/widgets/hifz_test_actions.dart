@@ -105,10 +105,10 @@ class HifzTestActions extends StatelessWidget {
   }) {
     return Material(
       color: background,
-      borderRadius: BorderRadius.circular(14.r),
+      borderRadius: BorderRadius.circular(8.r),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14.r),
+        borderRadius: BorderRadius.circular(8.r),
         child: SizedBox(
           height: 42.h,
           child: Row(

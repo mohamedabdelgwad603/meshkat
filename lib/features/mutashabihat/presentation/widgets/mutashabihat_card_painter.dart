@@ -1,51 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:mishkat/config/themes/color_manager.dart';
-import 'package:mishkat/core/utills/widgets/islamic_star_painter.dart';
-import 'package:mishkat/core/utills/widgets/star_lattice.dart';
+import 'package:mishkat/core/utills/widgets/ornaments.dart';
 
-// Paints the similar-phrases home card: deep green with a star lattice and two overlapping gold stars, like two matching verses.
+// Paints the similar-phrases card motif: two overlapping gold shamsas, like two matching verses, on the end side.
 class MutashabihatCardPainter extends CustomPainter {
   final TextDirection textDirection;
 
-  // Creates the painter; the stars sit on the end side, away from the text.
+  // Creates the painter; the medallions sit on the end side, away from the text.
   const MutashabihatCardPainter({required this.textDirection});
 
-  // Draws the gradient, glow, lattice and the twin stars.
+  // Draws the twin medallions.
   @override
   void paint(Canvas canvas, Size size) {
-    final rect = Offset.zero & size;
-    canvas.drawRect(
-      rect,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [ColorsManager.primary, ColorsManager.primaryMiddle],
-        ).createShader(rect),
-    );
-    final endX = textDirection == TextDirection.rtl ? size.height * 0.62 : size.width - size.height * 0.62;
-    final center = Offset(endX, size.height / 2);
-    final glowRadius = size.height * 1.1;
-    canvas.drawCircle(
-      center,
-      glowRadius,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [ColorsManager.dawnGlow.withValues(alpha: 0.22), ColorsManager.dawnGlow.withValues(alpha: 0)],
-        ).createShader(Rect.fromCircle(center: center, radius: glowRadius)),
-    );
-    paintStarLattice(canvas, size, ColorsManager.secondry.withValues(alpha: 0.07), cell: 40);
-    final star = size.height * 0.78;
-    for (final (dx, alpha) in [(-0.2, 0.55), (0.2, 0.3)]) {
-      canvas.save();
-      canvas.translate(center.dx + dx * star - star / 2, center.dy - star / 2);
-      IslamicStarPainter(
-        color: ColorsManager.secondry.withValues(alpha: alpha),
-        strokeWidth: 1.1,
-        withRings: true,
-      ).paint(canvas, Size.square(star));
-      canvas.restore();
-    }
+    final rtl = textDirection == TextDirection.rtl;
+    final r = size.height * 0.3;
+    final cx = rtl ? size.height * 0.62 : size.width - size.height * 0.62;
+    final cy = size.height / 2;
+    paintShamsa(canvas, Offset(cx - r * 0.45, cy), r, ColorsManager.secondry.withValues(alpha: 0.85), strokeWidth: 1);
+    paintShamsa(canvas, Offset(cx + r * 0.45, cy), r, ColorsManager.secondry.withValues(alpha: 0.45), strokeWidth: 1);
   }
 
   // Repaints only when the direction changes.

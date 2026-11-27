@@ -5,7 +5,7 @@ import 'package:mishkat/config/themes/text_styles.dart';
 import 'package:mishkat/core/utills/functions/spacing.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 
-// One bottom-bar item with a pill behind the icon when active.
+// One bottom-bar item with a small gold lozenge above the icon when active.
 class AppBottomNavItem extends StatelessWidget {
   final IconData icon;
   final IconData activeIcon;
@@ -23,7 +23,7 @@ class AppBottomNavItem extends StatelessWidget {
     required this.onTap,
   });
 
-  // Builds the icon pill and its label.
+  // Builds the lozenge, the icon and its label.
   @override
   Widget build(BuildContext context) {
     final color = isActive ? ColorsManager.primary : ColorsManager.grey;
@@ -39,15 +39,16 @@ class AppBottomNavItem extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                AnimatedContainer(
-                  duration: const Duration(milliseconds: 220),
-                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
-                  decoration: BoxDecoration(
-                    color: isActive ? ColorsManager.primaryLight : ColorsManager.transparent,
-                    borderRadius: BorderRadius.circular(14.r),
+                AnimatedOpacity(
+                  duration: const Duration(milliseconds: 200),
+                  opacity: isActive ? 1 : 0,
+                  child: Transform.rotate(
+                    angle: 0.785398,
+                    child: Container(width: 5.r, height: 5.r, color: ColorsManager.secondry),
                   ),
-                  child: Icon(isActive ? activeIcon : icon, size: 22.r, color: color),
                 ),
+                verticalSpace(5.h),
+                Icon(isActive ? activeIcon : icon, size: 22.r, color: color),
                 verticalSpace(4.h),
                 CustomText(
                   text: label,

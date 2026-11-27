@@ -125,7 +125,7 @@ class FajrSetupChecklist extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(12.w, 10.h, 8.w, 10.h),
       decoration: BoxDecoration(
         color: ColorsManager.surface,
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(8.r),
         border: Border.all(color: ColorsManager.greyLight),
       ),
       child: Row(
@@ -154,7 +154,7 @@ class FajrSetupChecklist extends StatelessWidget {
             onPressed: onTap,
             style: FilledButton.styleFrom(
               backgroundColor: ColorsManager.primary,
-              shape: const StadiumBorder(),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
               padding: EdgeInsets.symmetric(horizontal: 14.w),
               minimumSize: Size(0, 36.h),
             ),

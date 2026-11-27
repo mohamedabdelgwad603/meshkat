@@ -29,7 +29,7 @@ class CurrentAyahStrip extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 12.h),
           decoration: BoxDecoration(
             color: ColorsManager.whiteOverlay,
-            borderRadius: BorderRadius.circular(20.r),
+            borderRadius: BorderRadius.circular(10.r),
             border: Border.all(color: ColorsManager.whiteBorder),
           ),
           child: Column(

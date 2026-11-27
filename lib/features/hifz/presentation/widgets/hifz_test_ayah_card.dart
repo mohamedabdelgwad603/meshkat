@@ -35,7 +35,7 @@ class HifzTestAyahCard extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(14.w, 12.h, 14.w, 10.h),
       decoration: BoxDecoration(
         color: ColorsManager.surface,
-        borderRadius: BorderRadius.circular(20.r),
+        borderRadius: BorderRadius.circular(10.r),
         border: Border.all(color: borderColor, width: result == null ? 1 : 1.6),
       ),
       child: Column(

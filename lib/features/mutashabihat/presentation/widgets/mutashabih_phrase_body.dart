@@ -50,7 +50,7 @@ class MutashabihPhraseBody extends StatelessWidget {
                               padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 2.h),
                               decoration: BoxDecoration(
                                 color: ColorsManager.surface,
-                                borderRadius: BorderRadius.circular(18.r),
+                                borderRadius: BorderRadius.circular(8.r),
                                 border: Border.all(color: ColorsManager.greyLight),
                               ),
                               child: MutashabihOccurrenceTile(ayah: phrase.otherAyahs[i - 1]),
@@ -70,7 +70,7 @@ class MutashabihPhraseBody extends StatelessWidget {
   Widget _buildHeader(BuildContext context, MutashabihPhraseDetailsModel phrase) {
     return Container(
       padding: EdgeInsets.all(16.r),
-      decoration: BoxDecoration(color: ColorsManager.primary, borderRadius: BorderRadius.circular(22.r)),
+      decoration: BoxDecoration(color: ColorsManager.primary, borderRadius: BorderRadius.circular(10.r)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

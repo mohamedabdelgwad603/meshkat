@@ -23,7 +23,7 @@ class HifzSessionAyahCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: ColorsManager.surface,
-        borderRadius: BorderRadius.circular(28.r),
+        borderRadius: BorderRadius.circular(10.r),
         border: Border.all(
           color: data.isRecitePause ? ColorsManager.secondry : ColorsManager.transparent,
           width: 2,

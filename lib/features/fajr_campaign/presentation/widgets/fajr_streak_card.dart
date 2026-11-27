@@ -71,7 +71,7 @@ class FajrAlarmToggleChip extends StatelessWidget {
         final settings = state.data.settings;
         final on = settings.masterEnabled && settings.alarmEnabled;
         return InkWell(
-          borderRadius: BorderRadius.circular(18.r),
+          borderRadius: BorderRadius.circular(8.r),
           onTap: () {
             FajrNotificationsCubit.get(context).update(
               settings.copyWith(masterEnabled: on ? settings.masterEnabled : true, alarmEnabled: !on),
@@ -82,7 +82,7 @@ class FajrAlarmToggleChip extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 7.h),
             decoration: BoxDecoration(
               color: on ? ColorsManager.secondry : ColorsManager.whiteOverlay,
-              borderRadius: BorderRadius.circular(18.r),
+              borderRadius: BorderRadius.circular(8.r),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,

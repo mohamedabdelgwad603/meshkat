@@ -25,7 +25,7 @@ class ReflectionDeleteDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return AlertDialog(
       backgroundColor: ColorsManager.surface,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24.r)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
       title:
           CustomText(text: TextManager.deleteReflectionTitle, style: getBoldStyle(context: context, fontSize: 17.sp)),
       content: CustomText(

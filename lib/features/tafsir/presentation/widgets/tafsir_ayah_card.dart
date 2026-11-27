@@ -36,7 +36,7 @@ class TafsirAyahCard extends StatelessWidget {
         final surahName = success == null ? '' : (isArabic ? success.surah.shortName : success.surah.englishName);
         return Container(
           clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(color: ColorsManager.primary, borderRadius: BorderRadius.circular(24.r)),
+          decoration: BoxDecoration(color: ColorsManager.primary, borderRadius: BorderRadius.circular(10.r)),
           child: Stack(
             children: [
               PositionedDirectional(

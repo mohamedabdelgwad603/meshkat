@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mishkat/config/themes/color_manager.dart';
 import 'package:mishkat/config/themes/font_manager.dart';
 
-// Provides the app-wide Material theme built on the Mishkat palette.
+// Provides the app-wide Material theme built on the Mishkat manuscript palette.
 class AppTheme {
   AppTheme._();
 
@@ -20,8 +20,10 @@ class AppTheme {
         onSurface: ColorsManager.onSurface,
         error: ColorsManager.red,
       ),
-      splashFactory: InkSparkle.splashFactory,
+      splashFactory: InkRipple.splashFactory,
       dividerColor: ColorsManager.divider,
+      dividerTheme: const DividerThemeData(color: ColorsManager.divider, thickness: 0.8, space: 1),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(color: ColorsManager.secondry),
       sliderTheme: const SliderThemeData(
         activeTrackColor: ColorsManager.secondry,
         thumbColor: ColorsManager.secondry,
@@ -34,6 +36,12 @@ class AppTheme {
       snackBarTheme: const SnackBarThemeData(
         backgroundColor: ColorsManager.primary,
         behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8))),
+      ),
+      dialogTheme: const DialogThemeData(
+        backgroundColor: ColorsManager.surface,
+        surfaceTintColor: ColorsManager.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(10))),
       ),
     );
   }

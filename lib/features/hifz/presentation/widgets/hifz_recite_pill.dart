@@ -73,7 +73,7 @@ class _HifzRecitePillState extends State<HifzRecitePill> with SingleTickerProvid
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-        decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(20.r)),
+        decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(10.r)),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [

@@ -37,7 +37,7 @@ class _MutashabihPhraseCardState extends State<MutashabihPhraseCard> {
       padding: EdgeInsets.fromLTRB(14.w, 12.h, 14.w, 6.h),
       decoration: BoxDecoration(
         color: ColorsManager.surface,
-        borderRadius: BorderRadius.circular(20.r),
+        borderRadius: BorderRadius.circular(10.r),
         border: Border.all(color: ColorsManager.greyLight),
       ),
       child: Column(
@@ -45,7 +45,7 @@ class _MutashabihPhraseCardState extends State<MutashabihPhraseCard> {
         children: [
           Container(
             padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-            decoration: BoxDecoration(color: ColorsManager.goldOverlay, borderRadius: BorderRadius.circular(14.r)),
+            decoration: BoxDecoration(color: ColorsManager.goldOverlay, borderRadius: BorderRadius.circular(8.r)),
             child: CustomText(
               text: phrase.text,
               translate: false,

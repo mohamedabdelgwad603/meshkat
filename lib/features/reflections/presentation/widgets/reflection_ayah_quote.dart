@@ -31,7 +31,7 @@ class ReflectionAyahQuote extends StatelessWidget {
       padding: EdgeInsetsDirectional.fromSTEB(14.w, 10.h, 14.w, 10.h),
       decoration: BoxDecoration(
         color: ColorsManager.primaryLight,
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(8.r),
         border: BorderDirectional(start: BorderSide(color: ColorsManager.secondry, width: 3.w)),
       ),
       child: Column(

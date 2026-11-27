@@ -15,7 +15,7 @@ Future<void> showFajrShareSheet(BuildContext context, {required String fileName,
     isScrollControlled: true,
     showDragHandle: true,
     backgroundColor: ColorsManager.surface,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28.r))),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(14.r))),
     builder: (_) => FajrShareSheet(fileName: fileName, text: text, child: child),
   );
 }
@@ -49,7 +49,7 @@ class FajrShareSheet extends StatelessWidget {
                 style: FilledButton.styleFrom(
                   backgroundColor: ColorsManager.primary,
                   minimumSize: Size(0, 50.h),
-                  shape: const StadiumBorder(),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
                 ),
                 icon: Icon(AppIcons.export, size: 20.r, color: ColorsManager.secondry),
                 label: CustomText(

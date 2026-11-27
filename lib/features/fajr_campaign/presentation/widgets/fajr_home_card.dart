@@ -9,6 +9,7 @@ import 'package:mishkat/core/utills/extentions/build_context_extention.dart';
 import 'package:mishkat/core/utills/functions/localized_digits.dart';
 import 'package:mishkat/core/utills/functions/spacing.dart';
 import 'package:mishkat/core/utills/text_manager.dart';
+import 'package:mishkat/core/utills/widgets/ornaments.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/core/utills/app_icons.dart';
 import 'package:mishkat/features/fajr_campaign/presentation/cubit/fajr_notifications_cubit.dart';
@@ -45,113 +46,112 @@ class _FajrHomeCardState extends State<FajrHomeCard> {
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 20.w),
-      child: Material(
-        color: ColorsManager.nightSky,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(22.r),
-          side: const BorderSide(color: ColorsManager.goldBorder, width: 0.8),
-        ),
-        elevation: 0,
-        shadowColor: ColorsManager.shadow,
-        clipBehavior: Clip.antiAlias,
-        child: Ink(
-          decoration: const BoxDecoration(),
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: ExcludeSemantics(
-                  child: CustomPaint(
-                    painter: FajrDawnPainter(
-                      skyline: 0.98,
-                      showMoon: false,
-                      mosqueScale: 0.42,
-                      mosqueX: isRtl ? 0.16 : 0.84,
+      child: CustomPaint(
+        foregroundPainter: IlluminatedFramePainter(color: ColorsManager.goldBorder, radius: 10.r),
+        child: Material(
+          color: ColorsManager.nightSky,
+          borderRadius: BorderRadius.circular(10.r),
+          clipBehavior: Clip.antiAlias,
+          child: Ink(
+            decoration: const BoxDecoration(),
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: ExcludeSemantics(
+                    child: CustomPaint(
+                      painter: FajrDawnPainter(
+                        skyline: 0.98,
+                        showMoon: false,
+                        mosqueScale: 0.42,
+                        mosqueX: isRtl ? 0.16 : 0.84,
+                      ),
                     ),
                   ),
                 ),
-              ),
-              InkWell(
-                onTap: () => context.pushNamed(PageName.fajrCampaign),
-                child: Padding(
-                  padding: EdgeInsets.all(16.r),
-                  child: BlocBuilder<FajrTrackingCubit, FajrTrackingState>(
-                    builder: (context, state) {
-                      final data = state is FajrTrackingSuccess ? state.data : FajrTrackingData.dummy();
-                      final streak = data.tracking.currentStreak(data.today);
-                      final prayedToday = data.tracking.isPrayed(data.today);
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Row(
-                            children: [
-                              Icon(AppIcons.sunrise, size: 24.r, color: ColorsManager.secondry),
-                              horizontalSpace(8.w),
-                              Expanded(
-                                child: CustomText(
-                                  text: TextManager.fajrCampaignTitle,
-                                  style: getBoldStyle(
-                                      context: context,
-                                      fontSize: 17.sp,
-                                      color: ColorsManager.white,
-                                      fontFamily: FontManager.heading),
-                                ),
-                              ),
-                              CustomText(
-                                text: streak == 0 ? TextManager.fajrStreakZero : TextManager.fajrStreak,
-                                args: streak == 0 ? null : [localizedDigits(context, streak)],
-                                style:
-                                    getSemiBoldStyle(context: context, fontSize: 12.sp, color: ColorsManager.secondry),
-                              ),
-                            ],
-                          ),
-                          verticalSpace(4.h),
-                          CustomText(
-                            text: TextManager.fajrCampaignSubtitle,
-                            style: getRegularStyle(context: context, fontSize: 12.sp, color: ColorsManager.mutedOnDark),
-                          ),
-                          verticalSpace(6.h),
-                          FajrNextFajrCountdown(
-                              style:
-                                  getMediumStyle(context: context, fontSize: 13.sp, color: ColorsManager.mutedOnDark)),
-                          const _AlarmBlockedNote(),
-                          verticalSpace(12.h),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: FilledButton(
-                                  onPressed: prayedToday
-                                      ? null
-                                      : () async {
-                                          final marked = await FajrTrackingCubit.get(context).setToday(true);
-                                          if (marked && context.mounted) showFajrMorningSheet(context);
-                                        },
-                                  style: FilledButton.styleFrom(
-                                    backgroundColor: ColorsManager.secondry,
-                                    disabledBackgroundColor: ColorsManager.whiteOverlay,
-                                    shape: const StadiumBorder(),
-                                  ),
+                InkWell(
+                  onTap: () => context.pushNamed(PageName.fajrCampaign),
+                  child: Padding(
+                    padding: EdgeInsets.all(16.r),
+                    child: BlocBuilder<FajrTrackingCubit, FajrTrackingState>(
+                      builder: (context, state) {
+                        final data = state is FajrTrackingSuccess ? state.data : FajrTrackingData.dummy();
+                        final streak = data.tracking.currentStreak(data.today);
+                        final prayedToday = data.tracking.isPrayed(data.today);
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Row(
+                              children: [
+                                Icon(AppIcons.sunrise, size: 24.r, color: ColorsManager.secondry),
+                                horizontalSpace(8.w),
+                                Expanded(
                                   child: CustomText(
-                                    text: prayedToday ? TextManager.fajrPrayedTodayDone : TextManager.fajrPrayedToday,
-                                    maxLines: 1,
+                                    text: TextManager.fajrCampaignTitle,
                                     style: getBoldStyle(
-                                      context: context,
-                                      fontSize: 13.sp,
-                                      color: prayedToday ? ColorsManager.white : ColorsManager.primary,
+                                        context: context,
+                                        fontSize: 17.sp,
+                                        color: ColorsManager.white,
+                                        fontFamily: FontManager.heading),
+                                  ),
+                                ),
+                                CustomText(
+                                  text: streak == 0 ? TextManager.fajrStreakZero : TextManager.fajrStreak,
+                                  args: streak == 0 ? null : [localizedDigits(context, streak)],
+                                  style: getSemiBoldStyle(
+                                      context: context, fontSize: 12.sp, color: ColorsManager.secondry),
+                                ),
+                              ],
+                            ),
+                            verticalSpace(4.h),
+                            CustomText(
+                              text: TextManager.fajrCampaignSubtitle,
+                              style:
+                                  getRegularStyle(context: context, fontSize: 12.sp, color: ColorsManager.mutedOnDark),
+                            ),
+                            verticalSpace(6.h),
+                            FajrNextFajrCountdown(
+                                style: getMediumStyle(
+                                    context: context, fontSize: 13.sp, color: ColorsManager.mutedOnDark)),
+                            const _AlarmBlockedNote(),
+                            verticalSpace(12.h),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: FilledButton(
+                                    onPressed: prayedToday
+                                        ? null
+                                        : () async {
+                                            final marked = await FajrTrackingCubit.get(context).setToday(true);
+                                            if (marked && context.mounted) showFajrMorningSheet(context);
+                                          },
+                                    style: FilledButton.styleFrom(
+                                      backgroundColor: ColorsManager.secondry,
+                                      disabledBackgroundColor: ColorsManager.whiteOverlay,
+                                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
+                                    ),
+                                    child: CustomText(
+                                      text: prayedToday ? TextManager.fajrPrayedTodayDone : TextManager.fajrPrayedToday,
+                                      maxLines: 1,
+                                      style: getBoldStyle(
+                                        context: context,
+                                        fontSize: 13.sp,
+                                        color: prayedToday ? ColorsManager.white : ColorsManager.primary,
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                              horizontalSpace(8.w),
-                              const FajrAlarmToggleChip(),
-                            ],
-                          ),
-                        ],
-                      );
-                    },
+                                horizontalSpace(8.w),
+                                const FajrAlarmToggleChip(),
+                              ],
+                            ),
+                          ],
+                        );
+                      },
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

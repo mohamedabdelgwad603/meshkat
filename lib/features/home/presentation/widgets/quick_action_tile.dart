@@ -4,6 +4,7 @@ import 'package:mishkat/config/themes/color_manager.dart';
 import 'package:mishkat/config/themes/text_styles.dart';
 import 'package:mishkat/core/utills/functions/spacing.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
+import 'package:mishkat/core/utills/widgets/ornaments.dart';
 
 // Rounded icon tile with a label used in the home shortcuts row.
 class QuickActionTile extends StatelessWidget {
@@ -20,7 +21,7 @@ class QuickActionTile extends StatelessWidget {
     return Expanded(
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(20.r),
+        borderRadius: BorderRadius.circular(10.r),
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: 4.h),
           child: Column(
@@ -28,13 +29,11 @@ class QuickActionTile extends StatelessWidget {
               Container(
                 width: 60.r,
                 height: 60.r,
-                decoration: BoxDecoration(
-                  color: ColorsManager.surface,
-                  borderRadius: BorderRadius.circular(18.r),
-                  border: Border.all(color: ColorsManager.goldBorder, width: 0.8),
-                  boxShadow: [BoxShadow(color: ColorsManager.shadow, blurRadius: 10.r, offset: Offset(0, 3.h))],
+                decoration: BoxDecoration(color: ColorsManager.surface, borderRadius: BorderRadius.circular(10.r)),
+                child: CustomPaint(
+                  foregroundPainter: IlluminatedFramePainter(color: ColorsManager.goldBorder, radius: 10.r, lozenges: false),
+                  child: Center(child: Icon(icon, size: 24.r, color: ColorsManager.primary)),
                 ),
-                child: Icon(icon, size: 26.r, color: ColorsManager.primary),
               ),
               verticalSpace(8.h),
               CustomText(

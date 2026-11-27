@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:mishkat/config/themes/color_manager.dart';
 
-// Paints the Fajr scene: a dawn sky with a faint eight-point-star lattice, stars and a crescent, over a mosque skyline.
+// Paints the Fajr scene in flat colors: a night sky with stars and a crescent over a mosque skyline and a gold horizon rule.
 class FajrDawnPainter extends CustomPainter {
   final double skyline;
   final bool showMoon;
@@ -20,92 +20,33 @@ class FajrDawnPainter extends CustomPainter {
     this.mosqueX = 0.5,
   });
 
-  // Draws the sky, the lattice, the stars, the moon and the skyline in that order.
+  // Draws the sky, the stars, the moon and the skyline in that order.
   @override
   void paint(Canvas canvas, Size size) {
     final base = size.height * skyline;
     _paintSky(canvas, size, base);
-    _paintLattice(canvas, size);
     _paintStars(canvas, size, base);
     if (showMoon) _paintCrescent(canvas, Offset(size.width * 0.82, base * 0.28), size.width * 0.045);
     _paintMosque(canvas, size, base);
     _paintGround(canvas, size, base);
   }
 
-  // Fills a night-to-dawn gradient with a warm glow on the horizon.
+  // Fills the night sky with one flat color.
   void _paintSky(Canvas canvas, Size size, double base) {
-    final rect = Offset.zero & size;
-    canvas.drawRect(
-      rect,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: const [ColorsManager.nightSky, ColorsManager.primaryMiddle, ColorsManager.primary],
-          stops: [0, (skyline * 0.7).clamp(0.05, 0.9), skyline.clamp(0.1, 1)],
-        ).createShader(rect),
-    );
-    final glowCenter = Offset(size.width / 2, base);
-    canvas.drawCircle(
-      glowCenter,
-      size.width * 0.75,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [ColorsManager.dawnGlow.withValues(alpha: 0.38), ColorsManager.dawnGlow.withValues(alpha: 0)],
-        ).createShader(Rect.fromCircle(center: glowCenter, radius: size.width * 0.75)),
-    );
+    canvas.drawRect(Offset.zero & size, Paint()..color = ColorsManager.nightSky);
   }
 
-  // Shades the ground below the mosque and continues the lattice there, fainter, so the lower area is not flat.
+  // Fills the ground below the mosque flat and draws a fine gold rule along the horizon.
   void _paintGround(Canvas canvas, Size size, double base) {
     final ground = Rect.fromLTRB(0, base + size.width * 0.03, size.width, size.height);
-    canvas.drawRect(
-      ground,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [ColorsManager.mosqueSilhouette, ColorsManager.nightSky],
-        ).createShader(ground),
-    );
-    canvas.save();
-    canvas.clipRect(ground);
-    _paintLattice(canvas, size, opacity: patternOpacity * 0.6);
-    canvas.restore();
+    canvas.drawRect(ground, Paint()..color = ColorsManager.mosqueSilhouette);
     canvas.drawLine(
       Offset(0, ground.top),
       Offset(size.width, ground.top),
       Paint()
-        ..shader = LinearGradient(colors: [
-          ColorsManager.dawnGlow.withValues(alpha: 0),
-          ColorsManager.dawnGlow.withValues(alpha: 0.45),
-          ColorsManager.dawnGlow.withValues(alpha: 0),
-        ]).createShader(Rect.fromLTWH(0, ground.top, size.width, 1))
-        ..strokeWidth = 1,
+        ..color = ColorsManager.secondry.withValues(alpha: 0.5)
+        ..strokeWidth = 0.8,
     );
-  }
-
-  // Tiles faint eight-point stars, two rotated squares each, joined into a lattice.
-  void _paintLattice(Canvas canvas, Size size, {double? opacity}) {
-    final cell = math.max(56.0, size.width / 7);
-    final paint = Paint()
-      ..color = ColorsManager.secondry.withValues(alpha: opacity ?? patternOpacity)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1;
-    final half = cell * 0.3;
-    for (var y = -cell / 2; y < size.height + cell; y += cell) {
-      for (var x = -cell / 2; x < size.width + cell; x += cell) {
-        final c = Offset(x, y);
-        canvas.drawRect(Rect.fromCenter(center: c, width: half * 2, height: half * 2), paint);
-        canvas.save();
-        canvas.translate(c.dx, c.dy);
-        canvas.rotate(math.pi / 4);
-        canvas.drawRect(Rect.fromCenter(center: Offset.zero, width: half * 2, height: half * 2), paint);
-        canvas.restore();
-        canvas.drawLine(c + Offset(half * 1.41, 0), c + Offset(cell - half * 1.41, 0), paint);
-        canvas.drawLine(c + Offset(0, half * 1.41), c + Offset(0, cell - half * 1.41), paint);
-      }
-    }
   }
 
   // Scatters small stars in the upper sky, always in the same places, fading toward the horizon.
@@ -120,17 +61,8 @@ class FajrDawnPainter extends CustomPainter {
     }
   }
 
-  // Draws a soft gold crescent by cutting a shifted circle out of a full one.
+  // Draws a flat gold crescent by cutting a shifted circle out of a full one.
   void _paintCrescent(Canvas canvas, Offset center, double radius) {
-    final halo = Rect.fromCircle(center: center, radius: radius * 3);
-    canvas.drawCircle(
-      center,
-      radius * 3,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [ColorsManager.dawnGlow.withValues(alpha: 0.22), ColorsManager.dawnGlow.withValues(alpha: 0)],
-        ).createShader(halo),
-    );
     canvas.saveLayer(Rect.fromCircle(center: center, radius: radius * 1.2), Paint());
     canvas.drawCircle(center, radius, Paint()..color = ColorsManager.windowLight);
     canvas.drawCircle(

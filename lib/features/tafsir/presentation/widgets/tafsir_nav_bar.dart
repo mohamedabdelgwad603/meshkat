@@ -37,7 +37,7 @@ class TafsirNavBar extends StatelessWidget {
                     style: OutlinedButton.styleFrom(
                       minimumSize: Size(0, 48.h),
                       side: const BorderSide(color: ColorsManager.greyLight),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
                       foregroundColor: ColorsManager.primary,
                     ),
                     child: Row(
@@ -60,7 +60,7 @@ class TafsirNavBar extends StatelessWidget {
                     style: FilledButton.styleFrom(
                       minimumSize: Size(0, 48.h),
                       backgroundColor: ColorsManager.primary,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,

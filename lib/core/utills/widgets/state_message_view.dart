@@ -54,7 +54,7 @@ class StateMessageView extends StatelessWidget {
                 style: FilledButton.styleFrom(
                   backgroundColor: ColorsManager.primary,
                   minimumSize: Size(140.w, 44.h),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22.r)),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
                 ),
                 child: CustomText(
                   text: TextManager.retry,

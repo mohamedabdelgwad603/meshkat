@@ -22,7 +22,7 @@ class CalendarModeSwitch extends StatelessWidget {
     return Container(
       height: 44.h,
       padding: EdgeInsets.all(4.r),
-      decoration: BoxDecoration(color: ColorsManager.track, borderRadius: BorderRadius.circular(22.r)),
+      decoration: BoxDecoration(color: ColorsManager.track, borderRadius: BorderRadius.circular(10.r)),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -66,7 +66,7 @@ class _Segment extends StatelessWidget {
           duration: const Duration(milliseconds: 200),
           decoration: BoxDecoration(
             color: selected ? ColorsManager.primary : ColorsManager.transparent,
-            borderRadius: BorderRadius.circular(18.r),
+            borderRadius: BorderRadius.circular(7.r),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
