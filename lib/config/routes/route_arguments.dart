@@ -50,3 +50,11 @@ class PlayerArgs {
   // Creates player arguments.
   const PlayerArgs({required this.surahNumber, this.startAyah = 1});
 }
+
+// Arguments for opening the language list; firstLaunch opens the app afterwards instead of going back.
+class LanguageArgs {
+  final bool firstLaunch;
+
+  // Creates language arguments.
+  const LanguageArgs({this.firstLaunch = false});
+}

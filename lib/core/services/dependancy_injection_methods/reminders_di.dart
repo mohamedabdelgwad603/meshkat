@@ -6,7 +6,7 @@ import 'package:mishkat/features/reminders/presentation/cubit/reminders_cubit.da
 
 // Registers the daily reminders dependencies.
 void setupRemindersDi() {
-  getIt.registerLazySingleton<RemindersLocalDataSource>(() => RemindersLocalDataSourceImp(getIt()));
+  getIt.registerLazySingleton<RemindersLocalDataSource>(() => RemindersLocalDataSourceImp(getIt(), getIt(), getIt()));
   getIt.registerLazySingleton<RemindersRepo>(() => RemindersRepoImp(getIt()));
   getIt.registerFactory(() => RemindersCubit(getIt()));
 }

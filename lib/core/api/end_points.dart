@@ -27,6 +27,17 @@ class EndPoints {
   static String quranComTafsir(int tafsirId, String ayahKey) =>
       'https://api.quran.com/api/v4/tafsirs/$tafsirId/by_ayah/$ayahKey';
 
+  // QuranEnc.com list of Quran translations, with each one's source, version and last update.
+  static const String quranEncTranslations = 'https://quranenc.com/api/v1/translations/list';
+
+  // Returns the QuranEnc.com URL of one surah in the given translation.
+  static String quranEncSurah(String translationKey, int surah) =>
+      'https://quranenc.com/api/v1/translation/sura/$translationKey/$surah';
+
+  // Returns the Quran.com API URL of one surah in the given Quran.com translation, for languages QuranEnc.com lacks.
+  static String quranComTranslation(int translationId, int surah) =>
+      'https://api.quran.com/api/v4/quran/translations/$translationId?chapter_number=$surah';
+
   // Lists the 114 surahs with their metadata.
   static const String surahs = '/surah';
 

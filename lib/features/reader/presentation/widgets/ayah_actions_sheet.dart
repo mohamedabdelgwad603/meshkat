@@ -19,6 +19,8 @@ import 'package:mishkat/core/utills/widgets/measure_size.dart';
 import 'package:mishkat/core/utills/widgets/round_icon_button.dart';
 import 'package:mishkat/features/bookmarks/presentation/cubit/bookmarks_cubit.dart';
 import 'package:mishkat/features/bookmarks/presentation/cubit/bookmarks_state.dart';
+import 'package:mishkat/features/quran_translation/presentation/cubit/ayah_translation_cubit.dart';
+import 'package:mishkat/features/quran_translation/presentation/widgets/ayah_translation_card.dart';
 import 'package:mishkat/features/reader/data/models/ayah_model.dart';
 import 'package:mishkat/features/reader/presentation/cubit/reader_cubit.dart';
 import 'package:mishkat/features/reader/presentation/cubit/reader_state.dart';
@@ -30,7 +32,7 @@ import 'package:mishkat/features/reflections/presentation/widgets/reflect_action
 import 'package:mishkat/features/tafsir/presentation/cubit/tafsir_cubit.dart';
 import 'package:mishkat/core/utills/app_icons.dart';
 
-// Bottom panel that slides up when an ayah is selected, with actions and a tafsir preview.
+// Bottom panel that slides up when an ayah is selected, with actions, the meaning's translation and a tafsir preview.
 class AyahActionsSheet extends StatelessWidget {
   final ValueChanged<double> onHeightChanged;
 
@@ -166,6 +168,10 @@ class _SheetContent extends StatelessWidget {
                   ),
                   MutashabihatBanner(surahNumber: surahNumber, ayahNumber: ayah.numberInSurah),
                   verticalSpace(14.h),
+                  BlocProvider(
+                    create: (_) => getIt<AyahTranslationCubit>()..load(surahNumber, ayah.numberInSurah),
+                    child: const AyahTranslationCard(),
+                  ),
                   BlocProvider(
                     create: (_) =>
                         getIt<TafsirCubit>()..init(surahNumber, ayah.numberInSurah, edition: EndPoints.defaultTafsir),

@@ -16,8 +16,14 @@ class SplashInitial extends SplashState {
   const SplashInitial();
 }
 
-// The splash has finished and the app can move on.
+// The splash has finished; needsLanguage asks for the first-launch language choice before the app opens.
 class SplashFinished extends SplashState {
+  final bool needsLanguage;
+
   // Creates the finished state.
-  const SplashFinished();
+  const SplashFinished({this.needsLanguage = false});
+
+  // Lists the fields used for equality.
+  @override
+  List<Object?> get props => [needsLanguage];
 }

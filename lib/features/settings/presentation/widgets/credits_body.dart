@@ -56,6 +56,8 @@ class CreditsBody extends StatelessWidget {
             verticalSpace(20.h),
             const CreditCard(title: TextManager.creditsQuranTitle, body: TextManager.creditsQuranBody),
             verticalSpace(12.h),
+            const CreditCard(title: TextManager.creditsTranslationsTitle, body: TextManager.creditsTranslationsBody),
+            verticalSpace(12.h),
             const CreditCard(title: TextManager.creditsTafsirTitle, body: TextManager.creditsTafsirBody),
             verticalSpace(12.h),
             const CreditCard(title: TextManager.creditsAudioTitle, body: TextManager.creditsAudioBody),

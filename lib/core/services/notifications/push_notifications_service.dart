@@ -1,4 +1,5 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:mishkat/core/services/local_storage/cache_helper.dart';
 import 'package:flutter/foundation.dart';
 import 'package:mishkat/core/services/notifications/local_notifications_service.dart';
 
@@ -6,13 +7,20 @@ import 'package:mishkat/core/services/notifications/local_notifications_service.
 class PushNotificationsService {
   final FirebaseMessaging _messaging;
   final LocalNotificationsService _local;
+  final CacheHelper _cache;
 
   // Topic every device joins, plus one topic per app language.
   static const String allTopic = 'all';
   static const List<String> languageTopics = ['ar', 'en'];
 
-  // Creates the service with the messaging instance and the local notifications used in the foreground.
-  PushNotificationsService(this._messaging, this._local);
+  // Creates the service with the messaging instance, the local notifications used in the foreground and the cache.
+  PushNotificationsService(this._messaging, this._local, this._cache);
+
+  // Whether the user allows the app's own notifications; on unless turned off in the settings.
+  bool get enabled => _cache.readString(CacheKeys.appNotifications) != 'false';
+
+  // Returns the news topic of a language: Arabic for Arabic, English for every other language.
+  static String topicFor(String languageCode) => languageCode == 'ar' ? 'ar' : 'en';
 
   // Registers the device, shows messages while the app is open and joins the shared topic.
   Future<void> init() async {
@@ -20,20 +28,27 @@ class PushNotificationsService {
     if (defaultTargetPlatform == TargetPlatform.android) FirebaseMessaging.onMessage.listen(_showInForeground);
     if (kDebugMode) _messaging.onRegistered.listen((id) => debugPrint('FCM installation id: $id'));
     await _register();
-    await _subscribe(allTopic);
+    if (enabled) await _subscribe(allTopic);
   }
 
-  // Subscribes to the topic of the given language and leaves the other language topics.
+  // Subscribes to the news topic of the given language and leaves the others, or leaves all when turned off.
   Future<void> syncLanguage(String languageCode) async {
+    final wanted = enabled ? topicFor(languageCode) : null;
     for (final topic in languageTopics) {
-      topic == languageCode ? await _subscribe(topic) : await _unsubscribe(topic);
+      topic == wanted ? await _subscribe(topic) : await _unsubscribe(topic);
     }
+  }
+
+  // Joins or leaves every news topic after the user turns the app's notifications on or off.
+  Future<void> applyEnabled(String languageCode) async {
+    enabled ? await _subscribe(allTopic) : await _unsubscribe(allTopic);
+    await syncLanguage(languageCode);
   }
 
   // Shows an incoming message as a local notification, since Android hides them while the app is open.
   void _showInForeground(RemoteMessage message) {
     final notification = message.notification;
-    if (notification == null) return;
+    if (notification == null || !enabled) return;
     _local.showNow(
       id: message.hashCode,
       title: notification.title ?? '',

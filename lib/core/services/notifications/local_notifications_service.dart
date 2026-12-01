@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:mishkat/config/themes/color_manager.dart';
@@ -153,6 +154,15 @@ class LocalNotificationsService {
     final response = details?.notificationResponse;
     if (details == null || !details.didNotificationLaunchApp || response == null) return null;
     return NotificationTap(actionId: response.actionId, payload: response.payload);
+  }
+
+  // Opens this app's notification settings on the device.
+  Future<void> openSettings() async {
+    try {
+      await const MethodChannel('mishkat/settings').invokeMethod<bool>('openNotificationSettings');
+    } on MissingPluginException catch (e) {
+      debugPrint('LocalNotificationsService: could not open notification settings: $e');
+    }
   }
 
   // Tells whether notifications are allowed for the app at the system level.

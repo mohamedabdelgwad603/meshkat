@@ -403,5 +403,21 @@
   "occasionEidAlAdha": "عيد الأضحى",
   "creditsCalendarTitle": "التقويم الهجري",
   "creditsCalendarBody": "التاريخ الهجري محسوب بتقويم أم القرى من جدول ICU المدمج في أنظمة Apple، ومحفوظ داخل التطبيق من ١٤٠٠ إلى ١٥٠٠ هـ، ويمكن تعديله يومًا أو يومين ليوافق رؤية الهلال في بلدك.",
-  "homeSectionToday": "يومك"
+  "homeSectionToday": "يومك",
+  "languageTitle": "اختر لغتك",
+  "languageHint": "تظهر بها واجهة التطبيق وترجمة معاني الآيات من موسوعة القرآن الكريم QuranEnc.com",
+  "languageSearch": "ابحث عن لغة",
+  "languageEnglishInterface": "تظهر الواجهة بالإنجليزية",
+  "translationTitle": "ترجمة معاني الآية",
+  "translationFootnotes": "الحواشي",
+  "translationSource": "المصدر: موسوعة القرآن الكريم QuranEnc.com",
+  "translationVersion": "الإصدار {} · آخر تحديث {}",
+  "translationLoadError": "تعذّر تحميل الترجمة، تأكد من اتصالك بالإنترنت",
+  "translationChoose": "ترجمة المعاني",
+  "creditsTranslationsTitle": "ترجمات معاني القرآن",
+  "creditsTranslationsBody": "ترجمات معاني القرآن الكريم من موسوعة القرآن الكريم QuranEnc.com، تُعرض بنصّها دون تغيير، وكلّ ترجمة منسوبة إلى الجهة التي أعدّتها مع رقم إصدارها وتاريخ آخر تحديث.",
+  "translationSourceQuranCom": "المصدر: Quran.com",
+  "appNotificationsTitle": "إشعارات التطبيق",
+  "appNotificationsHint": "التذكيرات اليومية وأخبار التطبيق. تنبيهات الفجر والصلاة لها إعداداتها في «مبادرة الفجر».",
+  "appNotificationsBlocked": "الإشعارات مقفولة لمشكاة من إعدادات الموبايل. اضغط هنا لتفعيلها."
 }

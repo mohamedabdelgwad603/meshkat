@@ -3,5 +3,5 @@ import 'package:mishkat/features/splash/presentation/cubit/splash_cubit.dart';
 
 // Registers the splash screen dependencies.
 void setupSplashDi() {
-  getIt.registerFactory(() => SplashCubit());
+  getIt.registerFactory(() => SplashCubit(getIt()));
 }

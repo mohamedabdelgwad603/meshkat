@@ -29,6 +29,6 @@ Future<void> setupCoreDi() async {
   );
   getIt.registerLazySingleton<LocalNotificationsService>(() => notifications);
   getIt.registerLazySingleton<PushNotificationsService>(
-    () => PushNotificationsService(FirebaseMessaging.instance, getIt()),
+    () => PushNotificationsService(FirebaseMessaging.instance, getIt(), getIt()),
   );
 }

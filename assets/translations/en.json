@@ -403,5 +403,21 @@
   "occasionEidAlAdha": "Eid al-Adha",
   "creditsCalendarTitle": "Hijri calendar",
   "creditsCalendarBody": "Hijri dates follow the Umm al-Qura calendar from the ICU table built into Apple's systems, stored in the app from 1400 to 1500 AH, and can be shifted by a day or two to match the moon sighting in your country.",
-  "homeSectionToday": "Your day"
+  "homeSectionToday": "Your day",
+  "languageTitle": "Choose your language",
+  "languageHint": "Used for the app and for the translation of the verses' meanings from the Noble Qur'an Encyclopedia, QuranEnc.com",
+  "languageSearch": "Search for a language",
+  "languageEnglishInterface": "The app is shown in English",
+  "translationTitle": "Translation of the meaning",
+  "translationFootnotes": "Footnotes",
+  "translationSource": "Source: The Noble Qur'an Encyclopedia, QuranEnc.com",
+  "translationVersion": "Version {} · Last updated {}",
+  "translationLoadError": "Couldn't load the translation. Check your internet connection.",
+  "translationChoose": "Translation of the meanings",
+  "creditsTranslationsTitle": "Translations of the Quran's meanings",
+  "creditsTranslationsBody": "Translations of the meanings of the Noble Quran come from the Noble Qur'an Encyclopedia, QuranEnc.com. They are shown unchanged, each credited to the body that prepared it, with its version number and last update.",
+  "translationSourceQuranCom": "Source: Quran.com",
+  "appNotificationsTitle": "App notifications",
+  "appNotificationsHint": "Daily reminders and app news. Fajr and prayer alerts have their own settings in the Fajr Initiative.",
+  "appNotificationsBlocked": "Notifications for Mishkat are turned off in the device settings. Tap here to turn them on."
 }

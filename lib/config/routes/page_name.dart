@@ -22,4 +22,5 @@ class PageName {
   static const String adhkar = '/adhkar';
   static const String sleepAdhkar = '/sleepAdhkar';
   static const String calendar = '/calendar';
+  static const String language = '/language';
 }

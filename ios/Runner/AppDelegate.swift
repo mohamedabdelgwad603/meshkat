@@ -22,7 +22,28 @@ import SwiftUI
     if let registrar = self.registrar(forPlugin: "MishkatAlarmKit") {
       FajrAlarmChannel.register(messenger: registrar.messenger())
     }
+    if let registrar = self.registrar(forPlugin: "MishkatSettings") {
+      SettingsChannel.register(messenger: registrar.messenger())
+    }
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+  }
+}
+
+// Method channel that opens this app's notification settings, or its settings page before iOS 16.
+enum SettingsChannel {
+  // Registers the "mishkat/settings" channel and answers its calls.
+  static func register(messenger: FlutterBinaryMessenger) {
+    let channel = FlutterMethodChannel(name: "mishkat/settings", binaryMessenger: messenger)
+    channel.setMethodCallHandler { call, result in
+      guard call.method == "openNotificationSettings" else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      var address = UIApplication.openSettingsURLString
+      if #available(iOS 16.0, *) { address = UIApplication.openNotificationSettingsURLString }
+      if let url = URL(string: address) { UIApplication.shared.open(url) }
+      result(true)
+    }
   }
 }
 

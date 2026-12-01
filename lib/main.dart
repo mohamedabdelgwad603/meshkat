@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 import 'package:mishkat/app.dart';
+import 'package:mishkat/core/utills/interface_languages.dart';
 import 'package:mishkat/core/services/dependancy_injection_methods/init_di.dart';
 import 'package:mishkat/core/services/notifications/push_notifications_service.dart';
 import 'package:mishkat/features/bookmarks/presentation/cubit/bookmarks_cubit.dart';
@@ -33,10 +34,10 @@ Future<void> main() async {
 
   runApp(
     EasyLocalization(
-      supportedLocales: const [Locale('ar'), Locale('en')],
+      supportedLocales: [for (final code in interfaceLanguages) Locale(code)],
       path: 'assets/translations',
-      fallbackLocale: const Locale('ar'),
-      startLocale: const Locale('ar'),
+      fallbackLocale: const Locale('en'),
+      useFallbackTranslations: true,
       child: const MishkatApp(),
     ),
   );

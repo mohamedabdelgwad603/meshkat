@@ -432,4 +432,24 @@ class TextManager {
   static const String occasionEidAlAdha = 'occasionEidAlAdha';
   static const String creditsCalendarTitle = 'creditsCalendarTitle';
   static const String creditsCalendarBody = 'creditsCalendarBody';
+
+  // Languages and translations of the meanings
+  static const String languageTitle = 'languageTitle';
+  static const String languageHint = 'languageHint';
+  static const String languageSearch = 'languageSearch';
+  static const String languageEnglishInterface = 'languageEnglishInterface';
+  static const String translationTitle = 'translationTitle';
+  static const String translationFootnotes = 'translationFootnotes';
+  static const String translationSource = 'translationSource';
+  static const String translationVersion = 'translationVersion';
+  static const String translationLoadError = 'translationLoadError';
+  static const String translationChoose = 'translationChoose';
+  static const String creditsTranslationsTitle = 'creditsTranslationsTitle';
+  static const String creditsTranslationsBody = 'creditsTranslationsBody';
+  static const String translationSourceQuranCom = 'translationSourceQuranCom';
+
+  // App notifications switch
+  static const String appNotificationsTitle = 'appNotificationsTitle';
+  static const String appNotificationsHint = 'appNotificationsHint';
+  static const String appNotificationsBlocked = 'appNotificationsBlocked';
 }

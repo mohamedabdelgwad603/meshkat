@@ -41,7 +41,7 @@ class MishkatApp extends StatelessWidget {
         BlocProvider.value(value: getIt<FajrTrackingCubit>()),
         BlocProvider.value(value: getIt<SettingsCubit>()),
         BlocProvider.value(value: getIt<PlayerCubit>()),
-        BlocProvider(create: (_) => getIt<RemindersCubit>()),
+        BlocProvider(create: (_) => getIt<RemindersCubit>()..load()),
       ],
       child: ScreenUtilInit(
         designSize: const Size(390, 844),

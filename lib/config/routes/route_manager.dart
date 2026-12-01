@@ -4,6 +4,7 @@ import 'package:mishkat/config/routes/route_arguments.dart';
 import 'package:mishkat/features/adhkar/presentation/screens/adhkar_screen.dart';
 import 'package:mishkat/features/adhkar/presentation/screens/sleep_adhkar_screen.dart';
 import 'package:mishkat/features/calendar/presentation/screens/calendar_screen.dart';
+import 'package:mishkat/features/language/presentation/screens/language_screen.dart';
 import 'package:mishkat/features/fajr_campaign/presentation/screens/fajr_alarm_screen.dart';
 import 'package:mishkat/features/fajr_campaign/presentation/screens/fajr_campaign_screen.dart';
 import 'package:mishkat/features/fajr_campaign/presentation/screens/fajr_notifications_screen.dart';
@@ -65,6 +66,11 @@ class RouteManager {
         return _getPageTransition(const SleepAdhkarScreen(), settings);
       case PageName.calendar:
         return _getPageTransition(const CalendarScreen(), settings);
+      case PageName.language:
+        return _getPageTransition(
+          LanguageScreen(args: settings.arguments as LanguageArgs? ?? const LanguageArgs()),
+          settings,
+        );
       case PageName.prayerTimes:
         return _getPageTransition(const PrayerTimesScreen(), settings);
       case PageName.prayerSettings:
