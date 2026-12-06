@@ -46,19 +46,21 @@ class CacheKeys {
   static const String hifzMemorized = 'hifz_memorized';
   static const String prayerLocation = 'prayer_location';
   static const String prayerSettings = 'prayer_settings';
+  static const String prayerLocationAsked = 'prayer_location_asked';
   static const String fajrSettings = 'fajr_settings';
   static const String fajrTexts = 'fajr_texts';
   static const String fajrPrayedDays = 'fajr_prayed_days';
   static const String fajrChallenge = 'fajr_challenge';
   static const String hijriOffset = 'hijri_offset';
   static const String languageSelection = 'language_selection';
+  static const String appTheme = 'app_theme';
   static const String appNotifications = 'app_notifications';
   static const String translationEditions = 'translation_editions';
   static const String reciter = 'reciter';
   static const String quranFontSize = 'quran_font_size';
   static const String tafsirEdition = 'tafsir_edition';
   static const String tafsirEditions = 'tafsir_editions';
-  static const String reciters = 'reciters_v3';
+  static const String reciters = 'reciters_v5';
 
   // Builds the cache key of a surah's text.
   static String surahText(int number) => 'surah_text_$number';

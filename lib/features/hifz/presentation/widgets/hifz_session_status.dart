@@ -44,7 +44,7 @@ class HifzSessionStatus extends StatelessWidget {
                 style: getSemiBoldStyle(
                   context: context,
                   fontSize: 12.sp,
-                  color: isReview ? ColorsManager.primary : ColorsManager.secondry,
+                  color: isReview ? ColorsManager.primaryText : ColorsManager.secondry,
                 ),
               ),
             ),

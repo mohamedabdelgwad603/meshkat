@@ -27,7 +27,7 @@ class CalendarOccasionsList extends StatelessWidget {
         children: [
           CustomText(
             text: TextManager.calendarOccasionsTitle,
-            style: getBoldStyle(context: context, fontSize: 15.sp, color: ColorsManager.primary),
+            style: getBoldStyle(context: context, fontSize: 15.sp, color: ColorsManager.primaryText),
           ),
           for (final day in occasions) ...[
             verticalSpace(10.h),

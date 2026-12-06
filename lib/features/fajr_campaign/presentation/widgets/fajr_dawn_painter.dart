@@ -41,7 +41,7 @@ class FajrDawnPainter extends CustomPainter {
         ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: const [ColorsManager.nightSky, ColorsManager.primaryMiddle, ColorsManager.primary],
+          colors: const [ColorsManager.nightSky, ColorsManager.primaryMiddle, ColorsManager.brandDeep],
           stops: [0, (skyline * 0.7).clamp(0.05, 0.9), skyline.clamp(0.1, 1)],
         ).createShader(rect),
     );

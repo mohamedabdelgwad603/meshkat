@@ -108,4 +108,57 @@ void main() {
     expect(first.canGoBack, isFalse);
     expect(first.canGoForward, isTrue);
   });
+
+  test('the Ramadan countdown shows from 1 Jumada al-Akhirah until Ramadan begins', () async {
+    final ramadan = table.monthStart(1448, 9);
+    final firstDay = DateTime(ramadan.year, ramadan.month, ramadan.day);
+    final jumada = table.monthStart(1448, 6);
+    final firstShown = DateTime(jumada.year, jumada.month, jumada.day);
+
+    final before = await (await source(firstShown.subtract(const Duration(days: 1)))).getRamadanCountdown();
+    expect(before.visible, isFalse);
+
+    final start = await (await source(firstShown)).getRamadanCountdown();
+    expect(start.visible, isTrue);
+    expect(start.firstDay, firstDay);
+    expect(
+        start.daysLeft,
+        DateTime.utc(firstDay.year, firstDay.month, firstDay.day)
+            .difference(DateTime.utc(firstShown.year, firstShown.month, firstShown.day))
+            .inDays);
+
+    final eve = await (await source(DateTime(firstDay.year, firstDay.month, firstDay.day - 1))).getRamadanCountdown();
+    expect(eve.daysLeft, 1);
+    expect(eve.visible, isTrue);
+
+    final during = await (await source(firstDay)).getRamadanCountdown();
+    expect(during.visible, isFalse);
+    expect(during.hijriYear, 1449,
+        reason: 'once Ramadan begins the next one is counted, hidden until Jumada al-Akhirah');
+  });
+
+  test('countdown notification days start with Jumada al-Akhirah, count down by one and stop before Ramadan', () async {
+    final ramadan = table.monthStart(1448, 9);
+    final firstDay = DateTime(ramadan.year, ramadan.month, ramadan.day);
+    final jumada = table.monthStart(1448, 6);
+    final firstShown = DateTime(jumada.year, jumada.month, jumada.day);
+
+    final fromBefore = await (await source(firstShown.subtract(const Duration(days: 3)))).getRamadanReminderDays(7);
+    expect(fromBefore.first.date, firstShown, reason: 'the days before Jumada al-Akhirah get no notification');
+    expect(fromBefore.length, 4);
+
+    final lastWeek =
+        await (await source(DateTime(firstDay.year, firstDay.month, firstDay.day - 5))).getRamadanReminderDays(30);
+    expect([for (final d in lastWeek) d.daysLeft], [5, 4, 3, 2, 1]);
+    expect(lastWeek.last.date, DateTime(firstDay.year, firstDay.month, firstDay.day - 1));
+  });
+
+  test('the Hijri adjustment moves the first day of Ramadan', () async {
+    final data = await source(DateTime(2026, 12, 1));
+    final plain = await data.getRamadanCountdown();
+    await data.saveHijriOffset(const HijriOffsetParams(-1));
+    final shifted = await data.getRamadanCountdown();
+    expect(shifted.firstDay, DateTime(plain.firstDay.year, plain.firstDay.month, plain.firstDay.day + 1));
+    expect(shifted.daysLeft, plain.daysLeft + 1);
+  });
 }

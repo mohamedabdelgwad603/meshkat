@@ -48,13 +48,13 @@ class DailyAyahCard extends StatelessWidget {
                 context: context,
                 fontSize: 20.sp,
                 height: 1.9,
-                color: ColorsManager.primary,
+                color: ColorsManager.primaryText,
                 fontFamily: FontManager.quran,
               ),
             ),
           ),
           verticalSpace(10.h),
-          const Divider(height: 1, color: ColorsManager.divider),
+          Divider(height: 1, color: ColorsManager.divider),
           verticalSpace(6.h),
           Row(
             children: [

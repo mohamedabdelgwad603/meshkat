@@ -14,7 +14,6 @@ import 'package:mishkat/features/fajr_campaign/presentation/widgets/fajr_alarm_s
 import 'package:mishkat/features/fajr_campaign/presentation/widgets/fajr_banner.dart';
 import 'package:mishkat/features/fajr_campaign/presentation/widgets/fajr_dawn_painter.dart';
 import 'package:mishkat/features/fajr_campaign/presentation/widgets/fajr_bedtime_card.dart';
-import 'package:mishkat/features/fajr_campaign/presentation/widgets/fajr_prayer_notifications_card.dart';
 import 'package:mishkat/features/fajr_campaign/presentation/widgets/fajr_switch_tile.dart';
 import 'package:mishkat/features/fajr_campaign/presentation/widgets/fajr_pattern_card.dart';
 import 'package:mishkat/features/prayer_times/presentation/widgets/prayer_times_top_bar.dart';
@@ -78,7 +77,9 @@ class _FajrNotificationsBodyState extends State<FajrNotificationsBody> {
                       return ListView(
                         padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 24.h),
                         children: [
-                          if (!data.status.notificationsEnabled && settings.anyEnabled) ...[
+                          if (!data.status.notificationsEnabled &&
+                              settings.masterEnabled &&
+                              (settings.alarmEnabled || settings.bedtimeEnabled)) ...[
                             FajrBanner(
                               icon: AppIcons.bellOff,
                               message: TextManager.fajrNotificationsBlocked,
@@ -109,8 +110,6 @@ class _FajrNotificationsBodyState extends State<FajrNotificationsBody> {
                           FajrAlarmSettingsCard(data: data),
                           verticalSpace(12.h),
                           FajrBedtimeCard(settings: settings),
-                          verticalSpace(12.h),
-                          FajrPrayerNotificationsCard(settings: settings),
                         ],
                       );
                     },

@@ -19,7 +19,7 @@ class CalendarScenePainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [ColorsManager.nightSky, ColorsManager.primaryMiddle, ColorsManager.primary],
+          colors: [ColorsManager.nightSky, ColorsManager.primaryMiddle, ColorsManager.brandDeep],
         ).createShader(rect),
     );
     final glow = Offset(size.width * 0.5, size.height * 1.1);

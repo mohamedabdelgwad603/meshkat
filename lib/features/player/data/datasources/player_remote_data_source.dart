@@ -24,7 +24,7 @@ class PlayerRemoteDataSourceImp implements PlayerRemoteDataSource {
   // Creates the data source with the shared API consumer.
   PlayerRemoteDataSourceImp(this._apiConsumer);
 
-  // Returns the Arabic verse-by-verse reciters plus Al-Minshawi and Al-Banna, without duplicates and pinned ones first.
+  // Returns the Arabic verse-by-verse reciters plus Al-Minshawi murattal and mujawwad and the EveryAyah reciters, without duplicates and pinned ones first.
   @override
   Future<List<ReciterModel>> getReciters() async {
     final response = await _apiConsumer.get(EndPoints.editions, queryParameters: EditionsParams.arabicRecitations.toJson());
@@ -42,24 +42,26 @@ class PlayerRemoteDataSourceImp implements PlayerRemoteDataSource {
     final response = await _apiConsumer.get(EndPoints.surah(params.surahNumber, params.reciter));
     final ayahs = (response['data'] as Map<String, dynamic>)['ayahs'] as List<dynamic>;
     final models = ayahs.map((e) => AyahAudioModel.fromJson(e as Map<String, dynamic>)).toList();
-    if (params.reciter != EndPoints.bannaReciter) return models;
+    final folder = EndPoints.everyAyahReciters[params.reciter];
+    if (folder == null) return models;
     return [
       for (final ayah in models)
         AyahAudioModel(
           number: ayah.number,
           numberInSurah: ayah.numberInSurah,
-          audioUrl: EndPoints.everyAyahAudio(EndPoints.bannaEveryAyahFolder, params.surahNumber, ayah.numberInSurah),
+          audioUrl: EndPoints.everyAyahAudio(folder, params.surahNumber, ayah.numberInSurah),
         ),
     ];
   }
 
-  // Keeps verse-by-verse editions and the two extra reciters, dropping the "-2" copies of existing reciters.
+  // Keeps verse-by-verse editions, Al-Minshawi murattal and mujawwad and the EveryAyah reciters, dropping the "-2" copies of existing reciters.
   bool _isListedReciter(Map<String, dynamic> edition) {
     final identifier = edition['identifier'] as String;
     if (identifier.endsWith('-2')) return false;
     return edition['type'] == 'versebyverse' ||
         identifier == EndPoints.minshawiReciter ||
-        identifier == EndPoints.bannaReciter;
+        identifier == EndPoints.minshawiMujawwadReciter ||
+        EndPoints.everyAyahReciters.containsKey(identifier);
   }
 
   // Downloads one audio file to the given path.

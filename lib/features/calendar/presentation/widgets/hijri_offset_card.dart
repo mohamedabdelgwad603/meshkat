@@ -29,7 +29,7 @@ class HijriOffsetCard extends StatelessWidget {
         children: [
           CustomText(
             text: TextManager.calendarOffsetTitle,
-            style: getBoldStyle(context: context, fontSize: 15.sp, color: ColorsManager.primary),
+            style: getBoldStyle(context: context, fontSize: 15.sp, color: ColorsManager.primaryText),
           ),
           verticalSpace(4.h),
           CustomText(

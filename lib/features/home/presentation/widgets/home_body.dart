@@ -10,11 +10,14 @@ import 'package:mishkat/features/home/presentation/widgets/home_section_title.da
 import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/features/home/presentation/widgets/quick_actions_row.dart';
 import 'package:mishkat/features/adhkar/presentation/widgets/adhkar_home_row.dart';
+import 'package:mishkat/features/calendar/presentation/widgets/ramadan_countdown_home_card.dart';
+import 'package:mishkat/features/classic_recitations/presentation/widgets/classics_home_card.dart';
+import 'package:mishkat/features/quran_radio/presentation/widgets/quran_radio_home_card.dart';
 import 'package:mishkat/features/calendar/presentation/widgets/today_date_home_card.dart';
 import 'package:mishkat/features/fajr_campaign/presentation/widgets/fajr_home_card.dart';
 import 'package:mishkat/features/mutashabihat/presentation/widgets/mutashabihat_home_card.dart';
 
-// Scrollable home layout with the card overlapping the green header.
+// Scrollable home: reading, Ramadan and the live radio on top, then shortcuts, the day, and what to listen to and study.
 class HomeBody extends StatelessWidget {
   // Creates the home body.
   const HomeBody({super.key});
@@ -38,18 +41,23 @@ class HomeBody extends StatelessWidget {
                 child: Column(
                   children: [
                     const ContinueReadingCard(),
-                    verticalSpace(24.h),
+                    const RamadanCountdownHomeCard(),
+                    verticalSpace(12.h),
+                    const QuranRadioHomeCard(),
+                    verticalSpace(20.h),
                     const QuickActionsRow(),
-                    verticalSpace(28.h),
+                    verticalSpace(20.h),
                     const HomeSectionTitle(title: TextManager.homeSectionToday),
+                    verticalSpace(12.h),
+                    const TodayDateHomeCard(),
                     verticalSpace(12.h),
                     const FajrHomeCard(),
                     verticalSpace(12.h),
                     const AdhkarHomeRow(),
-                    verticalSpace(12.h),
-                    const TodayDateHomeCard(),
                     verticalSpace(28.h),
                     const DailyAyahSection(),
+                    verticalSpace(12.h),
+                    const ClassicsHomeCard(),
                     verticalSpace(12.h),
                     const MutashabihatHomeCard(),
                     verticalSpace(28.h),

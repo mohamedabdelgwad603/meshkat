@@ -4,6 +4,9 @@ import 'package:mishkat/config/routes/route_arguments.dart';
 import 'package:mishkat/features/adhkar/presentation/screens/adhkar_screen.dart';
 import 'package:mishkat/features/adhkar/presentation/screens/sleep_adhkar_screen.dart';
 import 'package:mishkat/features/calendar/presentation/screens/calendar_screen.dart';
+import 'package:mishkat/features/classic_recitations/data/models/classic_track_model.dart';
+import 'package:mishkat/features/classic_recitations/presentation/screens/classic_recitations_screen.dart';
+import 'package:mishkat/features/quran_radio/presentation/screens/quran_radio_screen.dart';
 import 'package:mishkat/features/language/presentation/screens/language_screen.dart';
 import 'package:mishkat/features/fajr_campaign/presentation/screens/fajr_alarm_screen.dart';
 import 'package:mishkat/features/fajr_campaign/presentation/screens/fajr_campaign_screen.dart';
@@ -66,6 +69,11 @@ class RouteManager {
         return _getPageTransition(const SleepAdhkarScreen(), settings);
       case PageName.calendar:
         return _getPageTransition(const CalendarScreen(), settings);
+      case PageName.classicRecitations:
+        return _getPageTransition(
+            ClassicRecitationsScreen(initialKind: settings.arguments as ClassicTrackKind?), settings);
+      case PageName.quranRadio:
+        return _getPageTransition(const QuranRadioScreen(), settings);
       case PageName.language:
         return _getPageTransition(
           LanguageScreen(args: settings.arguments as LanguageArgs? ?? const LanguageArgs()),

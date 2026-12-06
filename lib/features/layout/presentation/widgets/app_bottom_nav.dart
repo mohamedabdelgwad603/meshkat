@@ -20,7 +20,7 @@ class AppBottomNav extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = LayoutCubit.get(context);
     return DecoratedBox(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: ColorsManager.surface,
         border: Border(top: BorderSide(color: ColorsManager.greyLight)),
       ),

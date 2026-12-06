@@ -34,7 +34,7 @@ class HifzSessionFinished extends StatelessWidget {
                 width: 88.r,
                 height: 88.r,
                 decoration: const BoxDecoration(color: ColorsManager.secondry, shape: BoxShape.circle),
-                child: Icon(AppIcons.check, size: 48.r, color: ColorsManager.primary),
+                child: Icon(AppIcons.check, size: 48.r, color: ColorsManager.primaryText),
               ),
             ),
             verticalSpace(20.h),
@@ -64,7 +64,7 @@ class HifzSessionFinished extends StatelessWidget {
               ),
               child: CustomText(
                 text: TextManager.hifzTest,
-                style: getBoldStyle(context: context, fontSize: 15.sp, color: ColorsManager.primary),
+                style: getBoldStyle(context: context, fontSize: 15.sp, color: ColorsManager.primaryText),
               ),
             ),
             verticalSpace(8.h),

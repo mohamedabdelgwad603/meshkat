@@ -86,7 +86,7 @@ class _ReflectionEditorSheetState extends State<ReflectionEditorSheet> {
             children: [
               CustomText(
                 text: _isEditing ? TextManager.editReflection : TextManager.newReflection,
-                style: getBoldStyle(context: context, fontSize: 18.sp, color: ColorsManager.primary),
+                style: getBoldStyle(context: context, fontSize: 18.sp, color: ColorsManager.primaryText),
               ),
               verticalSpace(12.h),
               ReflectionAyahQuote(
@@ -122,7 +122,7 @@ class _ReflectionEditorSheetState extends State<ReflectionEditorSheet> {
   Widget _buildTextField(BuildContext context) {
     final border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(18.r),
-      borderSide: const BorderSide(color: ColorsManager.greyLight),
+      borderSide: BorderSide(color: ColorsManager.greyLight),
     );
     return TextField(
       controller: _controller,

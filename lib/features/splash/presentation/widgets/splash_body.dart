@@ -27,11 +27,11 @@ class SplashBody extends StatelessWidget {
           context.pushReplacementNamed(PageName.mainLayout);
         }
       },
-      child: const AnnotatedRegion<SystemUiOverlayStyle>(
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.light,
         child: Scaffold(
-          backgroundColor: ColorsManager.primary,
-          body: Stack(
+          backgroundColor: ColorsManager.brandBand,
+          body: const Stack(
             alignment: Alignment.center,
             children: [
               SplashBackgroundPattern(),

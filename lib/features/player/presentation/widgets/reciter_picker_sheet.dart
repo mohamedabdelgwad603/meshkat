@@ -49,7 +49,7 @@ class ReciterPickerSheet extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 20.w),
               child: CustomText(
                 text: TextManager.chooseReciter,
-                style: getBoldStyle(context: context, fontSize: 18.sp, color: ColorsManager.primary),
+                style: getBoldStyle(context: context, fontSize: 18.sp, color: ColorsManager.primaryText),
               ),
             ),
             verticalSpace(8.h),
@@ -74,7 +74,7 @@ class ReciterPickerSheet extends StatelessWidget {
                               style: getBoldStyle(
                                 context: context,
                                 fontSize: 18.sp,
-                                color: ColorsManager.primary,
+                                color: ColorsManager.primaryText,
                                 fontFamily: FontManager.heading,
                               ),
                             ),

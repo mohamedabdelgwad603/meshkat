@@ -26,7 +26,7 @@ class AppBottomNavItem extends StatelessWidget {
   // Builds the icon pill and its label.
   @override
   Widget build(BuildContext context) {
-    final color = isActive ? ColorsManager.primary : ColorsManager.grey;
+    final color = isActive ? ColorsManager.primaryText : ColorsManager.grey;
     return Expanded(
       child: Semantics(
         selected: isActive,

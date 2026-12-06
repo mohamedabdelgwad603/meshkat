@@ -48,7 +48,7 @@ class FajrMorningSheet extends StatelessWidget {
               text: TextManager.fajrMorningTitle,
               textAlign: TextAlign.center,
               style: getBoldStyle(
-                  context: context, fontSize: 20.sp, color: ColorsManager.primary, fontFamily: FontManager.heading),
+                  context: context, fontSize: 20.sp, color: ColorsManager.primaryText, fontFamily: FontManager.heading),
             ),
             verticalSpace(16.h),
             BlocBuilder<FajrMessageCubit, FajrMessageState>(
@@ -71,10 +71,10 @@ class FajrMorningSheet extends StatelessWidget {
                                 context: context,
                                 fontSize: 20.sp,
                                 height: 2,
-                                color: ColorsManager.primary,
+                                color: ColorsManager.primaryText,
                                 fontFamily: FontManager.quran)
                             : getSemiBoldStyle(
-                                context: context, fontSize: 16.sp, height: 1.8, color: ColorsManager.primary),
+                                context: context, fontSize: 16.sp, height: 1.8, color: ColorsManager.primaryText),
                       ),
                       verticalSpace(8.h),
                       CustomText(

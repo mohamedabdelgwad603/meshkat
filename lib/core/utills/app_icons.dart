@@ -19,6 +19,9 @@ class AppIcons {
   // Caret that opens a list below.
   static const IconData expand = IconData(0xe136, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter');
 
+  // Language.
+  static const IconData translate = IconData(0xe4a2, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter');
+
   // Search.
   static const IconData search = IconData(0xe30c, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter');
 
@@ -27,6 +30,12 @@ class AppIcons {
 
   // Pause playback.
   static const IconData pause = IconData(0xe39e, fontFamily: 'PhosphorFill', fontPackage: 'phosphor_flutter');
+
+  // Stop a live broadcast.
+  static const IconData stop = IconData(0xe46c, fontFamily: 'PhosphorFill', fontPackage: 'phosphor_flutter');
+
+  // Live radio broadcast.
+  static const IconData broadcast = IconData(0xe0f2, fontFamily: 'PhosphorFill', fontPackage: 'phosphor_flutter');
 
   // Previous ayah.
   static const IconData skipPrevious = IconData(0xe5a4, fontFamily: 'PhosphorFill', fontPackage: 'phosphor_flutter');
@@ -222,4 +231,13 @@ class AppIcons {
 
   // Selected saved tab.
   static const IconData bookmarksFilled = IconData(0xe0ec, fontFamily: 'PhosphorFill', fontPackage: 'phosphor_flutter');
+
+  // Calendar page.
+  static const IconData calendar = IconData(0xe10a, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter');
+
+  // Hands raised in supplication, for ibtihalat.
+  static const IconData handsPraying = IconData(0xecc8, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter');
+
+  // A person speaking, for contemporary reciters.
+  static const IconData userSound = IconData(0xeca8, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter');
 }

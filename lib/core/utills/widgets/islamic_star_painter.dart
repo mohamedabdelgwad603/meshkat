@@ -77,16 +77,15 @@ class IslamicStar extends StatelessWidget {
     this.innerRingRatio = 0.15,
   });
 
-  // Builds the star inside an excluded-from-semantics box.
+  // Builds the star in its own paint layer so scrolling never redraws it, faded through its colour.
   @override
   Widget build(BuildContext context) {
     return ExcludeSemantics(
-      child: Opacity(
-        opacity: opacity,
+      child: RepaintBoundary(
         child: CustomPaint(
           size: Size.square(size),
           painter: IslamicStarPainter(
-            color: color,
+            color: color.withValues(alpha: color.a * opacity),
             strokeWidth: strokeWidth,
             withRings: withRings,
             innerRingRatio: innerRingRatio,

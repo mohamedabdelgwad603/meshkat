@@ -33,7 +33,7 @@ class MutashabihPhraseTile extends StatelessWidget {
       color: ColorsManager.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18.r),
-        side: const BorderSide(color: ColorsManager.greyLight),
+        side: BorderSide(color: ColorsManager.greyLight),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(

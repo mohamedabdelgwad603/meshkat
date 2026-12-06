@@ -13,5 +13,6 @@ class AssetsManager {
   static const String sleepAdhkar = 'assets/adhkar/sleep.json';
   static const String ummAlQura = 'assets/calendar/umm_al_qura.json';
   static const String languages = 'assets/languages/languages.json';
+  static const String classicRecitations = 'assets/recitations/classics.json';
   static const String mushafPages = 'assets/quran/mushaf_pages.json';
 }

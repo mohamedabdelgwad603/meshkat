@@ -8,7 +8,7 @@ class NotificationTap {
 }
 
 // Kinds of one-time notifications, each shown on its own Android channel.
-enum OneShotChannel { bedtime, prayer, refresh }
+enum OneShotChannel { bedtime, prayer, sunrise, refresh, ramadan }
 
 // A ringing alarm notification: insistent sound on the alarm stream until the user acts or it times out.
 class AlarmNotificationRequest {

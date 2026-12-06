@@ -59,7 +59,7 @@ class _FajrHomeCardState extends State<FajrHomeCard> {
           child: Stack(
             children: [
               Positioned.fill(
-                child: ExcludeSemantics(
+                child: RepaintBoundary(
                   child: CustomPaint(
                     painter: FajrDawnPainter(
                       skyline: 0.98,
@@ -136,7 +136,7 @@ class _FajrHomeCardState extends State<FajrHomeCard> {
                                     style: getBoldStyle(
                                       context: context,
                                       fontSize: 13.sp,
-                                      color: prayedToday ? ColorsManager.white : ColorsManager.primary,
+                                      color: prayedToday ? ColorsManager.white : ColorsManager.primaryText,
                                     ),
                                   ),
                                 ),

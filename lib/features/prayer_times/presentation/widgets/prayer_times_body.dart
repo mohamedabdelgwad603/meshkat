@@ -13,12 +13,14 @@ import 'package:mishkat/features/prayer_times/presentation/cubit/prayer_times_st
 import 'package:mishkat/features/prayer_times/presentation/widgets/next_prayer_card.dart';
 import 'package:mishkat/features/prayer_times/presentation/widgets/prayer_location_card.dart';
 import 'package:mishkat/features/prayer_times/presentation/widgets/prayer_location_prompt.dart';
+import 'package:mishkat/features/prayer_times/presentation/widgets/prayer_notifications_card.dart';
+import 'package:mishkat/features/fajr_campaign/presentation/cubit/fajr_notifications_cubit.dart';
 import 'package:mishkat/features/prayer_times/presentation/widgets/prayer_time_tile.dart';
 import 'package:mishkat/features/prayer_times/presentation/widgets/prayer_times_top_bar.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:mishkat/core/utills/app_icons.dart';
 
-// Prayer-times page: location, the next prayer with a countdown, and today's list.
+// Prayer-times page: location, the next prayer with a countdown, today's list and the prayer notifications.
 class PrayerTimesBody extends StatefulWidget {
   // Creates the body.
   const PrayerTimesBody({super.key});
@@ -28,13 +30,14 @@ class PrayerTimesBody extends StatefulWidget {
   State<PrayerTimesBody> createState() => _PrayerTimesBodyState();
 }
 
-// Loads the prayer times the first time the page opens.
+// Loads the prayer times and the notification status the first time the page opens.
 class _PrayerTimesBodyState extends State<PrayerTimesBody> {
-  // Asks the shared cubit to load once.
+  // Asks the shared cubits to load.
   @override
   void initState() {
     super.initState();
     PrayerTimesCubit.get(context).load();
+    FajrNotificationsCubit.get(context).load();
   }
 
   // Builds the page for the current state.
@@ -95,6 +98,10 @@ class _PrayerTimesBodyState extends State<PrayerTimesBody> {
                             time: data.today.isha,
                             data: data,
                             prayer: DailyPrayer.isha),
+                        if (state is PrayerTimesSuccess) ...[
+                          verticalSpace(16.h),
+                          const PrayerNotificationsCard(),
+                        ],
                       ],
                     ),
                   );

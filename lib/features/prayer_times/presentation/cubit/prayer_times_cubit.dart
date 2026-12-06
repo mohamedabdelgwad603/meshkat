@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/features/prayer_times/data/models/city_model.dart';
 import 'package:mishkat/features/prayer_times/data/models/prayer_location_model.dart';
 import 'package:mishkat/features/prayer_times/data/models/prayer_settings_model.dart';
@@ -14,6 +15,7 @@ class PrayerTimesCubit extends Cubit<PrayerTimesState> {
   final PrayerTimesRepo _repo;
   Timer? _midnightTimer;
   AppLifecycleListener? _lifecycle;
+  bool _awaitingSettings = false;
 
   // Distance the device must move before the location is updated.
   static const double moveThresholdKm = 20;
@@ -27,7 +29,7 @@ class PrayerTimesCubit extends Cubit<PrayerTimesState> {
   // Loads the saved location once and starts watching for resume; asks for a location when none is saved.
   Future<void> load() async {
     if (state is! PrayerTimesInitial) return;
-    _lifecycle ??= AppLifecycleListener(onResume: refresh);
+    _lifecycle ??= AppLifecycleListener(onResume: _onResume);
     final location = _repo.getSavedLocation();
     if (isClosed) return;
     if (location == null) {
@@ -36,6 +38,27 @@ class PrayerTimesCubit extends Cubit<PrayerTimesState> {
     }
     _recalculate(location, _repo.getSettings());
     await refresh();
+  }
+
+  // Asks for the device location once, on the app's very first launch, when no place is saved yet.
+  Future<void> askOnFirstLaunch() async {
+    await load();
+    if (isClosed || _repo.wasLocationAsked()) return;
+    await _repo.markLocationAsked();
+    if (state is! PrayerTimesNeedsLocation) return;
+    await useDeviceLocation();
+  }
+
+  // Takes the next step towards a location: retries, turns location on, or opens the settings that block it.
+  Future<void> enableLocation() async {
+    final current = state;
+    final message = current is PrayerTimesNeedsLocation ? current.message : null;
+    if (message == TextManager.locationDenied) return openAppSettings();
+    if (message == TextManager.locationServiceOff && !_repo.turnsOnLocationInApp) {
+      _awaitingSettings = true;
+      return _repo.openLocationSettings();
+    }
+    await useDeviceLocation();
   }
 
   // Uses the device position and returns the failure message key when it could not.
@@ -89,7 +112,20 @@ class PrayerTimesCubit extends Cubit<PrayerTimesState> {
   }
 
   // Opens the app's page in the system settings, for a denied location permission.
-  Future<void> openAppSettings() => _repo.openAppSettings();
+  Future<void> openAppSettings() {
+    _awaitingSettings = true;
+    return _repo.openAppSettings();
+  }
+
+  // Retries the location after returning from the system settings, otherwise refreshes the times.
+  Future<void> _onResume() async {
+    if (_awaitingSettings && state is PrayerTimesNeedsLocation) {
+      _awaitingSettings = false;
+      await useDeviceLocation();
+      return;
+    }
+    await refresh();
+  }
 
   // Calculates today and tomorrow at the place, emits them and arms the midnight timer.
   void _recalculate(PrayerLocationModel location, PrayerSettingsModel settings) {

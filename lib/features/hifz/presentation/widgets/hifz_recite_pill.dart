@@ -65,7 +65,7 @@ class _HifzRecitePillState extends State<HifzRecitePill> with SingleTickerProvid
     final recite = widget.isRecitePause;
     final paused = !widget.isPlaying;
     final background = paused ? ColorsManager.track : (recite ? ColorsManager.secondry : ColorsManager.primaryLight);
-    final foreground = paused ? ColorsManager.grey : ColorsManager.primary;
+    final foreground = paused ? ColorsManager.grey : ColorsManager.primaryText;
     final icon = paused ? AppIcons.pause : (recite ? AppIcons.microphone : AppIcons.headphones);
     final label = paused ? TextManager.hifzPaused : (recite ? TextManager.hifzReciteNow : TextManager.hifzListen);
     return FadeTransition(

@@ -56,7 +56,7 @@ class FajrSettingsModel extends Equatable {
   });
 
   // Tells whether any notification type is switched on.
-  bool get anyEnabled => masterEnabled && (alarmEnabled || bedtimeEnabled || prayerNotifications.isNotEmpty);
+  bool get anyEnabled => (masterEnabled && (alarmEnabled || bedtimeEnabled)) || prayerNotifications.isNotEmpty;
 
   // Parses the settings from the local cache, clamping out-of-range values.
   factory FajrSettingsModel.fromJson(Map<String, dynamic> json) {

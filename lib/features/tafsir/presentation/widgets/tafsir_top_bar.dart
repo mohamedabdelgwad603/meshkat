@@ -37,7 +37,7 @@ class TafsirTopBar extends StatelessWidget {
               style: getBoldStyle(
                 context: context,
                 fontSize: 22.sp,
-                color: ColorsManager.primary,
+                color: ColorsManager.primaryText,
                 fontFamily: FontManager.heading,
               ),
             ),

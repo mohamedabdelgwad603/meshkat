@@ -25,7 +25,7 @@ class PrayerLocationCard extends StatelessWidget {
       color: ColorsManager.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18.r),
-        side: const BorderSide(color: ColorsManager.greyLight),
+        side: BorderSide(color: ColorsManager.greyLight),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -62,7 +62,7 @@ class PrayerLocationCard extends StatelessWidget {
               ),
               CustomText(
                 text: TextManager.changeLocation,
-                style: getSemiBoldStyle(context: context, fontSize: 13.sp, color: ColorsManager.primary),
+                style: getSemiBoldStyle(context: context, fontSize: 13.sp, color: ColorsManager.primaryText),
               ),
             ],
           ),

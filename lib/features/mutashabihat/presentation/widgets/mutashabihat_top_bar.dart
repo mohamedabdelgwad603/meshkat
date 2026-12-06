@@ -37,7 +37,7 @@ class MutashabihatTopBar extends StatelessWidget {
               style: getBoldStyle(
                 context: context,
                 fontSize: 20.sp,
-                color: ColorsManager.primary,
+                color: ColorsManager.primaryText,
                 fontFamily: FontManager.heading,
               ),
             ),

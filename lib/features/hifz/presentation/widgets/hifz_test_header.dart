@@ -31,7 +31,7 @@ class HifzTestHeader extends StatelessWidget {
               Expanded(
                 child: CustomText(
                   text: TextManager.hifzTestHint,
-                  style: getRegularStyle(context: context, fontSize: 13.sp, color: ColorsManager.primary, height: 1.5),
+                  style: getRegularStyle(context: context, fontSize: 13.sp, color: ColorsManager.primaryText, height: 1.5),
                 ),
               ),
             ],
@@ -42,7 +42,7 @@ class HifzTestHeader extends StatelessWidget {
               Expanded(
                 child: CustomText(
                   text: TextManager.hifzFirstWordHint,
-                  style: getSemiBoldStyle(context: context, fontSize: 13.sp, color: ColorsManager.primary),
+                  style: getSemiBoldStyle(context: context, fontSize: 13.sp, color: ColorsManager.primaryText),
                 ),
               ),
               Switch.adaptive(

@@ -42,7 +42,7 @@ class PrayerAdjustmentRow extends StatelessWidget {
               translate: false,
               textAlign: TextAlign.center,
               textDirection: TextDirection.ltr,
-              style: getBoldStyle(context: context, fontSize: 15.sp, color: ColorsManager.primary),
+              style: getBoldStyle(context: context, fontSize: 15.sp, color: ColorsManager.primaryText),
             ),
           ),
           RoundIconButton(

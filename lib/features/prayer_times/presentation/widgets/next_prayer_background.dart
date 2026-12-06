@@ -50,7 +50,7 @@ class _NextPrayerPainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [ColorsManager.primary, ColorsManager.primaryMiddle],
+          colors: [ColorsManager.brandDeep, ColorsManager.primaryMiddle],
         ).createShader(rect),
     );
     final glow = Offset(size.width / 2, size.height * 0.15);

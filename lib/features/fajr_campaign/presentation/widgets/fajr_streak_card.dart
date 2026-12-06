@@ -88,12 +88,12 @@ class FajrAlarmToggleChip extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(on ? AppIcons.alarmFilled : AppIcons.alarm,
-                    size: 18.r, color: on ? ColorsManager.primary : ColorsManager.white),
+                    size: 18.r, color: on ? ColorsManager.primaryText : ColorsManager.white),
                 horizontalSpace(6.w),
                 CustomText(
                   text: on ? TextManager.fajrAlarmOn : TextManager.fajrAlarmOff,
                   style: getSemiBoldStyle(
-                      context: context, fontSize: 13.sp, color: on ? ColorsManager.primary : ColorsManager.white),
+                      context: context, fontSize: 13.sp, color: on ? ColorsManager.primaryText : ColorsManager.white),
                 ),
               ],
             ),

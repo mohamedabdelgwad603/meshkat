@@ -98,7 +98,7 @@ class FajrSetupChecklist extends StatelessWidget {
                     Expanded(
                       child: CustomText(
                         text: TextManager.fajrSetupTitle,
-                        style: getBoldStyle(context: context, fontSize: 15.sp, color: ColorsManager.primary),
+                        style: getBoldStyle(context: context, fontSize: 15.sp, color: ColorsManager.primaryText),
                       ),
                     ),
                   ],

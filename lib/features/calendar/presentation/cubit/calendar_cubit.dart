@@ -44,14 +44,16 @@ class CalendarCubit extends Cubit<CalendarState> {
     await _load();
   }
 
-  // Switches the grid to the other calendar on the month that holds the first shown day.
+  // Switches the grid to the other calendar, on today's month when it is shown, otherwise on the shown month's first day.
   Future<void> switchMode(CalendarMode mode) async {
     final current = state;
     if (mode == _mode || current is! CalendarSuccess) return;
-    final first = current.month.days.first;
+    final days = current.month.days;
+    final showsToday = days.any((d) => d.isToday);
+    final anchor = showsToday ? current.today : days.first;
     _mode = mode;
-    _year = mode == CalendarMode.hijri ? first.hijri.year : first.gregorian.year;
-    _month = mode == CalendarMode.hijri ? first.hijri.month : first.gregorian.month;
+    _year = mode == CalendarMode.hijri ? anchor.hijri.year : anchor.gregorian.year;
+    _month = mode == CalendarMode.hijri ? anchor.hijri.month : anchor.gregorian.month;
     await _load();
   }
 

@@ -1,8 +1,11 @@
 import 'package:get_it/get_it.dart';
 import 'package:mishkat/core/services/dependancy_injection_methods/adhkar_di.dart';
 import 'package:mishkat/core/services/dependancy_injection_methods/calendar_di.dart';
+import 'package:mishkat/core/services/dependancy_injection_methods/classic_recitations_di.dart';
+import 'package:mishkat/core/services/dependancy_injection_methods/quran_radio_di.dart';
 import 'package:mishkat/core/services/dependancy_injection_methods/language_di.dart';
 import 'package:mishkat/core/services/dependancy_injection_methods/quran_translation_di.dart';
+import 'package:mishkat/core/services/dependancy_injection_methods/app_theme_di.dart';
 import 'package:mishkat/core/services/dependancy_injection_methods/app_update_di.dart';
 import 'package:mishkat/core/services/dependancy_injection_methods/bookmarks_di.dart';
 import 'package:mishkat/core/services/dependancy_injection_methods/core_di.dart';
@@ -44,4 +47,7 @@ Future<void> initDi() async {
   setupCalendarDi();
   setupLanguageDi();
   setupQuranTranslationDi();
+  setupClassicRecitationsDi();
+  setupQuranRadioDi();
+  setupAppThemeDi();
 }

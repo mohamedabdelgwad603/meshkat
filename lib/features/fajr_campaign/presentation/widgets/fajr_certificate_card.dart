@@ -41,7 +41,7 @@ class FajrCertificateCard extends StatelessWidget {
               CustomText(
                 text: TextManager.fajrCertificateTitle,
                 style: getBoldStyle(
-                    context: context, fontSize: 20.sp, color: ColorsManager.primary, fontFamily: FontManager.heading),
+                    context: context, fontSize: 20.sp, color: ColorsManager.primaryText, fontFamily: FontManager.heading),
               ),
               verticalSpace(6.h),
               Icon(AppIcons.medal, size: 44.r, color: ColorsManager.secondry),

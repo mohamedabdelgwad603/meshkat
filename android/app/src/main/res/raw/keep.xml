@@ -1,3 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Keeps the Fajr alarm tones in release builds; they are referenced only by name from notifications. -->
-<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@raw/fajr_gentle,@raw/fajr_classic" />
+<!-- Keeps the Fajr alarm tones and the sunrise birdsong in release builds; they are referenced only by name from notifications. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@raw/fajr_gentle,@raw/fajr_classic,@raw/sunrise_birds" />

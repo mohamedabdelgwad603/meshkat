@@ -32,7 +32,7 @@ class TafsirPreviewCard extends StatelessWidget {
       color: ColorsManager.greyBackground,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18.r),
-        side: const BorderSide(color: ColorsManager.divider),
+        side: BorderSide(color: ColorsManager.divider),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -75,7 +75,7 @@ class TafsirPreviewCard extends StatelessWidget {
                   verticalSpace(6.h),
                   CustomText(
                     text: TextManager.showOtherTafsirs,
-                    style: getSemiBoldStyle(context: context, fontSize: 13.sp, color: ColorsManager.primary),
+                    style: getSemiBoldStyle(context: context, fontSize: 13.sp, color: ColorsManager.primaryText),
                   ),
                 ],
               );

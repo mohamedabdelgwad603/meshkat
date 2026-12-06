@@ -101,7 +101,18 @@ void main() {
       final values = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
       for (final e in values.entries) {
         expect(english.containsKey(e.key), isTrue, reason: '$code ${e.key}');
-        expect('${e.value}'.split('{}').length, '${english[e.key]}'.split('{}').length, reason: '$code ${e.key}');
+        final value = e.value;
+        final base = english[e.key];
+        if (value is Map<String, dynamic> && base is Map<String, dynamic>) {
+          // Plural texts: the same forms as English, the general form keeps its number, and no form has more than one.
+          expect(value.keys.toSet(), base.keys.toSet(), reason: '$code ${e.key}');
+          expect('${value['other']}'.split('{}').length, '${base['other']}'.split('{}').length, reason: '$code ${e.key}');
+          for (final form in value.values) {
+            expect('$form'.split('{}').length, lessThanOrEqualTo(2), reason: '$code ${e.key}');
+          }
+          continue;
+        }
+        expect('$value'.split('{}').length, '$base'.split('{}').length, reason: '$code ${e.key}');
       }
     }
     final arabic = jsonDecode(File('assets/translations/ar.json').readAsStringSync()) as Map<String, dynamic>;

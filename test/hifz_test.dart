@@ -29,6 +29,8 @@ class _FakeAudio implements AudioPlayerService {
   @override
   Stream<PlaybackStatus> get statusStream => _status.stream;
   @override
+  Stream<void> get errorStream => const Stream.empty();
+  @override
   Stream<Duration> get positionStream => const Stream.empty();
   @override
   Stream<Duration?> get durationStream => const Stream.empty();

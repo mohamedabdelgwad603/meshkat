@@ -35,7 +35,7 @@ class HifzTestActions extends StatelessWidget {
               context,
               icon: AppIcons.plus,
               label: TextManager.hifzRevealWord,
-              color: ColorsManager.primary,
+              color: ColorsManager.primaryText,
               background: ColorsManager.primaryLight,
               onTap: () => cubit.revealWord(index),
             ),

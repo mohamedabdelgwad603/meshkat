@@ -75,7 +75,7 @@ class _MutashabihPhraseCardState extends State<MutashabihPhraseCard> {
               child: CustomText(
                 text: _expanded ? TextManager.mutashabihatShowLess : TextManager.mutashabihatShowAll,
                 args: _expanded ? null : [localizedDigits(context, others.length)],
-                style: getSemiBoldStyle(context: context, fontSize: 13.sp, color: ColorsManager.primary),
+                style: getSemiBoldStyle(context: context, fontSize: 13.sp, color: ColorsManager.primaryText),
               ),
             ),
         ],

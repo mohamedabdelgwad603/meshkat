@@ -12,7 +12,7 @@ class FeatureCardFrame extends StatelessWidget {
   // Creates the frame; the background is painted once, apart from content that redraws.
   const FeatureCardFrame({super.key, required this.background, required this.child, this.onTap, this.height});
 
-  // Builds the clipped card with the painted background under a tappable child.
+  // Builds the clipped card with the painted background under a tappable child, the gold hairline drawn on top.
   @override
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(22.r);
@@ -21,8 +21,11 @@ class FeatureCardFrame extends StatelessWidget {
       decoration: BoxDecoration(
         color: ColorsManager.primaryMiddle,
         borderRadius: radius,
-        border: Border.all(color: ColorsManager.goldBorder, width: 0.8),
         boxShadow: [BoxShadow(color: ColorsManager.shadow, blurRadius: 18.r, offset: Offset(0, 6.h))],
+      ),
+      foregroundDecoration: BoxDecoration(
+        borderRadius: radius,
+        border: Border.all(color: ColorsManager.goldBorder, width: 0.8),
       ),
       child: ClipRRect(
         borderRadius: radius,

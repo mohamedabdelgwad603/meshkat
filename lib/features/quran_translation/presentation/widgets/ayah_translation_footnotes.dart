@@ -24,7 +24,7 @@ class AyahTranslationFootnotes extends StatelessWidget {
         dense: true,
         title: CustomText(
           text: TextManager.translationFootnotes,
-          style: getSemiBoldStyle(context: context, fontSize: 13.sp, color: ColorsManager.primary),
+          style: getSemiBoldStyle(context: context, fontSize: 13.sp, color: ColorsManager.primaryText),
         ),
         children: [
           CustomText(

@@ -10,6 +10,7 @@ import 'package:mishkat/core/utills/functions/spacing.dart';
 import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/core/utills/widgets/state_message_view.dart';
+import 'package:mishkat/features/classic_recitations/presentation/widgets/classic_downloads_settings_tile.dart';
 import 'package:mishkat/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:mishkat/features/settings/presentation/cubit/settings_state.dart';
 import 'package:mishkat/features/settings/presentation/widgets/app_actions_card.dart';
@@ -44,7 +45,7 @@ class SettingsBody extends StatelessWidget {
                 style: getBoldStyle(
                   context: context,
                   fontSize: 30.sp,
-                  color: ColorsManager.primary,
+                  color: ColorsManager.primaryText,
                   fontFamily: FontManager.heading,
                   height: 1.2,
                 ),
@@ -55,6 +56,8 @@ class SettingsBody extends StatelessWidget {
               const SettingsCard(child: ReciterSettingTile()),
               verticalSpace(12.h),
               const SettingsCard(child: AppNotificationsTile()),
+              verticalSpace(12.h),
+              const SettingsCard(child: ClassicDownloadsSettingsTile()),
               verticalSpace(12.h),
               SettingsCard(
                 child: SettingsLinkTile(

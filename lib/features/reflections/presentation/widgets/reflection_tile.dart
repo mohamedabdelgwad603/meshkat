@@ -31,7 +31,7 @@ class ReflectionTile extends StatelessWidget {
       color: ColorsManager.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20.r),
-        side: const BorderSide(color: ColorsManager.greyLight),
+        side: BorderSide(color: ColorsManager.greyLight),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -69,7 +69,7 @@ class ReflectionTile extends StatelessWidget {
                   RoundIconButton(
                     icon: AppIcons.book,
                     semanticLabel: TextManager.openInMushaf,
-                    iconColor: ColorsManager.primary,
+                    iconColor: ColorsManager.primaryText,
                     backgroundColor: ColorsManager.primaryLight,
                     size: 36,
                     iconSize: 18,

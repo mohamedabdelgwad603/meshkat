@@ -6,15 +6,19 @@ import 'package:mishkat/config/themes/font_manager.dart';
 class AppTheme {
   AppTheme._();
 
-  // Builds the light theme used across the whole app.
-  static ThemeData light() {
+  // Builds the theme for the palette in use, light or dark.
+  static ThemeData current() {
+    final brightness = ColorsManager.isDark ? Brightness.dark : Brightness.light;
     return ThemeData(
       useMaterial3: true,
+      brightness: brightness,
       fontFamily: FontManager.ui,
       scaffoldBackgroundColor: ColorsManager.greyBackground,
       colorScheme: ColorScheme.fromSeed(
-        seedColor: ColorsManager.primary,
+        seedColor: ColorsManager.brandDeep,
+        brightness: brightness,
         primary: ColorsManager.primary,
+        onPrimary: ColorsManager.white,
         secondary: ColorsManager.secondry,
         surface: ColorsManager.surface,
         onSurface: ColorsManager.onSurface,
@@ -27,12 +31,16 @@ class AppTheme {
         thumbColor: ColorsManager.secondry,
         inactiveTrackColor: ColorsManager.whiteBorder,
       ),
-      bottomSheetTheme: const BottomSheetThemeData(
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: ColorsManager.surface,
+        surfaceTintColor: ColorsManager.transparent,
+      ),
+      dialogTheme: DialogThemeData(
         backgroundColor: ColorsManager.surface,
         surfaceTintColor: ColorsManager.transparent,
       ),
       snackBarTheme: const SnackBarThemeData(
-        backgroundColor: ColorsManager.primary,
+        backgroundColor: ColorsManager.brandDeep,
         behavior: SnackBarBehavior.floating,
       ),
     );

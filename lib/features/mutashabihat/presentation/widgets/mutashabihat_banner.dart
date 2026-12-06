@@ -54,9 +54,9 @@ class MutashabihatBanner extends StatelessWidget {
                     ),
                     CustomText(
                       text: TextManager.mutashabihatView,
-                      style: getBoldStyle(context: context, fontSize: 13.sp, color: ColorsManager.primary),
+                      style: getBoldStyle(context: context, fontSize: 13.sp, color: ColorsManager.primaryText),
                     ),
-                    Icon(AppIcons.chevron, size: 18.r, color: ColorsManager.primary),
+                    Icon(AppIcons.chevron, size: 18.r, color: ColorsManager.primaryText),
                   ],
                 ),
               ),

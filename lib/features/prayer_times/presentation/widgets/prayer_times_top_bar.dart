@@ -38,7 +38,7 @@ class PrayerTimesTopBar extends StatelessWidget {
           RoundIconButton(
             icon: AppIcons.back,
             semanticLabel: TextManager.backAction,
-            iconColor: onDark ? ColorsManager.white : ColorsManager.primary,
+            iconColor: onDark ? ColorsManager.white : ColorsManager.primaryText,
             onPressed: () => context.pop(),
           ),
           horizontalSpace(8.w),
@@ -49,7 +49,7 @@ class PrayerTimesTopBar extends StatelessWidget {
               style: getBoldStyle(
                 context: context,
                 fontSize: 20.sp,
-                color: onDark ? ColorsManager.white : ColorsManager.primary,
+                color: onDark ? ColorsManager.white : ColorsManager.primaryText,
                 fontFamily: FontManager.heading,
               ),
             ),
@@ -58,7 +58,7 @@ class PrayerTimesTopBar extends StatelessWidget {
             RoundIconButton(
               icon: actionIcon!,
               semanticLabel: actionLabel ?? title,
-              iconColor: onDark ? ColorsManager.secondry : ColorsManager.primary,
+              iconColor: onDark ? ColorsManager.secondry : ColorsManager.primaryText,
               onPressed: onAction,
             ),
         ],

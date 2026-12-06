@@ -77,7 +77,7 @@ class TafsirAyahCard extends StatelessWidget {
                           icon: AppIcons.play,
                           semanticLabel: TextManager.listenAction,
                           backgroundColor: ColorsManager.secondry,
-                          iconColor: ColorsManager.primary,
+                          iconColor: ColorsManager.primaryText,
                           onPressed: success == null
                               ? null
                               : () => context.pushNamed(

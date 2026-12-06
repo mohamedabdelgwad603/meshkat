@@ -50,4 +50,16 @@ abstract class PrayerTimesRepo {
 
   // Opens the app's page in the system settings.
   Future<void> openAppSettings();
+
+  // Opens the device's location settings.
+  Future<void> openLocationSettings();
+
+  // Returns true when switched-off location can be turned on from a dialog inside the app.
+  bool get turnsOnLocationInApp;
+
+  // Returns true once the app has asked for the location on its first launch.
+  bool wasLocationAsked();
+
+  // Remembers that the first-launch location request was made.
+  Future<void> markLocationAsked();
 }

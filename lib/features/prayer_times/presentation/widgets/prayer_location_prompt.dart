@@ -30,8 +30,8 @@ class PrayerLocationPrompt extends StatelessWidget {
               child: Container(
                 width: 80.r,
                 height: 80.r,
-                decoration: const BoxDecoration(color: ColorsManager.primaryLight, shape: BoxShape.circle),
-                child: Icon(AppIcons.mosque, size: 40.r, color: ColorsManager.primary),
+                decoration: BoxDecoration(color: ColorsManager.primaryLight, shape: BoxShape.circle),
+                child: Icon(AppIcons.mosque, size: 40.r, color: ColorsManager.primaryText),
               ),
             ),
             verticalSpace(16.h),
@@ -41,7 +41,7 @@ class PrayerLocationPrompt extends StatelessWidget {
               style: getBoldStyle(
                 context: context,
                 fontSize: 18.sp,
-                color: ColorsManager.primary,
+                color: ColorsManager.primaryText,
                 fontFamily: FontManager.heading,
               ),
             ),
@@ -52,12 +52,14 @@ class PrayerLocationPrompt extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: getRegularStyle(context: context, fontSize: 13.sp, color: ColorsManager.red, height: 1.5),
               ),
-              if (message == TextManager.locationDenied)
+              if (message == TextManager.locationDenied || message == TextManager.locationServiceOff)
                 TextButton(
-                  onPressed: PrayerTimesCubit.get(context).openAppSettings,
+                  onPressed: PrayerTimesCubit.get(context).enableLocation,
                   child: CustomText(
-                    text: TextManager.openDeviceSettings,
-                    style: getSemiBoldStyle(context: context, color: ColorsManager.primary),
+                    text: message == TextManager.locationDenied
+                        ? TextManager.openDeviceSettings
+                        : TextManager.turnOnLocation,
+                    style: getSemiBoldStyle(context: context, color: ColorsManager.primaryText),
                   ),
                 ),
             ],
@@ -81,12 +83,12 @@ class PrayerLocationPrompt extends StatelessWidget {
               style: OutlinedButton.styleFrom(
                 minimumSize: Size(0, 52.h),
                 shape: const StadiumBorder(),
-                side: const BorderSide(color: ColorsManager.primary),
+                side: BorderSide(color: ColorsManager.primaryText),
               ),
-              icon: Icon(AppIcons.city, size: 20.r, color: ColorsManager.primary),
+              icon: Icon(AppIcons.city, size: 20.r, color: ColorsManager.primaryText),
               label: CustomText(
                 text: TextManager.chooseCity,
-                style: getBoldStyle(context: context, fontSize: 15.sp, color: ColorsManager.primary),
+                style: getBoldStyle(context: context, fontSize: 15.sp, color: ColorsManager.primaryText),
               ),
             ),
             verticalSpace(16.h),

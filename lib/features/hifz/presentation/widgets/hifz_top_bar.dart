@@ -29,7 +29,7 @@ class HifzTopBar extends StatelessWidget {
   // Builds the back button and the titles.
   @override
   Widget build(BuildContext context) {
-    final foreground = onDark ? ColorsManager.white : ColorsManager.primary;
+    final foreground = onDark ? ColorsManager.white : ColorsManager.primaryText;
     return Row(
       children: [
         RoundIconButton(

@@ -26,7 +26,7 @@ class MutashabihatBrowseFilters extends StatelessWidget {
     final isArabic = context.locale.languageCode == 'ar';
     final border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(16.r),
-      borderSide: const BorderSide(color: ColorsManager.greyLight),
+      borderSide: BorderSide(color: ColorsManager.greyLight),
     );
     return Padding(
       padding: EdgeInsets.fromLTRB(20.w, 4.h, 20.w, 8.h),

@@ -16,6 +16,7 @@ import 'package:mishkat/features/fajr_campaign/data/models/fajr_settings_model.d
 import 'package:mishkat/features/fajr_campaign/data/models/fajr_status_model.dart';
 import 'package:mishkat/features/fajr_campaign/data/models/fajr_tracking_model.dart';
 import 'package:mishkat/features/fajr_campaign/data/models/planned_notification_model.dart';
+import 'package:mishkat/features/fajr_campaign/data/models/prayer_moment.dart';
 import 'package:mishkat/features/fajr_campaign/domain/repo/fajr_campaign_repo.dart';
 import 'package:mishkat/features/prayer_times/data/models/prayer_day_model.dart';
 import 'package:mishkat/features/prayer_times/data/requests_params/prayer_times_params.dart';
@@ -274,9 +275,9 @@ class FajrCampaignRepoImp implements FajrCampaignRepo {
           OneShotNotificationRequest(
             id: item.id,
             title: lead == 0 ? texts.titleAt(item.prayer!) : texts.preTitleFor(item.prayer!),
-            body: lead == 0 ? texts.bodyAt(item.prayer!) : texts.preBodyFor(lead),
+            body: lead == 0 ? texts.bodyAt(item.prayer!) : '',
             when: item.when,
-            channel: OneShotChannel.prayer,
+            channel: item.prayer == PrayerMoment.sunrise ? OneShotChannel.sunrise : OneShotChannel.prayer,
           ),
           exact: exact,
         );

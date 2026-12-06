@@ -38,7 +38,7 @@ class SettingsLinkTile extends StatelessWidget {
               width: 36.r,
               height: 36.r,
               decoration: BoxDecoration(color: ColorsManager.primaryLight, borderRadius: BorderRadius.circular(12.r)),
-              child: Icon(icon, size: 20.r, color: ColorsManager.primary),
+              child: Icon(icon, size: 20.r, color: ColorsManager.primaryText),
             ),
             horizontalSpace(12.w),
             Expanded(child: CustomText(text: title, style: getSemiBoldStyle(context: context))),

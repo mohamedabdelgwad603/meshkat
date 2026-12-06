@@ -47,7 +47,7 @@ class LanguageSettingsSection extends StatelessWidget {
                             CustomText(
                               text: language?.nativeName ?? '',
                               translate: false,
-                              style: getSemiBoldStyle(context: context, fontSize: 15.sp, color: ColorsManager.primary),
+                              style: getSemiBoldStyle(context: context, fontSize: 15.sp, color: ColorsManager.primaryText),
                             ),
                             if (language != null && language.nativeName != language.englishName)
                               CustomText(

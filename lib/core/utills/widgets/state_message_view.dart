@@ -12,7 +12,7 @@ class StateMessageView extends StatelessWidget {
   final String message;
   final String? hint;
   final VoidCallback? onRetry;
-  final Color textColor;
+  final Color? textColor;
 
   // Creates the message view.
   const StateMessageView({
@@ -20,7 +20,7 @@ class StateMessageView extends StatelessWidget {
     required this.message,
     this.hint,
     this.onRetry,
-    this.textColor = ColorsManager.onSurface,
+    this.textColor,
   });
 
   // Builds the star, the message, the hint and the retry button.
@@ -37,7 +37,7 @@ class StateMessageView extends StatelessWidget {
             CustomText(
               text: message,
               textAlign: TextAlign.center,
-              style: getSemiBoldStyle(context: context, fontSize: 15.sp, color: textColor),
+              style: getSemiBoldStyle(context: context, fontSize: 15.sp, color: textColor ?? ColorsManager.onSurface),
             ),
             if (hint != null) ...[
               verticalSpace(6.h),

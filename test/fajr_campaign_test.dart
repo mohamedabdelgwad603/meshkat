@@ -100,9 +100,17 @@ void main() {
       expect(withoutAlarm.where((p) => p.kind == PlannedKind.prayer && p.prayer == PrayerMoment.fajr).length, 2);
     });
 
-    test('the master switch turns everything off', () {
-      expect(planner.plan(settings: everything.copyWith(masterEnabled: false), days: cairoDays(7), now: beforeFirstDay),
-          isEmpty);
+    test('the campaign switch turns off the alarm and bedtime but keeps the prayer notifications', () {
+      final plan =
+          planner.plan(settings: everything.copyWith(masterEnabled: false), days: cairoDays(7), now: beforeFirstDay);
+      expect(plan.where((p) => p.kind == PlannedKind.alarm || p.kind == PlannedKind.bedtime), isEmpty);
+      expect(plan.where((p) => p.kind == PlannedKind.prayer && p.prayer == PrayerMoment.fajr), isNotEmpty);
+      final none = planner.plan(
+        settings: everything.copyWith(masterEnabled: false, prayerNotifications: {}),
+        days: cairoDays(7),
+        now: beforeFirstDay,
+      );
+      expect(none, isEmpty);
     });
 
     test('ids stay inside each kind range and the refresh reminder is on the last scheduled day', () {

@@ -37,7 +37,7 @@ class HifzTestSummary extends StatelessWidget {
                 CustomText(
                   text: TextManager.hifzScore,
                   args: [localizedDigits(context, data.memorizedCount), localizedDigits(context, total)],
-                  style: getBoldStyle(context: context, fontSize: 15.sp, color: ColorsManager.primary),
+                  style: getBoldStyle(context: context, fontSize: 15.sp, color: ColorsManager.primaryText),
                 ),
                 verticalSpace(6.h),
                 ClipRRect(
@@ -58,12 +58,12 @@ class HifzTestSummary extends StatelessWidget {
             style: OutlinedButton.styleFrom(
               minimumSize: Size(0, 44.h),
               shape: const StadiumBorder(),
-              side: const BorderSide(color: ColorsManager.primary),
+              side: BorderSide(color: ColorsManager.primaryText),
             ),
-            icon: Icon(AppIcons.restart, size: 18.r, color: ColorsManager.primary),
+            icon: Icon(AppIcons.restart, size: 18.r, color: ColorsManager.primaryText),
             label: CustomText(
               text: TextManager.hifzTestAgain,
-              style: getSemiBoldStyle(context: context, fontSize: 13.sp, color: ColorsManager.primary),
+              style: getSemiBoldStyle(context: context, fontSize: 13.sp, color: ColorsManager.primaryText),
             ),
           ),
         ],

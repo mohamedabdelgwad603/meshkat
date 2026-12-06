@@ -8,12 +8,10 @@ import 'package:mishkat/core/services/dependancy_injection_methods/init_di.dart'
 import 'package:mishkat/core/services/notifications/local_notifications_service.dart';
 import 'package:mishkat/core/services/notifications/notification_requests.dart';
 import 'package:mishkat/core/utills/extentions/build_context_extention.dart';
-import 'package:mishkat/core/utills/functions/localized_digits.dart';
 import 'package:mishkat/core/utills/navigation/app_navigator.dart';
 import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/features/fajr_campaign/data/models/alarm_payload_model.dart';
 import 'package:mishkat/features/fajr_campaign/data/models/fajr_notification_texts_model.dart';
-import 'package:mishkat/features/fajr_campaign/data/models/fajr_settings_model.dart';
 import 'package:mishkat/features/fajr_campaign/data/models/prayer_moment.dart';
 import 'package:mishkat/features/fajr_campaign/presentation/cubit/fajr_notifications_cubit.dart';
 import 'package:mishkat/features/prayer_times/presentation/cubit/prayer_times_cubit.dart';
@@ -91,11 +89,6 @@ class _FajrScheduleSyncState extends State<FajrScheduleSync> {
         sunriseBody: TextManager.fajrNotifSunriseBody.tr(context: context),
         preTitle: TextManager.fajrNotifPreTitle.tr(context: context, args: ['{}']),
         preSunriseTitle: TextManager.fajrNotifPreSunrise.tr(context: context),
-        preBodies: {
-          for (final m in FajrSettingsModel.prayerLeadOptions.where((m) => m > 0))
-            m: (m <= 10 ? TextManager.fajrNotifPreBodyFew : TextManager.fajrNotifPreBodyMany)
-                .tr(context: context, args: [localizedDigits(context, m)]),
-        },
         refreshTitle: TextManager.appName.tr(context: context),
         refreshBody: TextManager.fajrNotifRefresh.tr(context: context),
       );

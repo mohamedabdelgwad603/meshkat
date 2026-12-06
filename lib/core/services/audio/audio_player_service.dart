@@ -35,7 +35,7 @@ class PlaybackStatus {
 }
 
 // Features that can drive the shared player; only one of them owns it at a time.
-enum AudioOwner { player, hifz }
+enum AudioOwner { player, hifz, classics, radio }
 
 // Wraps just_audio so the app has a single player with background and lock-screen support.
 class AudioPlayerService {
@@ -55,6 +55,9 @@ class AudioPlayerService {
         isBuffering: s.processingState == ProcessingState.loading || s.processingState == ProcessingState.buffering,
         isCompleted: s.processingState == ProcessingState.completed,
       ));
+
+  // Emits whenever the current track fails to load or drops while playing.
+  Stream<void> get errorStream => _player.errorStream;
 
   // Emits the position inside the current track.
   Stream<Duration> get positionStream => _player.positionStream;

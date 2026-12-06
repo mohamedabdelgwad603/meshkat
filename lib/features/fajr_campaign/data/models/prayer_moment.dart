@@ -29,6 +29,24 @@ enum PrayerMoment {
     }
   }
 
+  // Returns the emoji that leads this moment's notification title.
+  String get emoji {
+    switch (this) {
+      case PrayerMoment.fajr:
+        return '🌄';
+      case PrayerMoment.sunrise:
+        return '🌅';
+      case PrayerMoment.dhuhr:
+        return '☀️';
+      case PrayerMoment.asr:
+        return '🌤️';
+      case PrayerMoment.maghrib:
+        return '🌇';
+      case PrayerMoment.isha:
+        return '🌙';
+    }
+  }
+
   // Returns the translation key of this moment's name.
   String get nameKey {
     switch (this) {

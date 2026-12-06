@@ -11,13 +11,24 @@ class EndPoints {
   static const String defaultTafsir = 'ar.muyassar';
   static const String defaultReciter = 'ar.alafasy';
 
-  // Reciters listed outside the verse-by-verse editions; Al-Banna's ayah audio comes from EveryAyah.
+  // Reciters listed outside the verse-by-verse editions.
   static const String minshawiReciter = 'ar.minshawi';
+  static const String minshawiMujawwadReciter = 'ar.minshawimujawwad';
   static const String bannaReciter = 'ar.mahmoudalialbanna';
-  static const String bannaEveryAyahFolder = 'mahmoud_ali_al_banna_32kbps';
+
+  // Reciters whose ayah-by-ayah audio comes from these EveryAyah folders, because Al Quran Cloud lists them only surah by
+  // surah or, for Al-Minshawi mujawwad, serves his murattal recording under that name;
+  // each checked to hold the first and last ayah of all 114 surahs.
+  static const Map<String, String> everyAyahReciters = {
+    bannaReciter: 'mahmoud_ali_al_banna_32kbps',
+    minshawiMujawwadReciter: 'Minshawy_Mujawwad_64kbps',
+    'ar.faresabbad': 'Fares_Abbad_64kbps',
+    'ar.nasseralqatami': 'Nasser_Alqatami_128kbps',
+    'ar.mohamedtablawi': 'Mohammad_al_Tablaway_128kbps',
+  };
 
   // Reciters shown at the top of the list, in this order.
-  static const List<String> pinnedReciters = [bannaReciter, minshawiReciter, 'ar.husary'];
+  static const List<String> pinnedReciters = [bannaReciter, minshawiReciter, minshawiMujawwadReciter, 'ar.husary'];
 
   // Tafsir al-Tabari, served by the Quran.com API because Al Quran Cloud does not carry it.
   static const String tabariTafsir = 'qurancom.tabari';
@@ -26,6 +37,13 @@ class EndPoints {
   // Returns the Quran.com API URL of one ayah's tafsir in the given Quran.com tafsir.
   static String quranComTafsir(int tafsirId, String ayahKey) =>
       'https://api.quran.com/api/v4/tafsirs/$tafsirId/by_ayah/$ayahKey';
+
+  // Live stream of the Holy Quran Radio from Cairo, as played by the station's official website.
+  static const String quranRadioCairoStream =
+      'https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8';
+
+  // Official website of the Holy Quran Radio from Cairo.
+  static const String quranRadioCairoWebsite = 'https://misrquran.gov.eg';
 
   // QuranEnc.com list of Quran translations, with each one's source, version and last update.
   static const String quranEncTranslations = 'https://quranenc.com/api/v1/translations/list';
@@ -57,6 +75,9 @@ class EndPoints {
   // Official social media pages of the app.
   static const String instagramPage = 'https://www.instagram.com/meshkat1244';
   static const String facebookPage = 'https://www.facebook.com/mshkat.874925';
+  // WhatsApp chat with the team, opening with a ready message that says it comes from the app.
+  static final String whatsappChat =
+      'https://wa.me/201097419073?text=${Uri.encodeComponent('بتواصل معكم من خلال تطبيق مشكاة بخصوص: ')}';
 
   // Returns the EveryAyah audio URL of one ayah, named by zero-padded surah and ayah numbers.
   static String everyAyahAudio(String folder, int surah, int ayah) =>

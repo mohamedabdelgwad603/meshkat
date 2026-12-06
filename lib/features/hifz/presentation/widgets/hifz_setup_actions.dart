@@ -37,9 +37,9 @@ class HifzSetupActions extends StatelessWidget {
                   style: OutlinedButton.styleFrom(
                     minimumSize: Size(0, 52.h),
                     shape: const StadiumBorder(),
-                    side: const BorderSide(color: ColorsManager.primary),
+                    side: BorderSide(color: ColorsManager.primaryText),
                   ),
-                  child: _buildLabel(context, AppIcons.exam, TextManager.hifzTest, ColorsManager.primary),
+                  child: _buildLabel(context, AppIcons.exam, TextManager.hifzTest, ColorsManager.primaryText),
                 ),
               ),
               horizontalSpace(10.w),

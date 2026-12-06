@@ -15,10 +15,11 @@ import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/features/bookmarks/data/models/last_read_model.dart';
 import 'package:mishkat/features/bookmarks/presentation/cubit/bookmarks_cubit.dart';
 import 'package:mishkat/features/bookmarks/presentation/cubit/bookmarks_state.dart';
+import 'package:mishkat/features/fajr_campaign/presentation/widgets/fajr_pattern_card.dart';
 import 'package:mishkat/features/home/presentation/widgets/primary_pill_button.dart';
 import 'package:mishkat/features/layout/presentation/cubit/layout_cubit.dart';
 
-// Card that resumes reading from the last saved position, or invites the user to start.
+// Patterned cream card that resumes reading from the last saved position, or invites the user to start.
 class ContinueReadingCard extends StatelessWidget {
   // Creates the card.
   const ContinueReadingCard({super.key});
@@ -28,21 +29,13 @@ class ContinueReadingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 20.w),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: ColorsManager.surface,
-          borderRadius: BorderRadius.circular(22.r),
-          border: Border.all(color: ColorsManager.goldBorder, width: 0.8),
-          boxShadow: [BoxShadow(color: ColorsManager.shadow, blurRadius: 32.r, offset: Offset(0, 12.h))],
-        ),
-        child: Padding(
-          padding: EdgeInsets.all(20.r),
-          child: BlocBuilder<BookmarksCubit, BookmarksState>(
-            builder: (context, state) {
-              final lastRead = state is BookmarksSuccess ? state.lastRead : null;
-              return lastRead == null ? const _StartReadingContent() : _LastReadContent(lastRead: lastRead);
-            },
-          ),
+      child: FajrPatternCard(
+        padding: EdgeInsets.all(20.r),
+        child: BlocBuilder<BookmarksCubit, BookmarksState>(
+          builder: (context, state) {
+            final lastRead = state is BookmarksSuccess ? state.lastRead : null;
+            return lastRead == null ? const _StartReadingContent() : _LastReadContent(lastRead: lastRead);
+          },
         ),
       ),
     );

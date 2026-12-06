@@ -20,7 +20,7 @@ class TafsirNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = TafsirCubit.get(context);
     return DecoratedBox(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: ColorsManager.surface,
         border: Border(top: BorderSide(color: ColorsManager.greyLight)),
       ),
@@ -36,9 +36,9 @@ class TafsirNavBar extends StatelessWidget {
                     onPressed: success?.hasPrevious ?? false ? cubit.previousAyah : null,
                     style: OutlinedButton.styleFrom(
                       minimumSize: Size(0, 48.h),
-                      side: const BorderSide(color: ColorsManager.greyLight),
+                      side: BorderSide(color: ColorsManager.greyLight),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
-                      foregroundColor: ColorsManager.primary,
+                      foregroundColor: ColorsManager.primaryText,
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -47,7 +47,7 @@ class TafsirNavBar extends StatelessWidget {
                         horizontalSpace(8.w),
                         CustomText(
                           text: TextManager.prevAyah,
-                          style: getSemiBoldStyle(context: context, color: ColorsManager.primary),
+                          style: getSemiBoldStyle(context: context, color: ColorsManager.primaryText),
                         ),
                       ],
                     ),

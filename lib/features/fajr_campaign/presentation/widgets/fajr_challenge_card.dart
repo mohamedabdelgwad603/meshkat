@@ -70,7 +70,7 @@ class FajrChallengeCard extends StatelessWidget {
                       shape: BoxShape.circle,
                       color: days[i] ? ColorsManager.secondry : ColorsManager.track,
                       border: tracking.challengeDayOf(data.today) == i + 1
-                          ? Border.all(color: ColorsManager.primary, width: 2)
+                          ? Border.all(color: ColorsManager.primaryText, width: 2)
                           : null,
                     ),
                   ),
@@ -113,7 +113,7 @@ class FajrChallengeCard extends StatelessWidget {
               onPressed: cubit.startChallenge,
               child: CustomText(
                 text: started ? TextManager.fajrChallengeRestart : TextManager.fajrChallengeStart,
-                style: getSemiBoldStyle(context: context, color: ColorsManager.primary),
+                style: getSemiBoldStyle(context: context, color: ColorsManager.primaryText),
               ),
             ),
         ],

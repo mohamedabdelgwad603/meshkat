@@ -13,34 +13,43 @@ class FajrPatternCard extends StatelessWidget {
   // Creates the card around the given child.
   const FajrPatternCard({super.key, required this.child, this.padding});
 
-  // Builds the layered card: background, lattice, corner star, then the content.
+  // Builds the layered card: background, lattice, corner star, the content, and the gold hairline drawn on top.
   @override
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(22.r);
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: radius,
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [ColorsManager.surface, ColorsManager.greyBackground],
         ),
-        border: Border.all(color: ColorsManager.goldBorder, width: 0.8),
         boxShadow: [BoxShadow(color: ColorsManager.shadow, blurRadius: 18.r, offset: Offset(0, 6.h))],
       ),
-      child: ClipRRect(
-        borderRadius: radius,
-        child: Stack(
-          children: [
-            const Positioned.fill(child: ExcludeSemantics(child: CustomPaint(painter: StarLatticePainter()))),
-            PositionedDirectional(
-              top: -18.r,
-              end: -18.r,
-              child: IslamicStar(
-                  size: 64.r, color: ColorsManager.secondry, strokeWidth: 1, withRings: true, opacity: 0.35),
-            ),
-            Padding(padding: padding ?? EdgeInsets.all(16.r), child: child),
-          ],
+      position: DecorationPosition.background,
+      child: DecoratedBox(
+        position: DecorationPosition.foreground,
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          border: Border.all(color: ColorsManager.goldBorder, width: 0.8),
+        ),
+        child: ClipRRect(
+          borderRadius: radius,
+          child: Stack(
+            children: [
+              const Positioned.fill(
+                child: RepaintBoundary(child: ExcludeSemantics(child: CustomPaint(painter: StarLatticePainter()))),
+              ),
+              PositionedDirectional(
+                top: -18.r,
+                end: -18.r,
+                child: IslamicStar(
+                    size: 64.r, color: ColorsManager.secondry, strokeWidth: 1, withRings: true, opacity: 0.35),
+              ),
+              Padding(padding: padding ?? EdgeInsets.all(16.r), child: child),
+            ],
+          ),
         ),
       ),
     );

@@ -17,27 +17,34 @@ import 'package:mishkat/features/calendar/presentation/widgets/moon_phase_painte
 class TodayDateCard extends StatelessWidget {
   final CalendarDayModel today;
   final VoidCallback? onTap;
+  final Widget? footer;
 
-  // Creates the card; onTap adds a chevron and makes the card open the calendar.
-  const TodayDateCard({super.key, required this.today, this.onTap});
+  // Creates the card; onTap adds a chevron and opens the calendar, and footer is shown under the dates.
+  const TodayDateCard({super.key, required this.today, this.onTap, this.footer});
 
-  // Builds the scene, the dates on the start side and the moon on the end side.
+  // Builds the scene, the dates on the start side, the moon on the end side and the optional footer below.
   @override
   Widget build(BuildContext context) {
     return FeatureCardFrame(
       onTap: onTap,
       background: const CalendarScenePainter(),
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(18.w, 16.h, 12.w, 16.h),
-        child: Row(
-          children: [
-            Expanded(child: _TodayDates(today: today)),
-            ExcludeSemantics(
-              child: CustomPaint(size: Size.square(84.r), painter: MoonPhasePainter(hijriDay: today.hijri.day)),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: EdgeInsets.fromLTRB(18.w, 16.h, 12.w, 16.h),
+            child: Row(
+              children: [
+                Expanded(child: _TodayDates(today: today)),
+                ExcludeSemantics(
+                  child: CustomPaint(size: Size.square(84.r), painter: MoonPhasePainter(hijriDay: today.hijri.day)),
+                ),
+                if (onTap != null) Icon(AppIcons.chevron, size: 20.r, color: ColorsManager.mutedOnDark),
+              ],
             ),
-            if (onTap != null) Icon(AppIcons.chevron, size: 20.r, color: ColorsManager.mutedOnDark),
-          ],
-        ),
+          ),
+          if (footer != null) footer!,
+        ],
       ),
     );
   }

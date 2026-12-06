@@ -203,7 +203,7 @@ class PlayerCubit extends Cubit<PlayerState> {
     );
   }
 
-  // Fetches text and audio for a surah and loads it into the audio service.
+  // Fetches text and audio for a surah, loads it into the audio service and shows whether it is playing right away.
   Future<void> _loadSurah(int surahNumber, {required int startIndex, required bool autoPlay}) async {
     final prev = _data;
     _pendingSurah = surahNumber;
@@ -258,6 +258,7 @@ class PlayerCubit extends Cubit<PlayerState> {
         isDownloaded: isDownloaded,
       )));
       if (autoPlay) _audio.play();
+      _update((d) => d.copyWith(isPlaying: _audio.isPlaying));
     } catch (_) {
       if (isClosed) return;
       emit(const PlayerError(TextManager.errorNoInternet));

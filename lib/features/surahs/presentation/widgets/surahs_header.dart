@@ -23,7 +23,7 @@ class SurahsHeader extends StatelessWidget {
             style: getBoldStyle(
               context: context,
               fontSize: 30.sp,
-              color: ColorsManager.primary,
+              color: ColorsManager.primaryText,
               fontFamily: FontManager.heading,
               height: 1.2,
             ),

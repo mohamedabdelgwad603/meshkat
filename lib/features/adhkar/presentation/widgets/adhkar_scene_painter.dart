@@ -21,12 +21,12 @@ class AdhkarScenePainter extends CustomPainter {
     final cornerX = rtl ? size.width * 0.1 : size.width * 0.9;
     switch (kind) {
       case AdhkarKind.morning:
-        _paintSky(canvas, size, const [ColorsManager.primaryMiddle, ColorsManager.primary, ColorsManager.primary]);
+        _paintSky(canvas, size, const [ColorsManager.primaryMiddle, ColorsManager.brandDeep, ColorsManager.brandDeep]);
         _paintHorizonGlow(canvas, size, Offset(cornerX, size.height * 1.05), 0.42);
         paintStarLattice(canvas, size, ColorsManager.secondry.withValues(alpha: 0.08), cell: 40);
         _paintSun(canvas, Offset(cornerX, size.height * 1.02), size.width * 0.14);
       case AdhkarKind.evening:
-        _paintSky(canvas, size, const [ColorsManager.primaryMiddle, ColorsManager.primary, ColorsManager.primary]);
+        _paintSky(canvas, size, const [ColorsManager.primaryMiddle, ColorsManager.brandDeep, ColorsManager.brandDeep]);
         _paintHorizonGlow(canvas, size, Offset(size.width / 2, size.height * 1.05), 0.35);
         paintStarLattice(canvas, size, ColorsManager.secondry.withValues(alpha: 0.08), cell: 40);
         _paintStars(canvas, size, count: 10, maxY: 0.45, seed: 3);

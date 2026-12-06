@@ -12,7 +12,7 @@ import 'package:mishkat/features/settings/presentation/cubit/settings_cubit.dart
 import 'package:mishkat/features/settings/presentation/widgets/settings_card.dart';
 import 'package:mishkat/features/settings/presentation/widgets/social_icon_button.dart';
 
-// Card with the Instagram and Facebook buttons for reaching the team.
+// Card with the Facebook, WhatsApp and Instagram buttons for reaching the team.
 class SocialLinksCard extends StatelessWidget {
   // Creates the card.
   const SocialLinksCard({super.key});
@@ -34,6 +34,18 @@ class SocialLinksCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               SocialIconButton(
+                icon: FontAwesomeIcons.facebookF,
+                label: TextManager.facebook,
+                background: const LinearGradient(colors: [ColorsManager.facebook, ColorsManager.facebook]),
+                onTap: () => _open(context, EndPoints.facebookPage),
+              ),
+              SocialIconButton(
+                icon: FontAwesomeIcons.whatsapp,
+                label: TextManager.whatsapp,
+                background: const LinearGradient(colors: [ColorsManager.whatsapp, ColorsManager.whatsapp]),
+                onTap: () => _open(context, EndPoints.whatsappChat),
+              ),
+              SocialIconButton(
                 icon: FontAwesomeIcons.instagram,
                 label: TextManager.instagram,
                 background: const LinearGradient(
@@ -49,12 +61,6 @@ class SocialLinksCard extends StatelessWidget {
                 ),
                 onTap: () => _open(context, EndPoints.instagramPage),
               ),
-              SocialIconButton(
-                icon: FontAwesomeIcons.facebookF,
-                label: TextManager.facebook,
-                background: const LinearGradient(colors: [ColorsManager.facebook, ColorsManager.facebook]),
-                onTap: () => _open(context, EndPoints.facebookPage),
-              ),
             ],
           ),
         ],
@@ -62,7 +68,7 @@ class SocialLinksCard extends StatelessWidget {
     );
   }
 
-  // Opens a social media page outside the app.
+  // Opens a social media page or the WhatsApp chat outside the app.
   Future<void> _open(BuildContext context, String url) async {
     final error = await SettingsCubit.get(context).openLink(url);
     if (error != null && context.mounted) _showError(context, error);

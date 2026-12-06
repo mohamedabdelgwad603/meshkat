@@ -69,7 +69,7 @@ class _TitleBlock extends StatelessWidget {
           style: getBoldStyle(
             context: context,
             fontSize: 20.sp,
-            color: ColorsManager.primary,
+            color: ColorsManager.primaryText,
             fontFamily: FontManager.heading,
             height: 1.2,
           ),
@@ -103,7 +103,7 @@ class _BookmarkButton extends StatelessWidget {
         return RoundIconButton(
           icon: saved ? AppIcons.bookmarkFilled : AppIcons.bookmark,
           semanticLabel: TextManager.bookmarkPage,
-          iconColor: saved ? ColorsManager.secondry : ColorsManager.primary,
+          iconColor: saved ? ColorsManager.secondry : ColorsManager.primaryText,
           onPressed: () async {
             final nowSaved = await ReaderCubit.get(context).toggleBookmark(target.surah, target.ayah);
             if (!context.mounted) return;

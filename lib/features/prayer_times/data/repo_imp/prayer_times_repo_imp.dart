@@ -136,6 +136,22 @@ class PrayerTimesRepoImp implements PrayerTimesRepo {
   @override
   Future<void> openAppSettings() => _device.openAppSettings();
 
+  // Opens the device's location settings.
+  @override
+  Future<void> openLocationSettings() => _device.openLocationSettings();
+
+  // Returns true when switched-off location can be turned on from a dialog inside the app.
+  @override
+  bool get turnsOnLocationInApp => _device.turnsOnLocationInApp;
+
+  // Returns true once the app has asked for the location on its first launch.
+  @override
+  bool wasLocationAsked() => _local.wasLocationAsked();
+
+  // Remembers that the first-launch location request was made.
+  @override
+  Future<void> markLocationAsked() => _local.markLocationAsked();
+
   // Builds a device location named after the nearest bundled city, taking the country from the region when far from any.
   Future<PrayerLocationModel> _deviceLocation(double lat, double lng) async {
     final (city, distance) = await _cities.nearest(lat, lng);

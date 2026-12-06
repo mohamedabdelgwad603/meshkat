@@ -29,7 +29,7 @@ class StarNumberBadge extends StatelessWidget {
           CustomText(
             text: localizedDigits(context, number),
             translate: false,
-            style: getBoldStyle(context: context, fontSize: 12.sp, color: ColorsManager.primary),
+            style: getBoldStyle(context: context, fontSize: 12.sp, color: ColorsManager.primaryText),
           ),
         ],
       ),

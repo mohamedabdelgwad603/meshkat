@@ -60,7 +60,7 @@ class TranslationEditionOptions extends StatelessWidget {
                     ),
                     if (e.key == selectedKey) ...[
                       horizontalSpace(8.w),
-                      Icon(AppIcons.checkCircle, size: 20.r, color: ColorsManager.primary),
+                      Icon(AppIcons.checkCircle, size: 20.r, color: ColorsManager.primaryText),
                     ],
                   ],
                 ),

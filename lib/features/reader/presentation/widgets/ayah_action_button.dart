@@ -39,7 +39,7 @@ class AyahActionButton extends StatelessWidget {
                   color: isPrimary ? ColorsManager.primary : ColorsManager.primaryLight,
                   borderRadius: BorderRadius.circular(18.r),
                 ),
-                child: Icon(icon, size: 22.r, color: isPrimary ? ColorsManager.white : ColorsManager.primary),
+                child: Icon(icon, size: 22.r, color: isPrimary ? ColorsManager.white : ColorsManager.primaryText),
               ),
               verticalSpace(6.h),
               CustomText(text: label, maxLines: 1, style: getSemiBoldStyle(context: context, fontSize: 12.sp)),

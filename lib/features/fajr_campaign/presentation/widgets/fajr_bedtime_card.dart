@@ -65,11 +65,11 @@ class FajrBedtimeCard extends StatelessWidget {
               OutlinedButton.icon(
                 onPressed: () => _pickTime(context),
                 style: OutlinedButton.styleFrom(shape: const StadiumBorder(), minimumSize: Size(0, 44.h)),
-                icon: Icon(AppIcons.clock, size: 18.r, color: ColorsManager.primary),
+                icon: Icon(AppIcons.clock, size: 18.r, color: ColorsManager.primaryText),
                 label: CustomText(
                   text: TextManager.fajrBedtimeAt,
                   args: [formatPrayerTime(context, DateTime(2026, 1, 1, settings.bedtimeHour, settings.bedtimeMinute))],
-                  style: getSemiBoldStyle(context: context, color: ColorsManager.primary),
+                  style: getSemiBoldStyle(context: context, color: ColorsManager.primaryText),
                 ),
               ),
           ],

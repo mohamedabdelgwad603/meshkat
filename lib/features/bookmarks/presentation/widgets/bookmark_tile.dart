@@ -31,7 +31,7 @@ class BookmarkTile extends StatelessWidget {
       color: ColorsManager.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20.r),
-        side: const BorderSide(color: ColorsManager.greyLight),
+        side: BorderSide(color: ColorsManager.greyLight),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(

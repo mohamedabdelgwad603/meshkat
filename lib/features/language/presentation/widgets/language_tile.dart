@@ -61,7 +61,7 @@ class LanguageTile extends StatelessWidget {
                   ],
                 ),
               ),
-              if (selected) Icon(AppIcons.checkCircle, size: 22.r, color: ColorsManager.primary),
+              if (selected) Icon(AppIcons.checkCircle, size: 22.r, color: ColorsManager.primaryText),
             ],
           ),
         ),

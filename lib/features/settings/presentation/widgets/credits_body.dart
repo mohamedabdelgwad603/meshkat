@@ -43,7 +43,7 @@ class CreditsBody extends StatelessWidget {
               style: getBoldStyle(
                 context: context,
                 fontSize: 24.sp,
-                color: ColorsManager.primary,
+                color: ColorsManager.primaryText,
                 fontFamily: FontManager.heading,
               ),
             ),
@@ -61,6 +61,8 @@ class CreditsBody extends StatelessWidget {
             const CreditCard(title: TextManager.creditsTafsirTitle, body: TextManager.creditsTafsirBody),
             verticalSpace(12.h),
             const CreditCard(title: TextManager.creditsAudioTitle, body: TextManager.creditsAudioBody),
+            verticalSpace(12.h),
+            const CreditCard(title: TextManager.creditsClassicsTitle, body: TextManager.creditsClassicsBody),
             verticalSpace(12.h),
             const CreditCard(title: TextManager.creditsFontsTitle, body: TextManager.creditsFontsBody),
             verticalSpace(12.h),

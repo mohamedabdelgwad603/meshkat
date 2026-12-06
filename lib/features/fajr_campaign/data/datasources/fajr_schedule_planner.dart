@@ -10,8 +10,8 @@ class FajrSchedulePlanner {
   static const int iosDays = 7;
   static const int androidDays = 30;
 
-  // iOS slots left for this feature after the 5 daily reminders, the refresh notice and a snooze.
-  static const int iosBudget = 64 - 5 - 1 - 1;
+  // iOS slots left for this feature after the 5 daily reminders, the refresh notice, a snooze and 7 Ramadan countdown days.
+  static const int iosBudget = 64 - 5 - 1 - 1 - 7;
 
   // Returns how many days iOS can schedule ahead with the given settings without passing its 64 limit.
   static int iosDaysFor(FajrSettingsModel settings) {
@@ -22,24 +22,24 @@ class FajrSchedulePlanner {
 
   // Returns how many notifications one day needs with the given settings.
   static int perDayCount(FajrSettingsModel settings) {
-    if (!settings.masterEnabled) return 0;
-    return (settings.alarmEnabled ? 1 : 0) +
-        (settings.bedtimeEnabled ? 1 : 0) +
+    final campaign = settings.masterEnabled;
+    return (campaign && settings.alarmEnabled ? 1 : 0) +
+        (campaign && settings.bedtimeEnabled ? 1 : 0) +
         settings.prayerNotifications.where((m) => !_skipped(settings, m)).length;
   }
 
-  // Returns the notifications to set for the given days, skipping moments already past.
+  // Returns the notifications to set for the given days, skipping moments already past; the campaign switch covers only the alarm and bedtime.
   List<PlannedNotificationModel> plan({
     required FajrSettingsModel settings,
     required List<PrayerDayModel> days,
     required DateTime now,
   }) {
     final planned = <PlannedNotificationModel>[];
-    if (!settings.masterEnabled) return planned;
+    final campaign = settings.masterEnabled;
     final count = PrayerMoment.values.length;
     for (var d = 0; d < days.length; d++) {
       final day = days[d];
-      if (settings.alarmEnabled) {
+      if (campaign && settings.alarmEnabled) {
         final when = day.fajr.subtract(Duration(minutes: settings.alarmMinutesBefore));
         _add(
             planned,
@@ -51,7 +51,7 @@ class FajrSchedulePlanner {
               dayIndex: d,
             ));
       }
-      if (settings.bedtimeEnabled) {
+      if (campaign && settings.bedtimeEnabled) {
         _add(
             planned,
             now,
@@ -94,7 +94,7 @@ class FajrSchedulePlanner {
 
   // Tells whether the Fajr notification is left out because the Fajr alarm already wakes the user.
   static bool _skipped(FajrSettingsModel settings, PrayerMoment moment) =>
-      moment == PrayerMoment.fajr && settings.alarmEnabled;
+      moment == PrayerMoment.fajr && settings.masterEnabled && settings.alarmEnabled;
 
   // Returns the bedtime reminder moment of a day: a fixed clock time, or the given offset after Isha.
   static DateTime _bedtime(FajrSettingsModel settings, PrayerDayModel day) {

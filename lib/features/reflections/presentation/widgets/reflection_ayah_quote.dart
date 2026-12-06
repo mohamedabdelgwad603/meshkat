@@ -53,7 +53,7 @@ class ReflectionAyahQuote extends StatelessWidget {
               context: context,
               fontSize: 18.sp,
               height: 1.9,
-              color: ColorsManager.primary,
+              color: ColorsManager.primaryText,
               fontFamily: FontManager.quran,
             ),
           ),

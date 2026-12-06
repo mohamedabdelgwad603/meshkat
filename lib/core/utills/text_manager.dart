@@ -43,6 +43,8 @@ class TextManager {
   // Home
   static const String greeting = 'greeting';
   static const String searchQuran = 'searchQuran';
+  static const String darkMode = 'darkMode';
+  static const String lightMode = 'lightMode';
   static const String continueReading = 'continueReading';
   static const String continueAction = 'continueAction';
   static const String startReading = 'startReading';
@@ -219,8 +221,6 @@ class TextManager {
   static const String fajrNotifSunriseBody = 'fajrNotifSunriseBody';
   static const String fajrNotifPreTitle = 'fajrNotifPreTitle';
   static const String fajrNotifPreSunrise = 'fajrNotifPreSunrise';
-  static const String fajrNotifPreBodyFew = 'fajrNotifPreBodyFew';
-  static const String fajrNotifPreBodyMany = 'fajrNotifPreBodyMany';
   static const String fajrNotificationsBlocked = 'fajrNotificationsBlocked';
   static const String fajrNeedsLocation = 'fajrNeedsLocation';
   static const String fajrSetLocation = 'fajrSetLocation';
@@ -367,6 +367,7 @@ class TextManager {
   static const String contactUsSubtitle = 'contactUsSubtitle';
   static const String instagram = 'instagram';
   static const String facebook = 'facebook';
+  static const String whatsapp = 'whatsapp';
   static const String shareAppMessage = 'shareAppMessage';
   static const String shareAndroidLink = 'shareAndroidLink';
   static const String shareIosLink = 'shareIosLink';
@@ -452,4 +453,55 @@ class TextManager {
   static const String appNotificationsTitle = 'appNotificationsTitle';
   static const String appNotificationsHint = 'appNotificationsHint';
   static const String appNotificationsBlocked = 'appNotificationsBlocked';
+
+  // Ramadan countdown
+  static const String ramadanCountdownTitle = 'ramadanCountdownTitle';
+  static const String ramadanCountdownStarts = 'ramadanCountdownStarts';
+
+  // Timeless recitations
+  static const String classicsTitle = 'classicsTitle';
+  static const String classicsHomeHint = 'classicsHomeHint';
+  static const String classicsRecitations = 'classicsRecitations';
+  static const String classicsIbtihalat = 'classicsIbtihalat';
+  static const String classicsAdhan = 'classicsAdhan';
+  static const String classicsContemporary = 'classicsContemporary';
+  static const String classicsTrackCount = 'classicsTrackCount';
+  static const String classicsSheikh = 'classicsSheikh';
+  static const String classicsSource = 'classicsSource';
+  static const String classicsPlayAll = 'classicsPlayAll';
+  static const String classicsHours = 'classicsHours';
+  static const String classicsMinutes = 'classicsMinutes';
+  static const String radioTitle = 'radioTitle';
+  static const String radioHomeHint = 'radioHomeHint';
+  static const String radioLive = 'radioLive';
+  static const String radioLiveBroadcast = 'radioLiveBroadcast';
+  static const String radioAbout = 'radioAbout';
+  static const String radioTapToListen = 'radioTapToListen';
+  static const String radioConnecting = 'radioConnecting';
+  static const String radioListening = 'radioListening';
+  static const String radioUnavailable = 'radioUnavailable';
+  static const String radioPlay = 'radioPlay';
+  static const String radioStop = 'radioStop';
+  static const String radioSource = 'radioSource';
+  static const String radioDataUsage = 'radioDataUsage';
+  static const String turnOnLocation = 'turnOnLocation';
+  static const String homeNextPrayerLocate = 'homeNextPrayerLocate';
+  static const String classicsNewBadge = 'classicsNewBadge';
+  static const String classicDownload = 'classicDownload';
+  static const String classicDownloading = 'classicDownloading';
+  static const String classicDownloaded = 'classicDownloaded';
+  static const String classicDownloadFailed = 'classicDownloadFailed';
+  static const String classicDeleteDownloadTitle = 'classicDeleteDownloadTitle';
+  static const String classicDeleteDownloadBody = 'classicDeleteDownloadBody';
+  static const String classicDeleteDownload = 'classicDeleteDownload';
+  static const String classicDownloadsTitle = 'classicDownloadsTitle';
+  static const String classicDownloadsUsage = 'classicDownloadsUsage';
+  static const String classicDownloadsEmpty = 'classicDownloadsEmpty';
+  static const String classicDeleteAllDownloadsTitle = 'classicDeleteAllDownloadsTitle';
+  static const String classicDeleteAllDownloadsBody = 'classicDeleteAllDownloadsBody';
+  static const String classicDeleteAll = 'classicDeleteAll';
+  static const String ramadanNotifTitle = 'ramadanNotifTitle';
+  static const String ramadanNotifBody = 'ramadanNotifBody';
+  static const String creditsClassicsTitle = 'creditsClassicsTitle';
+  static const String creditsClassicsBody = 'creditsClassicsBody';
 }

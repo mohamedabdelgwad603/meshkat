@@ -24,8 +24,16 @@ class LocalNotificationsService {
   static const Map<OneShotChannel, (String, String)> _oneShotChannels = {
     OneShotChannel.bedtime: ('fajr_bedtime', 'Bedtime reminder'),
     OneShotChannel.prayer: ('prayer_times', 'Prayer times'),
+    OneShotChannel.sunrise: ('prayer_sunrise', 'Sunrise'),
     OneShotChannel.refresh: ('schedule_refresh', 'Schedule refresh'),
+    OneShotChannel.ramadan: ('ramadan_countdown', 'Ramadan countdown'),
   };
+
+  // Birdsong of the sunrise notification, bundled as res/raw/sunrise_birds.m4a on Android and sunrise_birds.caf on iOS.
+  static const String sunriseSound = 'sunrise_birds';
+
+  // Test channel that briefly gave prayers a custom sound; removed so prayers keep the system sound.
+  static const String _oldPrayerSoundChannelId = 'prayer_times_sound';
 
   static const String _channelId = 'daily_reminders';
   static const String _channelName = 'Daily reminders';
@@ -70,14 +78,14 @@ class LocalNotificationsService {
           _taps.add(NotificationTap(actionId: response.actionId, payload: response.payload)),
       onDidReceiveBackgroundNotificationResponse: onBackgroundAction,
     );
-    await _plugin
-        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
-        ?.createNotificationChannel(const AndroidNotificationChannel(
-          pushChannelId,
-          _pushChannelName,
-          description: _pushChannelDescription,
-          importance: Importance.high,
-        ));
+    final android = _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+    await android?.createNotificationChannel(const AndroidNotificationChannel(
+      pushChannelId,
+      _pushChannelName,
+      description: _pushChannelDescription,
+      importance: Importance.high,
+    ));
+    await android?.deleteNotificationChannel(channelId: _oldPrayerSoundChannelId);
   }
 
   // Asks the user for permission to show notifications and returns whether it was granted.
@@ -251,6 +259,7 @@ class LocalNotificationsService {
   static NotificationDetails oneShotDetails(OneShotNotificationRequest request) {
     final (channelId, channelName) = _oneShotChannels[request.channel]!;
     final hasAction = request.actionId != null && request.actionLabel != null;
+    final isSunrise = request.channel == OneShotChannel.sunrise;
     return NotificationDetails(
       android: AndroidNotificationDetails(
         channelId,
@@ -258,6 +267,7 @@ class LocalNotificationsService {
         importance: Importance.high,
         priority: Priority.high,
         playSound: true,
+        sound: isSunrise ? const RawResourceAndroidNotificationSound(sunriseSound) : null,
         enableVibration: true,
         color: ColorsManager.secondry,
         visibility: NotificationVisibility.public,
@@ -269,6 +279,7 @@ class LocalNotificationsService {
         presentBanner: true,
         presentList: true,
         presentSound: true,
+        sound: isSunrise ? '$sunriseSound.caf' : null,
         categoryIdentifier: hasAction && request.actionId == enableFajrAlarmAction ? _bedtimeCategory : null,
       ),
     );

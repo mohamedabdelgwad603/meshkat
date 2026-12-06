@@ -21,7 +21,7 @@ class DhikrCardBackground extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: radius,
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [ColorsManager.surface, ColorsManager.greyBackground],

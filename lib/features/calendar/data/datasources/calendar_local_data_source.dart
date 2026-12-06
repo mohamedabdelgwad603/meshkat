@@ -8,6 +8,8 @@ import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/features/calendar/data/models/calendar_day_model.dart';
 import 'package:mishkat/features/calendar/data/models/calendar_month_model.dart';
 import 'package:mishkat/features/calendar/data/models/islamic_occasion.dart';
+import 'package:mishkat/features/calendar/data/models/ramadan_countdown_model.dart';
+import 'package:mishkat/features/calendar/data/models/ramadan_reminder_day_model.dart';
 import 'package:mishkat/features/calendar/data/models/umm_al_qura_table_model.dart';
 import 'package:mishkat/features/calendar/data/requests_params/calendar_month_params.dart';
 import 'package:mishkat/features/calendar/data/requests_params/hijri_offset_params.dart';
@@ -23,8 +25,14 @@ abstract class CalendarLocalDataSource {
   // Returns the saved Hijri adjustment in days.
   Future<int> getHijriOffset();
 
+  // Returns the days left until the coming Ramadan and whether its countdown shows today.
+  Future<RamadanCountdownModel> getRamadanCountdown();
+
   // Saves the Hijri adjustment in days.
   Future<void> saveHijriOffset(HijriOffsetParams params);
+
+  // Returns the coming days, from today, on which the Ramadan countdown shows, with the days left on each.
+  Future<List<RamadanReminderDayModel>> getRamadanReminderDays(int count);
 }
 
 // Asset and local-storage implementation of CalendarLocalDataSource.
@@ -89,6 +97,51 @@ class CalendarLocalDataSourceImp implements CalendarLocalDataSource {
   // Returns the saved Hijri adjustment in days.
   @override
   Future<int> getHijriOffset() async => _offset();
+
+  // Returns the days left until the coming Ramadan; it shows from Jumada al-Akhirah until Ramadan begins.
+  @override
+  Future<RamadanCountdownModel> getRamadanCountdown() async {
+    final table = await _loadTable();
+    final offset = _offset();
+    final today = _dateOnly(_now());
+    final hijri = _day(table, today, today, offset).hijri;
+    final year = hijri.month < 9 ? hijri.year : hijri.year + 1;
+    if (!table.coversMonth(year, 9)) throw const CacheException(TextManager.calendarOutOfRange);
+    final start = table.monthStart(year, 9);
+    final firstDay = DateTime(start.year, start.month, start.day - offset);
+    final daysLeft = DateTime.utc(firstDay.year, firstDay.month, firstDay.day)
+        .difference(DateTime.utc(today.year, today.month, today.day))
+        .inDays;
+    return RamadanCountdownModel(
+      hijriYear: year,
+      firstDay: firstDay,
+      daysLeft: daysLeft,
+      visible: hijri.month >= RamadanCountdownModel.firstShownMonth && hijri.month < 9 && daysLeft > 0,
+    );
+  }
+
+  // Returns the coming days, from today, on which the Ramadan countdown shows, with the days left on each.
+  @override
+  Future<List<RamadanReminderDayModel>> getRamadanReminderDays(int count) async {
+    final table = await _loadTable();
+    final offset = _offset();
+    final today = _dateOnly(_now());
+    final days = <RamadanReminderDayModel>[];
+    for (var i = 0; i < count; i++) {
+      final date = DateTime(today.year, today.month, today.day + i);
+      if (!_covers(table, date, offset)) break;
+      final hijri = _day(table, date, today, offset).hijri;
+      if (hijri.month < RamadanCountdownModel.firstShownMonth || hijri.month >= 9) continue;
+      if (!table.coversMonth(hijri.year, 9)) break;
+      final start = table.monthStart(hijri.year, 9);
+      final firstDay = DateTime(start.year, start.month, start.day - offset);
+      final daysLeft = DateTime.utc(firstDay.year, firstDay.month, firstDay.day)
+          .difference(DateTime.utc(date.year, date.month, date.day))
+          .inDays;
+      if (daysLeft > 0) days.add(RamadanReminderDayModel(date: date, daysLeft: daysLeft));
+    }
+    return days;
+  }
 
   // Saves the Hijri adjustment in days, kept within the allowed range.
   @override

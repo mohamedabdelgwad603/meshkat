@@ -52,7 +52,7 @@ class AyahTranslationCard extends StatelessWidget {
                       onPressed: AyahTranslationCubit.get(context).retry,
                       child: CustomText(
                         text: TextManager.retry,
-                        style: getSemiBoldStyle(context: context, fontSize: 13.sp, color: ColorsManager.primary),
+                        style: getSemiBoldStyle(context: context, fontSize: 13.sp, color: ColorsManager.primaryText),
                       ),
                     ),
                   ),

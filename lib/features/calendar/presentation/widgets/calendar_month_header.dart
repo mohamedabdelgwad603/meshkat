@@ -42,7 +42,7 @@ class CalendarMonthHeader extends StatelessWidget {
                 style: getBoldStyle(
                   context: context,
                   fontSize: 18.sp,
-                  color: ColorsManager.primary,
+                  color: ColorsManager.primaryText,
                   fontFamily: FontManager.heading,
                 ),
               ),

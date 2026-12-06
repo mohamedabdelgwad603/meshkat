@@ -76,7 +76,7 @@ class FajrMonthCard extends StatelessWidget {
         style: getMediumStyle(
           context: context,
           fontSize: 11.sp,
-          color: prayed ? ColorsManager.primary : (future ? ColorsManager.mutedOnDark : ColorsManager.darkLight),
+          color: prayed ? ColorsManager.primaryText : (future ? ColorsManager.mutedOnDark : ColorsManager.darkLight),
         ),
       ),
     );

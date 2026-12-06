@@ -15,6 +15,12 @@ abstract class PrayerTimesLocalDataSource {
 
   // Saves the calculation settings.
   Future<void> saveSettings(PrayerSettingsModel settings);
+
+  // Returns true once the app has asked for the location on its first launch.
+  bool wasLocationAsked();
+
+  // Remembers that the first-launch location request was made.
+  Future<void> markLocationAsked();
 }
 
 // SharedPreferences implementation of PrayerTimesLocalDataSource.
@@ -48,4 +54,12 @@ class PrayerTimesLocalDataSourceImp implements PrayerTimesLocalDataSource {
   @override
   Future<void> saveSettings(PrayerSettingsModel settings) =>
       _cache.saveJson(CacheKeys.prayerSettings, settings.toJson());
+
+  // Returns true once the app has asked for the location on its first launch.
+  @override
+  bool wasLocationAsked() => _cache.readString(CacheKeys.prayerLocationAsked) != null;
+
+  // Remembers that the first-launch location request was made.
+  @override
+  Future<void> markLocationAsked() => _cache.saveString(CacheKeys.prayerLocationAsked, '1');
 }

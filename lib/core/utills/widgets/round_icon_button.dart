@@ -8,7 +8,7 @@ class RoundIconButton extends StatelessWidget {
   final IconData icon;
   final String semanticLabel;
   final VoidCallback? onPressed;
-  final Color iconColor;
+  final Color? iconColor;
   final Color backgroundColor;
   final Color? borderColor;
   final double size;
@@ -20,7 +20,7 @@ class RoundIconButton extends StatelessWidget {
     required this.icon,
     required this.semanticLabel,
     this.onPressed,
-    this.iconColor = ColorsManager.primary,
+    this.iconColor,
     this.backgroundColor = ColorsManager.transparent,
     this.borderColor,
     this.size = 44,
@@ -42,7 +42,7 @@ class RoundIconButton extends StatelessWidget {
           onTap: onPressed,
           child: SizedBox.square(
             dimension: size.r,
-            child: Icon(icon, size: iconSize.r, color: iconColor, semanticLabel: semanticLabel.tr(context: context)),
+            child: Icon(icon, size: iconSize.r, color: iconColor ?? ColorsManager.primaryText, semanticLabel: semanticLabel.tr(context: context)),
           ),
         ),
       ),

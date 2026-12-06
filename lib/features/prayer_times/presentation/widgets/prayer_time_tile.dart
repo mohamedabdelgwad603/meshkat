@@ -49,7 +49,7 @@ class PrayerTimeTile extends StatelessWidget {
             style: getSemiBoldStyle(
               context: context,
               fontSize: 15.sp,
-              color: isSunrise ? ColorsManager.grey : ColorsManager.primary,
+              color: isSunrise ? ColorsManager.grey : ColorsManager.primaryText,
             ),
           ),
         ],

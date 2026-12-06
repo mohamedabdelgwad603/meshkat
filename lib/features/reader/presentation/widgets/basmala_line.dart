@@ -28,7 +28,7 @@ class BasmalaLine extends StatelessWidget {
             context: context,
             fontSize: fontSize,
             height: lineHeight / fontSize,
-            color: ColorsManager.primary,
+            color: ColorsManager.primaryText,
             fontFamily: FontManager.quran,
           ),
         ),

@@ -75,14 +75,14 @@ class _StoreQr extends StatelessWidget {
             data: url,
             size: 56.r,
             padding: EdgeInsets.zero,
-            eyeStyle: const QrEyeStyle(eyeShape: QrEyeShape.square, color: ColorsManager.primary),
+            eyeStyle: const QrEyeStyle(eyeShape: QrEyeShape.square, color: ColorsManager.brandDeep),
             dataModuleStyle:
-                const QrDataModuleStyle(dataModuleShape: QrDataModuleShape.square, color: ColorsManager.primary),
+                const QrDataModuleStyle(dataModuleShape: QrDataModuleShape.square, color: ColorsManager.brandDeep),
           ),
           verticalSpace(2.h),
           CustomText(
             text: label,
-            style: getSemiBoldStyle(context: context, fontSize: 8.sp, color: ColorsManager.primary),
+            style: getSemiBoldStyle(context: context, fontSize: 8.sp, color: ColorsManager.primaryText),
           ),
         ],
       ),

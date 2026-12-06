@@ -75,7 +75,7 @@ class _HoldToConfirmButtonState extends State<HoldToConfirmButton> with SingleTi
                   child: CustomText(
                     text: widget.label,
                     textAlign: TextAlign.center,
-                    style: getBoldStyle(context: context, fontSize: 18.sp, color: ColorsManager.primary),
+                    style: getBoldStyle(context: context, fontSize: 18.sp, color: ColorsManager.primaryText),
                   ),
                 ),
               ],

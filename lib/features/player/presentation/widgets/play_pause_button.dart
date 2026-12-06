@@ -35,12 +35,12 @@ class PlayPauseButton extends StatelessWidget {
               child: isBuffering && !isPlaying
                   ? SizedBox.square(
                       dimension: 28.r,
-                      child: const CircularProgressIndicator(strokeWidth: 3, color: ColorsManager.primary),
+                      child: CircularProgressIndicator(strokeWidth: 3, color: ColorsManager.primaryText),
                     )
                   : Icon(
                       isPlaying ? AppIcons.pause : AppIcons.play,
                       size: 38.r,
-                      color: ColorsManager.primary,
+                      color: ColorsManager.primaryText,
                     ),
             ),
           ),

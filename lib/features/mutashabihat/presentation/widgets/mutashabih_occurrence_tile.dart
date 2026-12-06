@@ -42,7 +42,7 @@ class MutashabihOccurrenceTile extends StatelessWidget {
                   child: CustomText(
                     text: TextManager.surahAyahRef,
                     args: [ayah.displaySurah(isArabic), localizedDigits(context, ayah.ayahNumber)],
-                    style: getSemiBoldStyle(context: context, fontSize: 12.sp, color: ColorsManager.primary),
+                    style: getSemiBoldStyle(context: context, fontSize: 12.sp, color: ColorsManager.primaryText),
                   ),
                 ),
                 Icon(AppIcons.book, size: 16.r, color: ColorsManager.grey),

@@ -7,8 +7,9 @@ import 'package:mishkat/core/utills/extentions/build_context_extention.dart';
 import 'package:mishkat/features/calendar/presentation/cubit/today_date_cubit.dart';
 import 'package:mishkat/features/calendar/presentation/cubit/today_date_state.dart';
 import 'package:mishkat/features/calendar/presentation/widgets/today_date_card.dart';
+import 'package:mishkat/features/prayer_times/presentation/widgets/home_next_prayer_strip.dart';
 
-// Home card with today's Hijri and Gregorian dates that opens the calendar.
+// Home card with today's Hijri and Gregorian dates that opens the calendar, and the next prayer under them.
 class TodayDateHomeCard extends StatelessWidget {
   // Creates the card.
   const TodayDateHomeCard({super.key});
@@ -23,7 +24,11 @@ class TodayDateHomeCard extends StatelessWidget {
           if (state is! TodayDateSuccess) return const SizedBox.shrink();
           return Padding(
             padding: EdgeInsets.symmetric(horizontal: 20.w),
-            child: TodayDateCard(today: state.today, onTap: () => _openCalendar(context)),
+            child: TodayDateCard(
+              today: state.today,
+              onTap: () => _openCalendar(context),
+              footer: const HomeNextPrayerStrip(),
+            ),
           );
         },
       ),

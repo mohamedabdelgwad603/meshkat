@@ -8,11 +8,10 @@ import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/core/utills/widgets/app_logo.dart';
 import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/core/utills/widgets/islamic_star_painter.dart';
-import 'package:mishkat/core/utills/widgets/round_icon_button.dart';
-import 'package:mishkat/features/layout/presentation/cubit/layout_cubit.dart';
-import 'package:mishkat/core/utills/app_icons.dart';
+import 'package:mishkat/features/home/presentation/widgets/home_language_button.dart';
+import 'package:mishkat/features/home/presentation/widgets/home_theme_button.dart';
 
-// Green header with geometric decoration, greeting, app name and search button.
+// Green header with geometric decoration, the app name, and the language and dark-mode buttons in one row.
 class HomeHeader extends StatelessWidget {
   final double height;
 
@@ -25,7 +24,7 @@ class HomeHeader extends StatelessWidget {
     return Container(
       height: height,
       width: double.infinity,
-      color: ColorsManager.primary,
+      color: ColorsManager.brandBand,
       child: Stack(
         clipBehavior: Clip.hardEdge,
         children: [
@@ -45,17 +44,11 @@ class HomeHeader extends StatelessWidget {
             child: Padding(
               padding: EdgeInsets.fromLTRB(24.w, 16.h, 24.w, 0),
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(child: _HeaderTitle()),
-                  RoundIconButton(
-                    icon: AppIcons.search,
-                    semanticLabel: TextManager.searchQuran,
-                    iconColor: ColorsManager.white,
-                    backgroundColor: ColorsManager.whiteOverlay,
-                    borderColor: ColorsManager.goldBorder,
-                    onPressed: () => LayoutCubit.get(context).openSearch(),
-                  ),
+                  const Expanded(child: _HeaderTitle()),
+                  const HomeLanguageButton(),
+                  horizontalSpace(8.w),
+                  const HomeThemeButton(),
                 ],
               ),
             ),
@@ -66,34 +59,27 @@ class HomeHeader extends StatelessWidget {
   }
 }
 
-// Greeting line above the logo and app name.
+// Logo beside the app name.
 class _HeaderTitle extends StatelessWidget {
-  // Builds the greeting and the logo with the app name.
+  // Creates the title.
+  const _HeaderTitle();
+
+  // Builds the logo with the app name.
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Row(
       children: [
+        AppLogo(size: 40.r),
+        horizontalSpace(10.w),
         CustomText(
-          text: TextManager.greeting,
-          style: getMediumStyle(context: context, fontSize: 14.sp, color: ColorsManager.secondry),
-        ),
-        verticalSpace(6.h),
-        Row(
-          children: [
-            AppLogo(size: 40.r),
-            horizontalSpace(10.w),
-            CustomText(
-              text: TextManager.appName,
-              style: getBoldStyle(
-                context: context,
-                fontSize: 36.sp,
-                color: ColorsManager.white,
-                fontFamily: FontManager.heading,
-                height: 1.2,
-              ),
-            ),
-          ],
+          text: TextManager.appName,
+          style: getBoldStyle(
+            context: context,
+            fontSize: 36.sp,
+            color: ColorsManager.white,
+            fontFamily: FontManager.heading,
+            height: 1.2,
+          ),
         ),
       ],
     );

@@ -41,7 +41,7 @@ class CityPickerSheet extends StatelessWidget {
     final isArabic = context.locale.languageCode == 'ar';
     final border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(16.r),
-      borderSide: const BorderSide(color: ColorsManager.greyLight),
+      borderSide: BorderSide(color: ColorsManager.greyLight),
     );
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
@@ -54,7 +54,7 @@ class CityPickerSheet extends StatelessWidget {
               padding: EdgeInsets.symmetric(horizontal: 20.w),
               child: CustomText(
                 text: TextManager.chooseCity,
-                style: getBoldStyle(context: context, fontSize: 18.sp, color: ColorsManager.primary),
+                style: getBoldStyle(context: context, fontSize: 18.sp, color: ColorsManager.primaryText),
               ),
             ),
             verticalSpace(10.h),

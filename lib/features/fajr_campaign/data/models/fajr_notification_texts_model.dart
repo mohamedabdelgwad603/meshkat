@@ -15,11 +15,10 @@ class FajrNotificationTextsModel {
   final String sunriseBody;
   final String preTitle;
   final String preSunriseTitle;
-  final Map<int, String> preBodies;
   final String refreshTitle;
   final String refreshBody;
 
-  // Creates the texts; prayerTitle and preTitle contain {} where the prayer name goes, preBodies are keyed by minutes.
+  // Creates the texts; prayerTitle and preTitle contain {} where the prayer name goes.
   const FajrNotificationTextsModel({
     required this.alarmTitle,
     required this.alarmBody,
@@ -34,24 +33,20 @@ class FajrNotificationTextsModel {
     required this.sunriseBody,
     required this.preTitle,
     required this.preSunriseTitle,
-    required this.preBodies,
     required this.refreshTitle,
     required this.refreshBody,
   });
 
-  // Returns the title shown when the given moment comes in.
+  // Returns the title shown when the given moment comes in, led by the moment's emoji.
   String titleAt(PrayerMoment moment) =>
-      moment == PrayerMoment.sunrise ? sunriseTitle : prayerTitle.replaceFirst('{}', _name(moment));
+      '${moment.emoji} ${moment == PrayerMoment.sunrise ? sunriseTitle : prayerTitle.replaceFirst('{}', _name(moment))}';
 
   // Returns the body shown when the given moment comes in.
   String bodyAt(PrayerMoment moment) => moment == PrayerMoment.sunrise ? sunriseBody : '';
 
-  // Returns the title of the reminder sent shortly before the given moment.
+  // Returns the title of the reminder sent shortly before the given moment, led by the moment's emoji.
   String preTitleFor(PrayerMoment moment) =>
-      moment == PrayerMoment.sunrise ? preSunriseTitle : preTitle.replaceFirst('{}', _name(moment));
-
-  // Returns the body of the reminder sent the given minutes before a moment.
-  String preBodyFor(int minutes) => preBodies[minutes] ?? '';
+      '${moment.emoji} ${moment == PrayerMoment.sunrise ? preSunriseTitle : preTitle.replaceFirst('{}', _name(moment))}';
 
   // Returns the translated name of a moment, or its code name when it is missing.
   String _name(PrayerMoment moment) => prayerNames[moment] ?? moment.name;
@@ -60,7 +55,6 @@ class FajrNotificationTextsModel {
   factory FajrNotificationTextsModel.fromJson(Map<String, dynamic> json) {
     final f = FajrNotificationTextsModel.fallback();
     final names = json['prayerNames'] as Map<String, dynamic>? ?? const {};
-    final bodies = json['preBodies'] as Map<String, dynamic>? ?? const {};
     String text(String key, String fallback) => json[key] as String? ?? fallback;
     return FajrNotificationTextsModel(
       alarmTitle: text('alarmTitle', f.alarmTitle),
@@ -82,12 +76,6 @@ class FajrNotificationTextsModel {
       sunriseBody: text('sunriseBody', f.sunriseBody),
       preTitle: text('preTitle', f.preTitle),
       preSunriseTitle: text('preSunriseTitle', f.preSunriseTitle),
-      preBodies: bodies.isEmpty
-          ? f.preBodies
-          : {
-              for (final e in bodies.entries)
-                if (int.tryParse(e.key) != null && e.value is String) int.parse(e.key): e.value as String,
-            },
       refreshTitle: text('refreshTitle', f.refreshTitle),
       refreshBody: text('refreshBody', f.refreshBody),
     );
@@ -108,7 +96,6 @@ class FajrNotificationTextsModel {
         'sunriseBody': sunriseBody,
         'preTitle': preTitle,
         'preSunriseTitle': preSunriseTitle,
-        'preBodies': {for (final e in preBodies.entries) '${e.key}': e.value},
         'refreshTitle': refreshTitle,
         'refreshBody': refreshBody,
       };
@@ -132,9 +119,8 @@ class FajrNotificationTextsModel {
         },
         sunriseTitle: 'حان وقت الشروق',
         sunriseBody: 'انتهى وقت صلاة الفجر',
-        preTitle: 'اقترب موعد صلاة {}',
+        preTitle: 'اقتربت صلاة {}',
         preSunriseTitle: 'اقترب الشروق، أدرك صلاة الفجر',
-        preBodies: {5: 'بعد ٥ دقائق', 10: 'بعد ١٠ دقائق', 15: 'بعد ١٥ دقيقة'},
         refreshTitle: 'مِشكاة',
         refreshBody: 'افتح مِشكاة لتحديث المواعيد',
       );

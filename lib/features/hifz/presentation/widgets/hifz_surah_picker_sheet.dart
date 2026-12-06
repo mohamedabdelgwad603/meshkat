@@ -52,7 +52,7 @@ class _HifzSurahPickerSheetState extends State<HifzSurahPickerSheet> {
     final surahs = _filtered();
     final border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(16.r),
-      borderSide: const BorderSide(color: ColorsManager.greyLight),
+      borderSide: BorderSide(color: ColorsManager.greyLight),
     );
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
@@ -65,7 +65,7 @@ class _HifzSurahPickerSheetState extends State<HifzSurahPickerSheet> {
               padding: EdgeInsets.symmetric(horizontal: 20.w),
               child: CustomText(
                 text: TextManager.hifzChooseSurah,
-                style: getBoldStyle(context: context, fontSize: 18.sp, color: ColorsManager.primary),
+                style: getBoldStyle(context: context, fontSize: 18.sp, color: ColorsManager.primaryText),
               ),
             ),
             verticalSpace(10.h),

@@ -20,7 +20,7 @@ class MutashabihatCardPainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [ColorsManager.primary, ColorsManager.primaryMiddle],
+          colors: [ColorsManager.brandDeep, ColorsManager.primaryMiddle],
         ).createShader(rect),
     );
     final endX = textDirection == TextDirection.rtl ? size.height * 0.62 : size.width - size.height * 0.62;
