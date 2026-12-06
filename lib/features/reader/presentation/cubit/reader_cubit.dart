@@ -21,17 +21,23 @@ class ReaderCubit extends Cubit<ReaderState> {
   // Loads the mushaf and opens it on the page where the given ayah starts.
   Future<void> load(int surahNumber, {int initialAyah = 1}) async {
     if (isClosed) return;
+    final loaded = _repo.loadedMushaf;
+    if (loaded != null) return _open(loaded, surahNumber, initialAyah);
     emit(const ReaderLoading());
     final result = await _repo.getMushaf();
     if (isClosed) return;
     result.fold(
       (failure) => emit(ReaderError(failure.message)),
-      (mushaf) {
-        final index = mushaf.pageIndexOf(surahNumber, initialAyah);
-        emit(ReaderSuccess(mushaf: mushaf, initialPageIndex: index, currentPageIndex: index));
-        _saveLastRead(mushaf, surahNumber, initialAyah, index);
-      },
+      (mushaf) => _open(mushaf, surahNumber, initialAyah),
     );
+  }
+
+  // Shows the mushaf on the page where the given ayah starts and saves it as the last-read position.
+  void _open(MushafModel mushaf, int surahNumber, int initialAyah) {
+    final index = mushaf.pageIndexOf(surahNumber, initialAyah);
+    if (isClosed) return;
+    emit(ReaderSuccess(mushaf: mushaf, initialPageIndex: index, currentPageIndex: index));
+    _saveLastRead(mushaf, surahNumber, initialAyah, index);
   }
 
   // Records the newly shown page and saves its first ayah as the last-read position.

@@ -18,12 +18,16 @@ abstract class MushafScriptLocalDataSource {
 
   // Returns the whole mushaf laid out page by page.
   Future<MushafModel> getMushaf();
+
+  // Returns the mushaf if it has already been read into memory, or null otherwise.
+  MushafModel? get loadedMushaf;
 }
 
 // Asset implementation of MushafScriptLocalDataSource that loads each file once and keeps it in memory.
 class MushafScriptLocalDataSourceImp implements MushafScriptLocalDataSource {
   Future<Map<int, List<MushafAyahModel>>>? _ayahs;
   Future<MushafModel>? _mushaf;
+  MushafModel? _loadedMushaf;
 
   // Returns every ayah of a surah as printed in the mushaf.
   @override
@@ -43,7 +47,17 @@ class MushafScriptLocalDataSourceImp implements MushafScriptLocalDataSource {
 
   // Returns the whole mushaf laid out page by page.
   @override
-  Future<MushafModel> getMushaf() => _mushaf ??= _loadMushaf();
+  Future<MushafModel> getMushaf() => _mushaf ??= _loadMushaf().then((mushaf) => _loadedMushaf = mushaf, onError: _forgetMushaf);
+
+  // Returns the mushaf if it has already been read into memory, or null otherwise.
+  @override
+  MushafModel? get loadedMushaf => _loadedMushaf;
+
+  // Clears a failed load so the next request tries again, then rethrows the error.
+  Never _forgetMushaf(Object error, StackTrace stackTrace) {
+    _mushaf = null;
+    Error.throwWithStackTrace(error, stackTrace);
+  }
 
   // Reads the ayah texts and parses them off the UI thread.
   static Future<Map<int, List<MushafAyahModel>>> _loadAyahs() async =>

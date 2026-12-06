@@ -11,4 +11,10 @@ abstract class ReaderRepo {
 
   // Returns the whole mushaf laid out page by page.
   Future<Either<Failure, MushafModel>> getMushaf();
+
+  // Returns the mushaf if it has already been read into memory, or null otherwise.
+  MushafModel? get loadedMushaf;
+
+  // Reads the mushaf into memory in the background so the reader opens without waiting.
+  Future<void> preloadMushaf();
 }

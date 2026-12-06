@@ -30,6 +30,16 @@ class ReaderRepoImp implements ReaderRepo {
   @override
   Future<Either<Failure, MushafModel>> getMushaf() => safeExecute(request: () => _mushaf.getMushaf());
 
+  // Returns the mushaf if it has already been read into memory, or null otherwise.
+  @override
+  MushafModel? get loadedMushaf => _mushaf.loadedMushaf;
+
+  // Reads the mushaf into memory in the background so the reader opens without waiting.
+  @override
+  Future<void> preloadMushaf() async {
+    await getMushaf();
+  }
+
   // Returns the surah from cache, or from the network and caches it.
   Future<SurahTextModel> _loadSurah(SurahTextParams params) async {
     try {

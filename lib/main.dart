@@ -10,6 +10,7 @@ import 'package:mishkat/core/services/notifications/push_notifications_service.d
 import 'package:mishkat/features/app_theme/presentation/cubit/app_theme_cubit.dart';
 import 'package:mishkat/features/bookmarks/presentation/cubit/bookmarks_cubit.dart';
 import 'package:mishkat/features/mutashabihat/presentation/cubit/mutashabihat_index_cubit.dart';
+import 'package:mishkat/features/reader/domain/repo/reader_repo.dart';
 import 'package:mishkat/features/reflections/presentation/cubit/reflections_cubit.dart';
 import 'package:mishkat/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:mishkat/firebase_options.dart';
@@ -32,6 +33,7 @@ Future<void> main() async {
   getIt<MutashabihatIndexCubit>().load();
   getIt<SettingsCubit>().load();
   getIt<PushNotificationsService>().init();
+  getIt<ReaderRepo>().preloadMushaf();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 
   runApp(
