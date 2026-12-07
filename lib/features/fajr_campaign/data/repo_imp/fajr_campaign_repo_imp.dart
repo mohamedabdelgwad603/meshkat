@@ -79,11 +79,7 @@ class FajrCampaignRepoImp implements FajrCampaignRepo {
 
   // Opens the screen where Android exact alarms are allowed and returns whether they are.
   @override
-  Future<bool> requestExactAlarms() async {
-    final allowed = await _notifications.requestExactAlarms();
-    if (allowed) await _sync();
-    return allowed;
-  }
+  Future<bool> requestExactAlarms() => _notifications.requestExactAlarms();
 
   // Asks for AlarmKit permission on iOS 26 and later and returns whether it was granted.
   @override
@@ -181,14 +177,16 @@ class FajrCampaignRepoImp implements FajrCampaignRepo {
   @override
   Future<Either<Failure, FajrMessagesModel>> getMessages() => safeExecute(request: _local.getMessages);
 
-  // Cancels every campaign notification and alarm, schedules the enabled ones, and returns how many were set.
+  // Cancels the campaign notifications except those just due and maybe delivered late, schedules the enabled ones, and returns how many were set.
   Future<int> _sync() async {
-    await _notifications.cancelIdRange(PlannedNotificationModel.firstId, PlannedNotificationModel.lastId);
     final useAlarmKit = await _alarmKit.isAvailable();
     if (useAlarmKit) await _alarmKit.cancelAll();
     final settings = _local.getSettings();
     final location = _prayerTimes.getSavedLocation();
-    if (location == null || !settings.anyEnabled) return 0;
+    if (location == null || !settings.anyEnabled) {
+      await _notifications.cancelIdRange(PlannedNotificationModel.firstId, PlannedNotificationModel.lastId);
+      return 0;
+    }
     final prayerSettings = _prayerTimes.getSettings();
     final today = _prayerTimes.todayAt(location);
     final dayCount = defaultTargetPlatform == TargetPlatform.iOS
@@ -203,7 +201,13 @@ class FajrCampaignRepoImp implements FajrCampaignRepo {
       );
       _prayerTimes.calculateDay(params).fold((_) {}, days.add);
     }
-    final planned = _planner.plan(settings: settings, days: days, now: DateTime.now());
+    final now = DateTime.now();
+    final planned = _planner.plan(settings: settings, days: days, now: now);
+    await _notifications.cancelIdRange(
+      PlannedNotificationModel.firstId,
+      PlannedNotificationModel.lastId,
+      except: _planner.recentlyDueIds(settings: settings, days: days, now: now),
+    );
     final exact = await _notifications.canScheduleExact();
     final texts = _local.getTexts();
     for (final item in planned) {

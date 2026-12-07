@@ -124,6 +124,20 @@ void main() {
       expect(plan.where((p) => p.kind == PlannedKind.alarm).length, FajrSchedulePlanner.androidDays);
     });
 
+    test('a prayer notification just due is kept on reschedule so a late delivery is not lost', () {
+      final days = cairoDays(2);
+      const settings = FajrSettingsModel(prayerNotifications: {...PrayerMoment.values});
+      final isha = days.first.isha;
+      final now = isha.add(const Duration(minutes: 2));
+      final plan = planner.plan(settings: settings, days: days, now: now);
+      final kept = planner.recentlyDueIds(settings: settings, days: days, now: now);
+      final ishaId = PlannedNotificationModel.prayerBase + PrayerMoment.values.indexOf(PrayerMoment.isha);
+      expect(kept, contains(ishaId));
+      expect(plan.map((p) => p.id), isNot(contains(ishaId)));
+      final hoursLater = planner.recentlyDueIds(settings: settings, days: days, now: isha.add(const Duration(hours: 2)));
+      expect(hoursLater, isEmpty);
+    });
+
     test('the alarm rings the chosen minutes before Fajr and past moments are skipped', () {
       final days = cairoDays(2);
       final plan = planner.plan(

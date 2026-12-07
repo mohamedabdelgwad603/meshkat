@@ -288,11 +288,11 @@ class LocalNotificationsService {
   // Cancels one scheduled or shown notification.
   Future<void> cancelId(int id) => _plugin.cancel(id: id);
 
-  // Cancels every pending notification whose id lies in the given inclusive range.
-  Future<void> cancelIdRange(int from, int to) async {
+  // Cancels every pending notification whose id lies in the given inclusive range, except the given ids.
+  Future<void> cancelIdRange(int from, int to, {Set<int> except = const {}}) async {
     final pending = await _plugin.pendingNotificationRequests();
     for (final request in pending) {
-      if (request.id >= from && request.id <= to) await _plugin.cancel(id: request.id);
+      if (request.id >= from && request.id <= to && !except.contains(request.id)) await _plugin.cancel(id: request.id);
     }
   }
 

@@ -92,6 +92,20 @@ class FajrSchedulePlanner {
     return planned;
   }
 
+  // How long after its moment a notification the system has not shown yet is left in place, since Android may deliver it late.
+  static const Duration lateGrace = Duration(hours: 1);
+
+  // Returns the ids of the notifications whose moment passed within the grace period, so a reschedule keeps them.
+  Set<int> recentlyDueIds({
+    required FajrSettingsModel settings,
+    required List<PrayerDayModel> days,
+    required DateTime now,
+  }) =>
+      {
+        for (final item in plan(settings: settings, days: days, now: now.subtract(lateGrace)))
+          if (!item.when.isAfter(now)) item.id,
+      };
+
   // Tells whether the Fajr notification is left out because the Fajr alarm already wakes the user.
   static bool _skipped(FajrSettingsModel settings, PrayerMoment moment) =>
       moment == PrayerMoment.fajr && settings.masterEnabled && settings.alarmEnabled;

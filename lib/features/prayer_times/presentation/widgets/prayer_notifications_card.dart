@@ -19,7 +19,7 @@ import 'package:mishkat/features/fajr_campaign/presentation/widgets/fajr_moment_
 import 'package:mishkat/features/fajr_campaign/presentation/widgets/fajr_pattern_card.dart';
 import 'package:mishkat/features/fajr_campaign/presentation/widgets/fajr_switch_tile.dart';
 
-// Prayer notifications with sound on the prayer times page: a warning when the system blocks them, one switch for all, the timing and one switch per time.
+// Prayer notifications with sound on the prayer times page: a warning when the system blocks or delays them, one switch for all, the timing and one switch per time.
 class PrayerNotificationsCard extends StatelessWidget {
   // Creates the card.
   const PrayerNotificationsCard({super.key});
@@ -42,6 +42,15 @@ class PrayerNotificationsCard extends StatelessWidget {
                 message: TextManager.fajrNotificationsBlocked,
                 actionLabel: TextManager.openDeviceSettings,
                 onAction: cubit.openSystemSettings,
+              ),
+              verticalSpace(12.h),
+            ],
+            if (!data.status.isIos && !data.status.exactAlarmsAllowed && settings.prayerNotifications.isNotEmpty) ...[
+              FajrBanner(
+                icon: AppIcons.alarm,
+                message: TextManager.prayerExactAlarmWarning,
+                actionLabel: TextManager.fajrAllowExact,
+                onAction: cubit.allowExactAlarms,
               ),
               verticalSpace(12.h),
             ],

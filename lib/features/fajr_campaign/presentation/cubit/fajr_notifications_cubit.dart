@@ -56,16 +56,16 @@ class FajrNotificationsCubit extends Cubit<FajrNotificationsState> {
   // Saves the translated notification texts and reschedules with them.
   Future<void> saveTexts(FajrNotificationTextsModel texts) => _repo.saveTexts(texts);
 
-  // Reschedules every campaign notification, for example after the prayer-times location changed.
+  // Refreshes the permission warnings at once, then reschedules every campaign notification, which can take a while.
   Future<void> sync() async {
-    await _repo.sync();
     await load();
+    await _repo.sync();
   }
 
-  // Opens the Android exact-alarm screen and refreshes the status.
+  // Opens the Android exact-alarm screen, then refreshes the warnings and reschedules with exact timing.
   Future<void> allowExactAlarms() async {
     await _repo.requestExactAlarms();
-    await load();
+    await sync();
   }
 
   // Opens the app's page in the system settings.

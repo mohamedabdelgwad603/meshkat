@@ -201,6 +201,7 @@ class TextManager {
   static const String fajrMinutesShort = 'fajrMinutesShort';
   static const String fajrExactAlarmWarning = 'fajrExactAlarmWarning';
   static const String fajrAllowExact = 'fajrAllowExact';
+  static const String prayerExactAlarmWarning = 'prayerExactAlarmWarning';
   static const String fajrIosOldNote = 'fajrIosOldNote';
   static const String fajrAlarmKitNote = 'fajrAlarmKitNote';
   static const String fajrAlarmKitDenied = 'fajrAlarmKitDenied';

@@ -186,6 +186,7 @@
   "fajrMinutesShort": "{} min",
   "fajrExactAlarmWarning": "To ring exactly on time, allow Mishkat to set exact alarms. Without it the alarm may be a few minutes late.",
   "fajrAllowExact": "Allow",
+  "prayerExactAlarmWarning": "To get prayer notifications on the exact minute, allow Mishkat to set exact alarms. Without it they may arrive a few minutes late.",
   "fajrIosOldNote": "On this iOS version the alarm is a notification with a 30-second sound. A full alarm that rings until you wake up needs iOS 26 or later.",
   "fajrAlarmKitNote": "The alarm uses iOS system alarms, with the system's stop button.",
   "fajrAlarmKitDenied": "Mishkat isn't allowed to set alarms, so the alarm will be a regular notification. You can allow it in Settings.",

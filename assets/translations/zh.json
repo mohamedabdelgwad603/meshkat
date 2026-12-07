@@ -174,6 +174,7 @@
   "fajrMinutesShort": "{} 分钟",
   "fajrExactAlarmWarning": "为了准时响起，请允许 Mishkat 设置精确闹钟。否则闹钟可能会晚几分钟。",
   "fajrAllowExact": "允许",
+  "prayerExactAlarmWarning": "为了准时到分钟收到礼拜通知，请允许 Mishkat 设置精确闹钟。否则通知可能会晚几分钟。",
   "fajrIosOldNote": "在此 iOS 版本中，闹钟是一条带 30 秒铃声的通知。一直响到你醒来的完整闹钟需要 iOS 26 或更高版本。",
   "fajrAlarmKitNote": "闹钟使用 iOS 系统闹钟，并带有系统的停止按钮。",
   "fajrAlarmKitDenied": "Mishkat 未获准设置闹钟，因此闹钟将是普通通知。你可以在“设置”中允许。",

@@ -174,6 +174,7 @@
   "fajrMinutesShort": "{} min",
   "fajrExactAlarmWarning": "Pour sonner exactement à l'heure, autorisez Mishkat à créer des alarmes exactes. Sinon, l'alarme peut avoir quelques minutes de retard.",
   "fajrAllowExact": "Autoriser",
+  "prayerExactAlarmWarning": "Pour recevoir les notifications de prière à la minute près, autorisez Mishkat à créer des alarmes exactes. Sinon, elles peuvent arriver avec quelques minutes de retard.",
   "fajrIosOldNote": "Sur cette version d'iOS, l'alarme est une notification avec un son de 30 secondes. Une vraie alarme qui sonne jusqu'à votre réveil nécessite iOS 26 ou plus récent.",
   "fajrAlarmKitNote": "L'alarme utilise les alarmes du système iOS, avec le bouton d'arrêt du système.",
   "fajrAlarmKitDenied": "Mishkat n'est pas autorisé à créer des alarmes, l'alarme sera donc une notification ordinaire. Vous pouvez l'autoriser dans les Réglages.",
