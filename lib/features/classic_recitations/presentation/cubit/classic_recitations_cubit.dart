@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mishkat/core/services/audio/audio_player_service.dart';
 import 'package:mishkat/features/classic_recitations/data/models/classic_track_model.dart';
 import 'package:mishkat/features/classic_recitations/data/requests_params/classic_download_params.dart';
+import 'package:mishkat/core/api/download_cancel_token.dart';
 import 'package:mishkat/features/classic_recitations/data/requests_params/play_classic_params.dart';
 import 'package:mishkat/features/classic_recitations/domain/repo/classic_recitations_repo.dart';
 import 'package:mishkat/features/classic_recitations/presentation/cubit/classic_recitations_state.dart';
@@ -14,6 +15,8 @@ class ClassicRecitationsCubit extends Cubit<ClassicRecitationsState> {
   final ClassicRecitationsRepo _repo;
   final AudioPlayerService _audio;
   final List<StreamSubscription<dynamic>> _subscriptions = [];
+  final Map<String, DownloadCancelToken> _cancelTokens = {};
+  final Map<String, Future<Object?>> _running = {};
   List<ClassicTrackModel> _playlist = const [];
 
   // Creates the cubit and follows the shared player while it plays these recordings.
@@ -83,19 +86,28 @@ class ClassicRecitationsCubit extends Cubit<ClassicRecitationsState> {
     result.fold((_) {}, (ids) => _update((d) => d.copyWith(downloaded: ids)));
   }
 
-  // Saves a recording on the device, showing its progress, so it plays without internet.
+  // Saves a recording on the device, showing its progress, after any cancelled download of it has cleaned up.
   Future<void> download(ClassicTrackModel track) async {
     final current = state;
     if (current is! ClassicRecitationsSuccess) return;
     if (current.downloaded.contains(track.id) || current.progress.containsKey(track.id)) return;
+    final token = DownloadCancelToken();
+    _cancelTokens[track.id] = token;
     _setProgress(track.id, 0);
+    final previous = _running[track.id];
+    if (previous != null) await previous;
+    if (token.isCancelled) return;
     var shown = 0.0;
-    final result = await _repo.download(ClassicDownloadParams(track), onProgress: (p) {
-      if (p - shown < 0.01 && p < 1) return;
+    final running = _repo.download(ClassicDownloadParams(track, cancelToken: token), onProgress: (p) {
+      if (token.isCancelled || (p - shown < 0.01 && p < 1)) return;
       shown = p;
       _setProgress(track.id, p);
     });
-    if (isClosed) return;
+    _running[track.id] = running;
+    final result = await running;
+    if (_running[track.id] == running) _running.remove(track.id);
+    if (_cancelTokens[track.id] == token) _cancelTokens.remove(track.id);
+    if (isClosed || token.isCancelled) return;
     result.fold(
       (failure) => _update((d) => d.copyWith(progress: _without(d.progress, track.id), downloadError: failure.message)),
       (_) => _update((d) => d.copyWith(
@@ -103,6 +115,12 @@ class ClassicRecitationsCubit extends Cubit<ClassicRecitationsState> {
             downloaded: {...d.downloaded, track.id},
           )),
     );
+  }
+
+  // Stops a running download of a recording and brings back its download arrow.
+  void cancelDownload(ClassicTrackModel track) {
+    _cancelTokens.remove(track.id)?.cancel();
+    _update((d) => d.copyWith(progress: _without(d.progress, track.id)));
   }
 
   // Removes a saved recording from the device.

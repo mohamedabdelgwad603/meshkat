@@ -71,6 +71,18 @@
   "bookmarkRemoved": "Oyat saqlanganlardan olib tashlandi",
   "showOtherTafsirs": "Boshqa tafsirlarni ko'rsatish",
   "bookmarkPage": "Joriy oyatni saqlash",
+  "riwayaTitle": "Rivoyat",
+  "riwayaHafs": "Osimdan Hafs",
+  "riwayaWarsh": "Nofe'dan Varsh",
+  "riwayaQalun": "Nofe'dan Qolun",
+  "riwayaReadingOnly": "Varsh va Qolun faqat o‘qish uchun. Xatcho‘plar, tafsir, tinglash va oxirgi o‘qilgan joy Hafs bo‘yicha.",
+  "riwayaWarshNote": "Mag‘ribiy nuqtalar bilan yozilgan, shuning uchun ba’zi harflarning nuqtalari odatdagidan farq qiladi.",
+  "ayahSearchTitle": "Oyatlardan qidirish",
+  "ayahSearchHint": "So‘z yoki oyat qismini yozing",
+  "ayahSearchIntro": "Kamida ikki arabcha harf yozing, harakat shart emas. Qidiruv mushaf imlosini topadi: «الصلاة» yozilsa «ٱلصَّلَوٰة» topiladi.",
+  "ayahSearchCount": "Topilgan oyatlar: {}",
+  "ayahSearchInAyahs": "Oyatlardan «{}» ni qidirish",
+  "ayahSearchLink": "Yoki oyatlar matnidan qidiring",
   "readingSettings": "O'qish sozlamalari",
   "backAction": "Orqaga",
   "tafsirTitle": "Tafsir",
@@ -442,5 +454,11 @@
     "few": "Ramazongacha {} kun qoldi",
     "many": "Ramazongacha {} kun qoldi",
     "other": "Ramazongacha {} kun qoldi"
-  }
+  },
+  "goToAyahTitle": "Oyatga o‘tish",
+  "goToAyahSurah": "Sura",
+  "goToAyahNumber": "Oyat raqami",
+  "goToAyahRange": "1 dan {} gacha",
+  "goToAyahGo": "O‘tish",
+  "classicCancelDownload": "Yuklab olishni bekor qilish"
 }

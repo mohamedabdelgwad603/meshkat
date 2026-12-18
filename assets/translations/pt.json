@@ -71,6 +71,18 @@
   "bookmarkRemoved": "Versículo removido dos salvos",
   "showOtherTafsirs": "Ver outros tafsires",
   "bookmarkPage": "Salvar o versículo atual",
+  "riwayaTitle": "Riwaya",
+  "riwayaHafs": "Hafs segundo Asim",
+  "riwayaWarsh": "Warsh segundo Nafi",
+  "riwayaQalun": "Qalun segundo Nafi",
+  "riwayaReadingOnly": "Warsh e Qalun são apenas para leitura. Marcadores, tafsir, áudio e última leitura usam Hafs.",
+  "riwayaWarshNote": "Escrito com pontos magrebinos, por isso algumas letras têm os pontos de outra forma.",
+  "ayahSearchTitle": "Pesquisar nos versículos",
+  "ayahSearchHint": "Digite uma palavra ou parte de um versículo",
+  "ayahSearchIntro": "Digite duas ou mais letras árabes, sem vogais. A pesquisa encontra a grafia do mushaf: «الصلاة» encontra «ٱلصَّلَوٰة».",
+  "ayahSearchCount": "Versículos encontrados: {}",
+  "ayahSearchInAyahs": "Pesquisar «{}» nos versículos",
+  "ayahSearchLink": "Ou pesquise no texto dos versículos",
   "readingSettings": "Ajustes de leitura",
   "backAction": "Voltar",
   "tafsirTitle": "Tafsir",
@@ -442,5 +454,11 @@
     "few": "Faltam {} dias para o Ramadã",
     "many": "Faltam {} dias para o Ramadã",
     "other": "Faltam {} dias para o Ramadã"
-  }
+  },
+  "goToAyahTitle": "Ir para o versículo",
+  "goToAyahSurah": "Surata",
+  "goToAyahNumber": "Número do versículo",
+  "goToAyahRange": "De 1 a {}",
+  "goToAyahGo": "Ir",
+  "classicCancelDownload": "Cancelar download"
 }

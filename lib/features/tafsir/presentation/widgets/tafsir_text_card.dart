@@ -13,7 +13,7 @@ import 'package:mishkat/features/tafsir/presentation/cubit/tafsir_cubit.dart';
 import 'package:mishkat/features/tafsir/presentation/cubit/tafsir_state.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
-// Card with the tafsir book name and its text for the current ayah.
+// Card with the tafsir book name and its text for the current ayah, which can be selected and copied.
 class TafsirTextCard extends StatelessWidget {
   // Creates the card.
   const TafsirTextCard({super.key});
@@ -48,11 +48,13 @@ class TafsirTextCard extends StatelessWidget {
               else
                 Skeletonizer(
                   enabled: tafsir == null,
-                  child: CustomText(
-                    text: (tafsir ?? TafsirModel.dummy()).text,
-                    translate: false,
-                    textDirection: TextDirection.rtl,
-                    style: getRegularStyle(context: context, fontSize: 16.sp, height: 2),
+                  child: SelectionArea(
+                    child: CustomText(
+                      text: (tafsir ?? TafsirModel.dummy()).text,
+                      translate: false,
+                      textDirection: TextDirection.rtl,
+                      style: getRegularStyle(context: context, fontSize: 16.sp, height: 2),
+                    ),
                   ),
                 ),
             ],

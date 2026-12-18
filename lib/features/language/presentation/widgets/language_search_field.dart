@@ -6,6 +6,7 @@ import 'package:mishkat/config/themes/text_styles.dart';
 import 'package:mishkat/core/utills/app_icons.dart';
 import 'package:mishkat/core/utills/text_manager.dart';
 import 'package:mishkat/features/language/presentation/cubit/language_cubit.dart';
+import 'package:mishkat/core/utills/functions/dismiss_keyboard.dart';
 
 // Search box that filters the languages by their own name, English name or code.
 class LanguageSearchField extends StatelessWidget {
@@ -20,6 +21,7 @@ class LanguageSearchField extends StatelessWidget {
       borderSide: BorderSide(color: ColorsManager.greyLight),
     );
     return TextField(
+      onTapOutside: dismissKeyboard,
       onChanged: LanguageCubit.get(context).search,
       textInputAction: TextInputAction.search,
       style: getRegularStyle(context: context, fontSize: 15.sp),

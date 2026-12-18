@@ -71,6 +71,18 @@
   "bookmarkRemoved": "הפסוק הוסר מהשמורים",
   "showOtherTafsirs": "הצגת פרשנויות נוספות",
   "bookmarkPage": "שמירת הפסוק הנוכחי",
+  "riwayaTitle": "ריוואיה",
+  "riwayaHafs": "חפץ מפי עאסם",
+  "riwayaWarsh": "ורש מפי נאפע",
+  "riwayaQalun": "קאלון מפי נאפע",
+  "riwayaReadingOnly": "ורש וקאלון לקריאה בלבד. סימניות, תפסיר, האזנה וקריאה אחרונה לפי חפץ.",
+  "riwayaWarshNote": "נכתב בניקוד מגרבי, ולכן הנקודות של חלק מהאותיות שונות מהמקובל.",
+  "ayahSearchTitle": "חיפוש בפסוקים",
+  "ayahSearchHint": "הקלידו מילה או חלק מפסוק",
+  "ayahSearchIntro": "הקלידו שתי אותיות ערביות או יותר, בלי ניקוד. החיפוש מוצא את כתיב המצחף: «الصلاة» מוצא את «ٱلصَّلَوٰة».",
+  "ayahSearchCount": "פסוקים שנמצאו: {}",
+  "ayahSearchInAyahs": "חיפוש «{}» בפסוקים",
+  "ayahSearchLink": "או חפשו בטקסט הפסוקים",
   "readingSettings": "הגדרות קריאה",
   "backAction": "חזרה",
   "tafsirTitle": "פרשנות",
@@ -443,5 +455,11 @@
     "few": "נותרו {} ימים עד הרמדאן",
     "many": "נותרו {} ימים עד הרמדאן",
     "other": "נותרו {} ימים עד הרמדאן"
-  }
+  },
+  "goToAyahTitle": "מעבר לפסוק",
+  "goToAyahSurah": "סורה",
+  "goToAyahNumber": "מספר הפסוק",
+  "goToAyahRange": "מ־1 עד {}",
+  "goToAyahGo": "מעבר",
+  "classicCancelDownload": "ביטול ההורדה"
 }

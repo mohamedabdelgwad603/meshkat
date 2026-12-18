@@ -71,6 +71,18 @@
   "bookmarkRemoved": "Ayat dihapus dari tersimpan",
   "showOtherTafsirs": "Lihat tafsir lain",
   "bookmarkPage": "Simpan ayat ini",
+  "riwayaTitle": "Riwayat",
+  "riwayaHafs": "Hafs dari Ashim",
+  "riwayaWarsh": "Warsy dari Nafi",
+  "riwayaQalun": "Qalun dari Nafi",
+  "riwayaReadingOnly": "Warsy dan Qalun hanya untuk membaca. Penanda, tafsir, audio, dan bacaan terakhir memakai Hafs.",
+  "riwayaWarshNote": "Ditulis dengan titik gaya Maghribi, jadi titik beberapa huruf berbeda dari biasanya.",
+  "ayahSearchTitle": "Cari dalam ayat",
+  "ayahSearchHint": "Ketik kata atau bagian ayat",
+  "ayahSearchIntro": "Ketik dua huruf Arab atau lebih, tanpa harakat. Pencarian menemukan ejaan mushaf: «الصلاة» menemukan «ٱلصَّلَوٰة».",
+  "ayahSearchCount": "Ayat ditemukan: {}",
+  "ayahSearchInAyahs": "Cari «{}» dalam ayat",
+  "ayahSearchLink": "Atau cari di teks ayat",
   "readingSettings": "Pengaturan membaca",
   "backAction": "Kembali",
   "tafsirTitle": "Tafsir",
@@ -442,5 +454,11 @@
     "few": "{} hari lagi menuju Ramadan",
     "many": "{} hari lagi menuju Ramadan",
     "other": "{} hari lagi menuju Ramadan"
-  }
+  },
+  "goToAyahTitle": "Ke ayat",
+  "goToAyahSurah": "Surah",
+  "goToAyahNumber": "Nomor ayat",
+  "goToAyahRange": "Dari 1 sampai {}",
+  "goToAyahGo": "Buka",
+  "classicCancelDownload": "Batalkan unduhan"
 }

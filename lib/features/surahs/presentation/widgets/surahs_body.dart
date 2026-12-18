@@ -3,9 +3,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:mishkat/core/utills/functions/spacing.dart';
+import 'package:mishkat/features/ayah_search/presentation/widgets/ayah_search_link.dart';
 import 'package:mishkat/features/bookmarks/presentation/widgets/bookmarks_list_view.dart';
 import 'package:mishkat/features/layout/presentation/cubit/layout_cubit.dart';
 import 'package:mishkat/features/layout/presentation/cubit/layout_state.dart';
+import 'package:mishkat/features/surahs/presentation/widgets/go_to_ayah_link.dart';
 import 'package:mishkat/features/surahs/presentation/widgets/juz_list_view.dart';
 import 'package:mishkat/features/surahs/presentation/widgets/surah_list_view.dart';
 import 'package:mishkat/features/surahs/presentation/widgets/surahs_header.dart';
@@ -64,7 +66,12 @@ class _SurahsBodyState extends State<SurahsBody> {
                     verticalSpace(16.h),
                     if (_tab == 0) ...[
                       SurahsSearchField(focusNode: _searchFocus),
-                      verticalSpace(16.h),
+                      verticalSpace(4.h),
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Wrap(spacing: 4.w, children: const [AyahSearchLink(), GoToAyahLink()]),
+                      ),
+                      verticalSpace(8.h),
                     ],
                     SurahsTabSwitcher(
                       selectedIndex: _tab,

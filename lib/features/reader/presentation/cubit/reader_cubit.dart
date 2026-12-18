@@ -18,26 +18,49 @@ class ReaderCubit extends Cubit<ReaderState> {
   // Returns the cubit provided above the given context.
   static ReaderCubit get(BuildContext context) => BlocProvider.of(context);
 
-  // Loads the mushaf and opens it on the page where the given ayah starts.
-  Future<void> load(int surahNumber, {int initialAyah = 1}) async {
+  // Loads the mushaf and opens it on the page where the given ayah starts, shading that ayah when asked.
+  Future<void> load(int surahNumber, {int initialAyah = 1, bool highlight = false}) async {
     if (isClosed) return;
     final loaded = _repo.loadedMushaf;
-    if (loaded != null) return _open(loaded, surahNumber, initialAyah);
+    if (loaded != null) return _open(loaded, surahNumber, initialAyah, highlight);
     emit(const ReaderLoading());
     final result = await _repo.getMushaf();
     if (isClosed) return;
     result.fold(
       (failure) => emit(ReaderError(failure.message)),
-      (mushaf) => _open(mushaf, surahNumber, initialAyah),
+      (mushaf) => _open(mushaf, surahNumber, initialAyah, highlight),
     );
   }
 
-  // Shows the mushaf on the page where the given ayah starts and saves it as the last-read position.
-  void _open(MushafModel mushaf, int surahNumber, int initialAyah) {
+  // Shows the mushaf on the page where the given ayah starts, optionally shaded, and saves it as the last-read position.
+  void _open(MushafModel mushaf, int surahNumber, int initialAyah, bool highlight) {
     final index = mushaf.pageIndexOf(surahNumber, initialAyah);
     if (isClosed) return;
-    emit(ReaderSuccess(mushaf: mushaf, initialPageIndex: index, currentPageIndex: index));
+    emit(ReaderSuccess(
+      mushaf: mushaf,
+      initialPageIndex: index,
+      currentPageIndex: index,
+      highlightedSurah: highlight ? surahNumber : null,
+      highlightedAyah: highlight ? initialAyah : null,
+    ));
     _saveLastRead(mushaf, surahNumber, initialAyah, index);
+  }
+
+  // Moves the open mushaf to the page of the given ayah, shades that ayah and saves it as the last-read position.
+  void goToAyah(int surahNumber, int ayahNumber) {
+    final current = state;
+    if (current is! ReaderSuccess) return;
+    final index = current.mushaf.pageIndexOf(surahNumber, ayahNumber);
+    if (isClosed) return;
+    emit(ReaderSuccess(
+      mushaf: current.mushaf,
+      initialPageIndex: current.initialPageIndex,
+      currentPageIndex: index,
+      highlightedSurah: surahNumber,
+      highlightedAyah: ayahNumber,
+      jumpRequest: current.jumpRequest + 1,
+    ));
+    _saveLastRead(current.mushaf, surahNumber, ayahNumber, index);
   }
 
   // Records the newly shown page and saves its first ayah as the last-read position.
@@ -45,7 +68,8 @@ class ReaderCubit extends Cubit<ReaderState> {
     final current = state;
     if (current is! ReaderSuccess) return;
     if (isClosed) return;
-    emit(current.copyWith(currentPageIndex: index, clearSelection: true));
+    if (index == current.currentPageIndex) return;
+    emit(current.copyWith(currentPageIndex: index, clearSelection: true, clearHighlight: true));
     final first = current.mushaf.firstAyahStartingOn(index);
     _saveLastRead(current.mushaf, first.surah, first.ayah, index);
   }
@@ -56,10 +80,10 @@ class ReaderCubit extends Cubit<ReaderState> {
     if (current is! ReaderSuccess) return;
     if (isClosed) return;
     if (current.selectedSurah == surahNumber && current.selectedAyah == ayahNumber) {
-      emit(current.copyWith(clearSelection: true));
+      emit(current.copyWith(clearSelection: true, clearHighlight: true));
       return;
     }
-    emit(current.copyWith(selectedSurah: surahNumber, selectedAyah: ayahNumber));
+    emit(current.copyWith(selectedSurah: surahNumber, selectedAyah: ayahNumber, clearHighlight: true));
     _saveLastRead(current.mushaf, surahNumber, ayahNumber, current.currentPageIndex);
   }
 

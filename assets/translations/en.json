@@ -2,7 +2,6 @@
   "appName": "Mishkat",
   "appTagline": "The Holy Quran · Read, Tafsir & Recitation",
   "lightUponLight": "Light upon light",
-
   "updateBadge": "New update",
   "updateTitle": "A new version of Mishkat",
   "updateBody": "Update the app to enjoy the latest features, improvements and a better reading experience.",
@@ -11,13 +10,11 @@
   "updateNewVersion": "New version",
   "updateNow": "Update now",
   "updateLater": "Later",
-
   "reminderQuran": "Don't forget your share of the light of your Lord's words",
   "reminderSalawat": "Send blessings upon our master the Prophet ﷺ",
   "reminderSayAllah": "Allah",
   "reminderTahlil": "La ilaha illa Allah",
   "reminderTawbah": "Don't forget to repent and renew your covenant with your Lord",
-
   "errorTimeout": "Connection timed out, please try again",
   "errorNoInternet": "No internet connection",
   "errorServer": "Server error, please try later",
@@ -25,13 +22,11 @@
   "errorCache": "Nothing saved yet",
   "retry": "Retry",
   "close": "Close",
-
   "navHome": "Home",
   "navMushaf": "Mushaf",
   "navListen": "Listen",
   "navSaved": "Saved",
   "navSettings": "Settings",
-
   "greeting": "Peace be upon you",
   "searchQuran": "Search surahs",
   "darkMode": "Dark mode",
@@ -49,7 +44,6 @@
   "quickRecitations": "Recitations",
   "dailyAyah": "Ayah of the day",
   "surahAyahRef": "Surah {} · {}",
-
   "mushafIndex": "Mushaf index",
   "searchSurahHint": "Search by surah name or number",
   "tabSurahs": "Surahs",
@@ -63,7 +57,6 @@
   "noResults": "No results",
   "noBookmarks": "No bookmarks yet",
   "noBookmarksHint": "Tap any ayah while reading and choose “Save”",
-
   "juzPage": "Juz {} · Page {}",
   "ayahsLabel": "{} ayahs",
   "ayahN": "Ayah {}",
@@ -79,15 +72,25 @@
   "bookmarkRemoved": "Ayah removed from saved",
   "showOtherTafsirs": "Show other tafsirs",
   "bookmarkPage": "Save current ayah",
+  "riwayaTitle": "Riwaya",
+  "riwayaHafs": "Hafs from Asim",
+  "riwayaWarsh": "Warsh from Nafi",
+  "riwayaQalun": "Qalun from Nafi",
+  "riwayaReadingOnly": "Warsh and Qalun are for reading only. Bookmarks, tafsir, listening and last read use Hafs.",
+  "riwayaWarshNote": "Written with Maghribi dotting, so some letters are dotted differently from what you may be used to.",
+  "ayahSearchTitle": "Search the ayahs",
+  "ayahSearchHint": "Type a word or part of an ayah",
+  "ayahSearchIntro": "Type two or more Arabic letters, no diacritics needed. Search finds the mushaf spelling: «الصلاة» finds «ٱلصَّلَوٰة».",
+  "ayahSearchCount": "Ayahs found: {}",
+  "ayahSearchInAyahs": "Search «{}» in the ayahs",
+  "ayahSearchLink": "Or search the text of the ayahs",
   "readingSettings": "Reading settings",
   "backAction": "Back",
-
   "tafsirTitle": "Tafsir",
   "prevAyah": "Previous ayah",
   "nextAyah": "Next ayah",
   "surahAyah": "Surah {} · Ayah {}",
   "tafsirSources": "Tafsir source",
-
   "nowPlaying": "Now playing",
   "changeReciter": "Change reciter",
   "chooseReciter": "Choose a reciter",
@@ -106,7 +109,6 @@
   "pauseAction": "Pause",
   "loopSurah": "Loop surah",
   "speed": "Playback speed",
-
   "savedTitle": "Saved",
   "removeBookmark": "Remove",
   "quickHifz": "Memorize",
@@ -326,7 +328,6 @@
   "noReflectionsHint": "Tap any ayah while reading and choose “Reflect” to write a note",
   "openInMushaf": "Open in mushaf",
   "editedOn": "Edited {}",
-
   "settingsTitle": "Settings",
   "language": "Language",
   "arabic": "العربية",
@@ -348,7 +349,6 @@
   "shareIosLink": "📱 iPhone (App Store):\n{}",
   "storeLinkUnavailable": "The store link isn't available right now, please try again later",
   "linkOpenFailed": "Couldn't open the link, please try again",
-
   "creditsQuranTitle": "Quran text",
   "creditsQuranBody": "The Uthmani Quran text comes from the Tanzil Project (tanzil.net) and is shown verbatim without modification, served by the free Al Quran Cloud API (alquran.cloud).",
   "creditsTafsirTitle": "Tafsir",
@@ -475,5 +475,11 @@
     "other": "{} days left until Ramadan"
   },
   "creditsClassicsTitle": "Timeless recitations",
-  "creditsClassicsBody": "Recitations by Sheikh Mohamed Refaat and Sheikh Shaaban al-Sayyad stream from mp3quran.net. Radio recitations by Kamel Youssef al-Bahtimi, Abu al-Enein Shuaisha, Taha al-Fashni, Abdel Fattah al-Shashai and Abdel Azim Zaher stream from the Jami' al-Turath library on archive.org (licensed CC BY-NC-ND 4.0). Sheikh Mohamed Omran's recitations and adhans, and the ibtihalat of Mohamed Omran, Sayed al-Naqshbandi, Nasr el-Din Tobar, Taha al-Fashni and Kamel Youssef al-Bahtimi, stream from collections published on archive.org. In the contemporary reciters section, the recitations of Hazza Al-Balushi, Islam Sobhi, Raad Al-Kurdi, Yasser Al-Dosari, Mansour Al-Salimi, Bandar Balilah and Abdulrahman Al-Ossi stream from mp3quran.net, and Sheikh Mohamed Ebada's mushaf streams from a collection published on archive.org."
+  "creditsClassicsBody": "Recitations by Sheikh Mohamed Refaat and Sheikh Shaaban al-Sayyad stream from mp3quran.net. Radio recitations by Kamel Youssef al-Bahtimi, Abu al-Enein Shuaisha, Taha al-Fashni, Abdel Fattah al-Shashai and Abdel Azim Zaher stream from the Jami' al-Turath library on archive.org (licensed CC BY-NC-ND 4.0). Sheikh Mohamed Omran's recitations and adhans, and the ibtihalat of Mohamed Omran, Sayed al-Naqshbandi, Nasr el-Din Tobar, Taha al-Fashni and Kamel Youssef al-Bahtimi, stream from collections published on archive.org. In the contemporary reciters section, the recitations of Hazza Al-Balushi, Islam Sobhi, Raad Al-Kurdi, Yasser Al-Dosari, Mansour Al-Salimi, Bandar Balilah and Abdulrahman Al-Ossi stream from mp3quran.net, and Sheikh Mohamed Ebada's mushaf streams from a collection published on archive.org.",
+  "goToAyahTitle": "Go to ayah",
+  "goToAyahSurah": "Surah",
+  "goToAyahNumber": "Ayah number",
+  "goToAyahRange": "From 1 to {}",
+  "goToAyahGo": "Go",
+  "classicCancelDownload": "Cancel download"
 }

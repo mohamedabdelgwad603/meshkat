@@ -1,7 +1,7 @@
 name: mishkat
 description: "مِشكاة — Quran reader with tafsir and recitations."
 publish_to: 'none'
-version: 1.5.0+11
+version: 1.7.0+13
 
 environment:
   sdk: ^3.6.0
@@ -97,3 +97,9 @@ flutter:
     - family: UthmanicHafs
       fonts:
         - asset: assets/fonts/UthmanicHafs-v18.ttf
+    - family: UthmanicWarsh
+      fonts:
+        - asset: assets/fonts/UthmanicWarsh-v3.ttf
+    - family: UthmanicQalun
+      fonts:
+        - asset: assets/fonts/UthmanicQalun-v3.ttf

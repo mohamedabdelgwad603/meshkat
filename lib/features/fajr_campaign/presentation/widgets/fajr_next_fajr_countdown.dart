@@ -40,17 +40,19 @@ class _FajrNextFajrCountdownState extends State<FajrNextFajrCountdown> {
     super.dispose();
   }
 
-  // Builds the countdown text.
+  // Builds the countdown text on its own layer, so its tick does not repaint the page around it.
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<PrayerTimesCubit, PrayerTimesState>(
       builder: (context, state) {
         if (state is! PrayerTimesSuccess) return const SizedBox.shrink();
         final now = DateTime.now();
-        return CustomText(
-          text: TextManager.fajrNextFajr,
-          args: [formatCountdown(context, state.data.nextFajr(now).difference(now))],
-          style: widget.style,
+        return RepaintBoundary(
+          child: CustomText(
+            text: TextManager.fajrNextFajr,
+            args: [formatCountdown(context, state.data.nextFajr(now).difference(now))],
+            style: widget.style,
+          ),
         );
       },
     );

@@ -23,6 +23,8 @@ import 'package:mishkat/features/player/presentation/screens/player_screen.dart'
 import 'package:mishkat/features/prayer_times/presentation/screens/prayer_settings_screen.dart';
 import 'package:mishkat/features/prayer_times/presentation/screens/prayer_times_screen.dart';
 import 'package:mishkat/features/reader/presentation/screens/reader_screen.dart';
+import 'package:mishkat/features/riwayat/presentation/screens/riwaya_reader_screen.dart';
+import 'package:mishkat/features/ayah_search/presentation/screens/ayah_search_screen.dart';
 import 'package:mishkat/features/settings/presentation/screens/credits_screen.dart';
 import 'package:mishkat/features/splash/presentation/screens/splash_screen.dart';
 import 'package:mishkat/features/tafsir/presentation/screens/tafsir_screen.dart';
@@ -40,6 +42,11 @@ class RouteManager {
         return _getPageTransition(const MainLayoutScreen(), settings);
       case PageName.reader:
         return _getPageTransition(ReaderScreen(args: settings.arguments as ReaderArgs), settings);
+      case PageName.riwayaReader:
+        return _getPageTransition(RiwayaReaderScreen(args: settings.arguments as RiwayaReaderArgs), settings);
+      case PageName.ayahSearch:
+        return _getPageTransition(
+            AyahSearchScreen(args: settings.arguments as AyahSearchArgs? ?? const AyahSearchArgs()), settings);
       case PageName.tafsir:
         return _getPageTransition(TafsirScreen(args: settings.arguments as TafsirArgs), settings);
       case PageName.player:

@@ -2,6 +2,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:mishkat/config/routes/page_name.dart';
+import 'package:mishkat/config/routes/route_arguments.dart';
 import 'package:mishkat/config/themes/color_manager.dart';
 import 'package:mishkat/config/themes/font_manager.dart';
 import 'package:mishkat/config/themes/text_styles.dart';
@@ -14,9 +16,11 @@ import 'package:mishkat/features/bookmarks/presentation/cubit/bookmarks_cubit.da
 import 'package:mishkat/features/bookmarks/presentation/cubit/bookmarks_state.dart';
 import 'package:mishkat/features/reader/presentation/cubit/reader_cubit.dart';
 import 'package:mishkat/features/reader/presentation/cubit/reader_state.dart';
+import 'package:mishkat/features/reader/presentation/widgets/go_to_ayah_sheet.dart';
+import 'package:mishkat/features/riwayat/presentation/widgets/riwaya_picker_sheet.dart';
 import 'package:mishkat/core/utills/app_icons.dart';
 
-// Reader top bar: back, the page's surah with its juz and page, and the bookmark button.
+// Reader top bar: back, the page's surah with its juz and page, go to ayah, the reading switch and the bookmark button.
 class ReaderTopBar extends StatelessWidget {
   // Creates the top bar.
   const ReaderTopBar({super.key});
@@ -37,6 +41,8 @@ class ReaderTopBar extends StatelessWidget {
                 onPressed: () => context.pop(),
               ),
               Expanded(child: success == null ? const SizedBox.shrink() : _TitleBlock(state: success)),
+              if (success != null) _GoToAyahButton(state: success),
+              if (success != null) _RiwayaButton(pageIndex: success.currentPageIndex),
               if (success != null) _BookmarkButton(state: success),
             ],
           );
@@ -113,6 +119,60 @@ class _BookmarkButton extends StatelessWidget {
             ));
           },
         );
+      },
+    );
+  }
+}
+
+// Opens the reading picker and shows Warsh or Qalun on the same page in their own reader, leaving this one as it is.
+class _RiwayaButton extends StatelessWidget {
+  final int pageIndex;
+
+  // Creates the button for the visible page.
+  const _RiwayaButton({required this.pageIndex});
+
+  // Builds the round book button.
+  @override
+  Widget build(BuildContext context) {
+    return RoundIconButton(
+      icon: AppIcons.book,
+      semanticLabel: TextManager.riwayaTitle,
+      iconColor: ColorsManager.primaryText,
+      onPressed: () => showRiwayaPickerSheet(
+        context,
+        current: null,
+        onPick: (riwaya) {
+          if (riwaya == null) return;
+          context.pushNamed(PageName.riwayaReader, arguments: RiwayaReaderArgs(riwaya: riwaya, pageIndex: pageIndex));
+        },
+      ),
+    );
+  }
+}
+
+// Opens the go-to-ayah sheet on the visible surah and moves the mushaf to the chosen ayah.
+class _GoToAyahButton extends StatelessWidget {
+  final ReaderSuccess state;
+
+  // Creates the button.
+  const _GoToAyahButton({required this.state});
+
+  // Builds the round numbered-list button.
+  @override
+  Widget build(BuildContext context) {
+    return RoundIconButton(
+      icon: AppIcons.goToAyah,
+      semanticLabel: TextManager.goToAyahTitle,
+      iconColor: ColorsManager.primaryText,
+      onPressed: () async {
+        final cubit = ReaderCubit.get(context);
+        final target = await showGoToAyahSheet(
+          context,
+          surahs: state.mushaf.surahs,
+          initialSurah: state.currentSurah.number,
+        );
+        if (target == null) return;
+        cubit.goToAyah(target.surah, target.ayah);
       },
     );
   }

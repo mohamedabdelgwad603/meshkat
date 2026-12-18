@@ -72,6 +72,18 @@
   "bookmarkRemoved": "آیت محفوظ سے ہٹا دی گئی",
   "showOtherTafsirs": "دوسری تفاسیر دیکھیں",
   "bookmarkPage": "موجودہ آیت محفوظ کریں",
+  "riwayaTitle": "روایت",
+  "riwayaHafs": "حفص عن عاصم",
+  "riwayaWarsh": "ورش عن نافع",
+  "riwayaQalun": "قالون عن نافع",
+  "riwayaReadingOnly": "ورش اور قالون صرف پڑھنے کے لیے ہیں۔ نشانیاں، تفسیر، سننا اور آخری پڑھائی حفص کے مطابق ہیں۔",
+  "riwayaWarshNote": "مغربی نقطوں کے ساتھ لکھا گیا ہے، اس لیے کچھ حروف کے نقطے معمول سے مختلف ہیں۔",
+  "ayahSearchTitle": "آیات میں تلاش",
+  "ayahSearchHint": "کوئی لفظ یا آیت کا حصہ لکھیں",
+  "ayahSearchIntro": "دو یا زیادہ عربی حروف لکھیں، اعراب کی ضرورت نہیں۔ تلاش مصحف کا رسم ڈھونڈ لیتی ہے: «الصلاة» سے «ٱلصَّلَوٰة» ملتا ہے۔",
+  "ayahSearchCount": "ملی آیات: {}",
+  "ayahSearchInAyahs": "آیات میں «{}» تلاش کریں",
+  "ayahSearchLink": "یا آیات کے متن میں تلاش کریں",
   "readingSettings": "مطالعے کی ترتیبات",
   "backAction": "واپس",
   "tafsirTitle": "تفسیر",
@@ -443,5 +455,11 @@
     "few": "رمضان میں {} دن باقی",
     "many": "رمضان میں {} دن باقی",
     "other": "رمضان میں {} دن باقی"
-  }
+  },
+  "goToAyahTitle": "آیت پر جائیں",
+  "goToAyahSurah": "سورت",
+  "goToAyahNumber": "آیت نمبر",
+  "goToAyahRange": "۱ سے {} تک",
+  "goToAyahGo": "جائیں",
+  "classicCancelDownload": "ڈاؤن لوڈ منسوخ کریں"
 }

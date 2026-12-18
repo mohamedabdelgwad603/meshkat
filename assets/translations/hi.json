@@ -71,6 +71,18 @@
   "bookmarkRemoved": "आयत सहेजे गए से हटाई गई",
   "showOtherTafsirs": "दूसरी तफ़सीरें देखें",
   "bookmarkPage": "मौजूदा आयत सहेजें",
+  "riwayaTitle": "रिवायत",
+  "riwayaHafs": "आसिम से हफ़्स",
+  "riwayaWarsh": "नाफ़ेअ से वर्श",
+  "riwayaQalun": "नाफ़ेअ से क़ालून",
+  "riwayaReadingOnly": "वर्श और क़ालून सिर्फ़ पढ़ने के लिए हैं। बुकमार्क, तफ़सीर, सुनना और आख़िरी पढ़ाई हफ़्स के अनुसार हैं।",
+  "riwayaWarshNote": "मग़रिबी नुक़्तों में लिखा है, इसलिए कुछ अक्षरों के नुक़्ते आम से अलग हैं।",
+  "ayahSearchTitle": "आयतों में खोजें",
+  "ayahSearchHint": "कोई शब्द या आयत का हिस्सा लिखें",
+  "ayahSearchIntro": "दो या ज़्यादा अरबी अक्षर लिखें, हरकात की ज़रूरत नहीं। खोज मुसहफ़ की लिखावट ढूँढ लेती है: «الصلاة» से «ٱلصَّلَوٰة» मिलता है।",
+  "ayahSearchCount": "मिली आयतें: {}",
+  "ayahSearchInAyahs": "आयतों में «{}» खोजें",
+  "ayahSearchLink": "या आयतों के पाठ में खोजें",
   "readingSettings": "पढ़ने की सेटिंग्स",
   "backAction": "वापस",
   "tafsirTitle": "तफ़सीर",
@@ -442,5 +454,11 @@
     "few": "रमज़ान में {} दिन बाकी",
     "many": "रमज़ान में {} दिन बाकी",
     "other": "रमज़ान में {} दिन बाकी"
-  }
+  },
+  "goToAyahTitle": "आयत पर जाएँ",
+  "goToAyahSurah": "सूरह",
+  "goToAyahNumber": "आयत संख्या",
+  "goToAyahRange": "1 से {} तक",
+  "goToAyahGo": "जाएँ",
+  "classicCancelDownload": "डाउनलोड रद्द करें"
 }

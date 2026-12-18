@@ -16,6 +16,8 @@ import 'package:mishkat/core/services/dependancy_injection_methods/mutashabihat_
 import 'package:mishkat/core/services/dependancy_injection_methods/player_di.dart';
 import 'package:mishkat/core/services/dependancy_injection_methods/prayer_times_di.dart';
 import 'package:mishkat/core/services/dependancy_injection_methods/reader_di.dart';
+import 'package:mishkat/core/services/dependancy_injection_methods/riwayat_di.dart';
+import 'package:mishkat/core/services/dependancy_injection_methods/ayah_search_di.dart';
 import 'package:mishkat/core/services/dependancy_injection_methods/reflections_di.dart';
 import 'package:mishkat/core/services/dependancy_injection_methods/reminders_di.dart';
 import 'package:mishkat/core/services/dependancy_injection_methods/settings_di.dart';
@@ -32,6 +34,8 @@ Future<void> initDi() async {
   setupBookmarksDi();
   setupReflectionsDi();
   setupReaderDi();
+  setupRiwayatDi();
+  setupAyahSearchDi();
   setupTafsirDi();
   setupPlayerDi();
   setupHomeDi();

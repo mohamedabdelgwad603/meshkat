@@ -12,6 +12,7 @@ import 'package:mishkat/features/reflections/presentation/cubit/reflections_cubi
 import 'package:mishkat/features/reflections/presentation/widgets/reflection_ayah_quote.dart';
 import 'package:mishkat/features/reflections/presentation/widgets/reflection_delete_dialog.dart';
 import 'package:mishkat/core/utills/app_icons.dart';
+import 'package:mishkat/core/utills/functions/dismiss_keyboard.dart';
 
 // Opens the sheet for writing or editing the reflection of the given ayah.
 Future<void> showReflectionEditor(BuildContext context, SaveReflectionParams target) {
@@ -125,6 +126,7 @@ class _ReflectionEditorSheetState extends State<ReflectionEditorSheet> {
       borderSide: BorderSide(color: ColorsManager.greyLight),
     );
     return TextField(
+      onTapOutside: dismissKeyboard,
       controller: _controller,
       autofocus: !_isEditing,
       minLines: 5,

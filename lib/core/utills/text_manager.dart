@@ -91,6 +91,23 @@ class TextManager {
   static const String bookmarkRemoved = 'bookmarkRemoved';
   static const String showOtherTafsirs = 'showOtherTafsirs';
   static const String bookmarkPage = 'bookmarkPage';
+  static const String riwayaTitle = 'riwayaTitle';
+  static const String riwayaHafs = 'riwayaHafs';
+  static const String riwayaWarsh = 'riwayaWarsh';
+  static const String riwayaQalun = 'riwayaQalun';
+  static const String riwayaReadingOnly = 'riwayaReadingOnly';
+  static const String riwayaWarshNote = 'riwayaWarshNote';
+  static const String ayahSearchTitle = 'ayahSearchTitle';
+  static const String ayahSearchHint = 'ayahSearchHint';
+  static const String ayahSearchIntro = 'ayahSearchIntro';
+  static const String ayahSearchCount = 'ayahSearchCount';
+  static const String ayahSearchInAyahs = 'ayahSearchInAyahs';
+  static const String ayahSearchLink = 'ayahSearchLink';
+  static const String goToAyahTitle = 'goToAyahTitle';
+  static const String goToAyahSurah = 'goToAyahSurah';
+  static const String goToAyahNumber = 'goToAyahNumber';
+  static const String goToAyahRange = 'goToAyahRange';
+  static const String goToAyahGo = 'goToAyahGo';
   static const String readingSettings = 'readingSettings';
   static const String backAction = 'backAction';
 
@@ -490,6 +507,7 @@ class TextManager {
   static const String classicsNewBadge = 'classicsNewBadge';
   static const String classicDownload = 'classicDownload';
   static const String classicDownloading = 'classicDownloading';
+  static const String classicCancelDownload = 'classicCancelDownload';
   static const String classicDownloaded = 'classicDownloaded';
   static const String classicDownloadFailed = 'classicDownloadFailed';
   static const String classicDeleteDownloadTitle = 'classicDeleteDownloadTitle';

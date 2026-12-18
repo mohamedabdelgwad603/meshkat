@@ -40,7 +40,9 @@ class _MushafPageViewState extends State<MushafPageView> {
   @override
   Widget build(BuildContext context) {
     final cubit = ReaderCubit.get(context);
-    return BlocBuilder<ReaderCubit, ReaderState>(
+    return BlocConsumer<ReaderCubit, ReaderState>(
+      listenWhen: (a, b) => a is ReaderSuccess && b is ReaderSuccess && a.jumpRequest != b.jumpRequest,
+      listener: (context, state) => _jumpTo((state as ReaderSuccess).currentPageIndex),
       buildWhen: (a, b) => b is ReaderSuccess,
       builder: (context, state) {
         final success = state as ReaderSuccess;
@@ -52,14 +54,19 @@ class _MushafPageViewState extends State<MushafPageView> {
             MushafPage(
               page: success.mushaf.pages[index],
               mushaf: success.mushaf,
-              selectedSurah: success.selectedSurah,
-              selectedAyah: success.selectedAyah,
+              selectedSurah: success.shadedSurah,
+              selectedAyah: success.shadedAyah,
               onAyahTap: cubit.selectAyah,
             ),
           ),
         );
       },
     );
+  }
+
+  // Shows the given page right away when the controller is attached.
+  void _jumpTo(int index) {
+    if (_controller.hasClients) _controller.jumpToPage(index);
   }
 
   // Keeps the page at full screen height and adds room below it, the size of the ayah panel, so it can scroll above the panel.

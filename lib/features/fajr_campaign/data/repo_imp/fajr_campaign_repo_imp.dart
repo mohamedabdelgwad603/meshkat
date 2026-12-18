@@ -30,6 +30,8 @@ class FajrCampaignRepoImp implements FajrCampaignRepo {
   final LockScreenDataSource _lockScreen;
   final PrayerTimesRepo _prayerTimes;
   final FajrSchedulePlanner _planner;
+  Future<int>? _syncRunning;
+  Future<int>? _syncQueued;
 
   // Minutes between a snooze and the alarm ringing again.
   static const int snoozeMinutes = 5;
@@ -177,8 +179,18 @@ class FajrCampaignRepoImp implements FajrCampaignRepo {
   @override
   Future<Either<Failure, FajrMessagesModel>> getMessages() => safeExecute(request: _local.getMessages);
 
+  // Runs one reschedule at a time; calls made while one runs share a single rerun afterwards, so the latest settings always win.
+  Future<int> _sync() {
+    final running = _syncRunning;
+    if (running == null) return _syncRunning = _runSync().whenComplete(() => _syncRunning = null);
+    return _syncQueued ??= running.then((_) => 0, onError: (_) => 0).then((_) {
+      _syncQueued = null;
+      return _sync();
+    });
+  }
+
   // Cancels the campaign notifications except those just due and maybe delivered late, schedules the enabled ones, and returns how many were set.
-  Future<int> _sync() async {
+  Future<int> _runSync() async {
     final useAlarmKit = await _alarmKit.isAvailable();
     if (useAlarmKit) await _alarmKit.cancelAll();
     final settings = _local.getSettings();

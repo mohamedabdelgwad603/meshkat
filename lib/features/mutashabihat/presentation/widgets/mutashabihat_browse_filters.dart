@@ -11,6 +11,7 @@ import 'package:mishkat/features/hifz/presentation/widgets/hifz_surah_picker_she
 import 'package:mishkat/features/mutashabihat/presentation/cubit/mutashabihat_browse_cubit.dart';
 import 'package:mishkat/features/mutashabihat/presentation/cubit/mutashabihat_browse_state.dart';
 import 'package:mishkat/core/utills/app_icons.dart';
+import 'package:mishkat/core/utills/functions/dismiss_keyboard.dart';
 
 // Search box, surah filter, order switch and the result count of the browse list.
 class MutashabihatBrowseFilters extends StatelessWidget {
@@ -34,6 +35,7 @@ class MutashabihatBrowseFilters extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           TextField(
+            onTapOutside: dismissKeyboard,
             onChanged: cubit.search,
             textInputAction: TextInputAction.search,
             style: getRegularStyle(context: context, fontSize: 15.sp),

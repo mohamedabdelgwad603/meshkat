@@ -72,6 +72,18 @@
   "bookmarkRemoved": "آیه از ذخیره‌ها حذف شد",
   "showOtherTafsirs": "نمایش تفسیرهای دیگر",
   "bookmarkPage": "ذخیرهٔ آیهٔ کنونی",
+  "riwayaTitle": "روایت",
+  "riwayaHafs": "حفص از عاصم",
+  "riwayaWarsh": "ورش از نافع",
+  "riwayaQalun": "قالون از نافع",
+  "riwayaReadingOnly": "ورش و قالون فقط برای خواندن است. نشانک‌ها، تفسیر، شنیدن و آخرین خوانده‌شده به روایت حفص است.",
+  "riwayaWarshNote": "با نقطه‌گذاری مغربی نوشته شده، پس نقطه‌های برخی حروف با آنچه معمول است فرق دارد.",
+  "ayahSearchTitle": "جستجو در آیات",
+  "ayahSearchHint": "یک کلمه یا بخشی از آیه بنویسید",
+  "ayahSearchIntro": "دو حرف عربی یا بیشتر بنویسید، بدون اعراب. جستجو رسم‌الخط مصحف را پیدا می‌کند: «الصلاة» ‏«ٱلصَّلَوٰة» را می‌یابد.",
+  "ayahSearchCount": "آیات یافت‌شده: {}",
+  "ayahSearchInAyahs": "جستجوی «{}» در آیات",
+  "ayahSearchLink": "یا در متن آیات جستجو کنید",
   "readingSettings": "تنظیمات خواندن",
   "backAction": "بازگشت",
   "tafsirTitle": "تفسیر",
@@ -443,5 +455,11 @@
     "few": "{} روز تا ماه رمضان باقی مانده است",
     "many": "{} روز تا ماه رمضان باقی مانده است",
     "other": "{} روز تا ماه رمضان باقی مانده است"
-  }
+  },
+  "goToAyahTitle": "رفتن به آیه",
+  "goToAyahSurah": "سوره",
+  "goToAyahNumber": "شماره آیه",
+  "goToAyahRange": "از ۱ تا {}",
+  "goToAyahGo": "برو",
+  "classicCancelDownload": "لغو دانلود"
 }

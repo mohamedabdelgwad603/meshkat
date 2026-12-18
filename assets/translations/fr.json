@@ -71,6 +71,18 @@
   "bookmarkRemoved": "Verset retiré des enregistrés",
   "showOtherTafsirs": "Voir les autres tafsirs",
   "bookmarkPage": "Enregistrer le verset actuel",
+  "riwayaTitle": "Riwaya",
+  "riwayaHafs": "Hafs d'après Asim",
+  "riwayaWarsh": "Warsh d'après Nafi",
+  "riwayaQalun": "Qalun d'après Nafi",
+  "riwayaReadingOnly": "Warsh et Qalun sont en lecture seule. Les signets, le tafsir, l'écoute et la dernière lecture utilisent Hafs.",
+  "riwayaWarshNote": "Écrit avec les points maghrébins : certaines lettres sont pointées autrement que d’habitude.",
+  "ayahSearchTitle": "Rechercher dans les versets",
+  "ayahSearchHint": "Tapez un mot ou une partie d'un verset",
+  "ayahSearchIntro": "Tapez au moins deux lettres arabes, sans voyelles. La recherche trouve l'orthographe du mushaf : «الصلاة» trouve «ٱلصَّلَوٰة».",
+  "ayahSearchCount": "Versets trouvés : {}",
+  "ayahSearchInAyahs": "Rechercher «{}» dans les versets",
+  "ayahSearchLink": "Ou rechercher dans le texte des versets",
   "readingSettings": "Réglages de lecture",
   "backAction": "Retour",
   "tafsirTitle": "Tafsir",
@@ -442,5 +454,11 @@
     "few": "Plus que {} jours avant le Ramadan",
     "many": "Plus que {} jours avant le Ramadan",
     "other": "Plus que {} jours avant le Ramadan"
-  }
+  },
+  "goToAyahTitle": "Aller au verset",
+  "goToAyahSurah": "Sourate",
+  "goToAyahNumber": "Numéro du verset",
+  "goToAyahRange": "De 1 à {}",
+  "goToAyahGo": "Aller",
+  "classicCancelDownload": "Annuler le téléchargement"
 }

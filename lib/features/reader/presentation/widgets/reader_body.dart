@@ -39,7 +39,8 @@ class ReaderBody extends StatelessWidget {
                     Expanded(
                       child: StateMessageView(
                         message: state.message,
-                        onRetry: () => ReaderCubit.get(context).load(args.surahNumber, initialAyah: args.initialAyah),
+                        onRetry: () => ReaderCubit.get(context)
+                            .load(args.surahNumber, initialAyah: args.initialAyah, highlight: args.highlightAyah),
                       ),
                     ),
                   ],

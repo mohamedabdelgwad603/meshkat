@@ -5,4 +5,6 @@ class FontManager {
   static const String ui = 'IBMPlexSansArabic';
   static const String heading = 'Amiri';
   static const String quran = 'UthmanicHafs';
+  static const String warsh = 'UthmanicWarsh';
+  static const String qalun = 'UthmanicQalun';
 }

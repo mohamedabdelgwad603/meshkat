@@ -22,6 +22,7 @@ class ClassicTrackTile extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback onDownload;
   final VoidCallback onDelete;
+  final VoidCallback onCancelDownload;
 
   // Creates the row.
   const ClassicTrackTile({
@@ -35,6 +36,7 @@ class ClassicTrackTile extends StatelessWidget {
     required this.onTap,
     required this.onDownload,
     required this.onDelete,
+    required this.onCancelDownload,
   });
 
   // Builds the row.
@@ -85,6 +87,7 @@ class ClassicTrackTile extends StatelessWidget {
                 progress: downloadProgress,
                 onDownload: onDownload,
                 onDelete: onDelete,
+                onCancel: onCancelDownload,
               ),
             ],
           ),

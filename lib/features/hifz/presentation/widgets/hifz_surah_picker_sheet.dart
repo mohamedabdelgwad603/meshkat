@@ -11,6 +11,7 @@ import 'package:mishkat/core/utills/widgets/custom_text.dart';
 import 'package:mishkat/core/utills/widgets/star_number_badge.dart';
 import 'package:mishkat/features/reader/data/models/mushaf_surah_model.dart';
 import 'package:mishkat/core/utills/app_icons.dart';
+import 'package:mishkat/core/utills/functions/dismiss_keyboard.dart';
 
 // Opens a searchable list of surahs and returns the one the user picks.
 Future<MushafSurahModel?> showHifzSurahPicker(
@@ -72,6 +73,7 @@ class _HifzSurahPickerSheetState extends State<HifzSurahPickerSheet> {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 20.w),
               child: TextField(
+                onTapOutside: dismissKeyboard,
                 onChanged: (value) => setState(() => _query = value.trim()),
                 textInputAction: TextInputAction.search,
                 style: getRegularStyle(context: context, fontSize: 15.sp),

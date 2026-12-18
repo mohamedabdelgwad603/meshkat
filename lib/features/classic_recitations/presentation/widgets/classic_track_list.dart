@@ -49,6 +49,7 @@ class ClassicTrackList extends StatelessWidget {
               isDownloaded: state.downloaded.contains(track.id),
               downloadProgress: state.progress[track.id],
               onDownload: () => cubit.download(track),
+              onCancelDownload: () => cubit.cancelDownload(track),
               onDelete: () async {
                 if (await showClassicDeleteDownloadDialog(context)) await cubit.deleteDownload(track);
               },

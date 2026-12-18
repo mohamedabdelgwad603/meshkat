@@ -71,6 +71,18 @@
   "bookmarkRemoved": "Aleya quitada de guardados",
   "showOtherTafsirs": "Ver otros tafsir",
   "bookmarkPage": "Guardar la aleya actual",
+  "riwayaTitle": "Riwaya",
+  "riwayaHafs": "Hafs según Asim",
+  "riwayaWarsh": "Warsh según Nafi",
+  "riwayaQalun": "Qalun según Nafi",
+  "riwayaReadingOnly": "Warsh y Qalun son solo para lectura. Marcadores, tafsir, escucha y última lectura usan Hafs.",
+  "riwayaWarshNote": "Escrito con puntos magrebíes, así que algunas letras llevan los puntos de otra forma.",
+  "ayahSearchTitle": "Buscar en las aleyas",
+  "ayahSearchHint": "Escribe una palabra o parte de una aleya",
+  "ayahSearchIntro": "Escribe dos o más letras árabes, sin vocales. La búsqueda encuentra la grafía del mushaf: «الصلاة» encuentra «ٱلصَّلَوٰة».",
+  "ayahSearchCount": "Aleyas encontradas: {}",
+  "ayahSearchInAyahs": "Buscar «{}» en las aleyas",
+  "ayahSearchLink": "O busca en el texto de las aleyas",
   "readingSettings": "Ajustes de lectura",
   "backAction": "Atrás",
   "tafsirTitle": "Tafsir",
@@ -442,5 +454,11 @@
     "few": "Faltan {} días para Ramadán",
     "many": "Faltan {} días para Ramadán",
     "other": "Faltan {} días para Ramadán"
-  }
+  },
+  "goToAyahTitle": "Ir a la aleya",
+  "goToAyahSurah": "Sura",
+  "goToAyahNumber": "Número de aleya",
+  "goToAyahRange": "Del 1 al {}",
+  "goToAyahGo": "Ir",
+  "classicCancelDownload": "Cancelar descarga"
 }

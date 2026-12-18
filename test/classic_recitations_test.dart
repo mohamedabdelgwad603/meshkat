@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mishkat/core/services/audio/audio_player_service.dart';
 import 'package:mishkat/core/api/api_consumer.dart';
+import 'package:mishkat/core/api/download_cancel_token.dart';
 import 'package:mishkat/features/classic_recitations/data/datasources/classic_downloads_data_source.dart';
 import 'package:mishkat/features/classic_recitations/data/datasources/classic_recitations_local_data_source.dart';
 import 'package:mishkat/features/classic_recitations/data/models/classic_reciter_model.dart';
@@ -17,11 +19,23 @@ import 'package:mishkat/features/classic_recitations/presentation/cubit/classic_
 class _FakeApi implements ApiConsumer {
   bool fail = false;
 
-  // Writes the bytes and reports progress, or throws after leaving a partial file.
+  // Writes the bytes and reports progress, or throws after leaving a partial file; with a token it waits until cancelled.
   @override
-  Future<void> download(String url, String savePath, {void Function(double progress)? onProgress}) async {
+  Future<void> download(
+    String url,
+    String savePath, {
+    void Function(double progress)? onProgress,
+    DownloadCancelToken? cancelToken,
+  }) async {
     File(savePath).writeAsBytesSync(List.filled(fail ? 10 : 2048, 7));
     if (fail) throw const SocketException('offline');
+    if (cancelToken != null) {
+      onProgress?.call(0.3);
+      while (!cancelToken.isCancelled) {
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
+      throw const SocketException('cancelled');
+    }
     onProgress?.call(0.5);
     onProgress?.call(1);
   }
@@ -184,6 +198,26 @@ void main() {
     await downloads.deleteAll();
     expect(await downloads.downloadedIds(all), isEmpty);
     expect((await downloads.usage()).count, 0);
+    temp.deleteSync(recursive: true);
+  });
+
+  test('a cancelled download stops and leaves nothing on the device', () async {
+    final temp = Directory.systemTemp.createTempSync('classics_cancel');
+    final downloads = ClassicDownloadsDataSourceImp(_FakeApi(), baseDir: () async => temp);
+    final all = [for (final r in reciters) ...r.tracks];
+    final token = DownloadCancelToken();
+    final started = Completer<void>();
+    final running = downloads.download(
+      ClassicDownloadParams(all.first, cancelToken: token),
+      onProgress: (_) => started.isCompleted ? null : started.complete(),
+    );
+    await started.future;
+    token.cancel();
+    await expectLater(running, throwsA(anything));
+    expect(token.isCancelled, isTrue);
+    expect(await downloads.localFile(all.first), isNull);
+    expect((await downloads.usage()).count, 0);
+    expect(temp.listSync(recursive: true).whereType<File>(), isEmpty, reason: 'the partial file is removed');
     temp.deleteSync(recursive: true);
   });
 

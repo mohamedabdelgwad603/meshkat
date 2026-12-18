@@ -190,6 +190,9 @@ class AppIcons {
   // Tip.
   static const IconData lightbulb = IconData(0xe2dc, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter');
 
+  // Go to an ayah by its number.
+  static const IconData goToAyah = IconData(0xe2f6, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter');
+
   // Image.
   static const IconData image = IconData(0xe2ca, fontFamily: 'PhosphorRegular', fontPackage: 'phosphor_flutter');
 

@@ -71,6 +71,18 @@
   "bookmarkRemoved": "Aya imeondolewa kwenye vilivyohifadhiwa",
   "showOtherTafsirs": "Onyesha tafsiri nyingine",
   "bookmarkPage": "Hifadhi aya hii",
+  "riwayaTitle": "Riwaya",
+  "riwayaHafs": "Hafs kutoka kwa Asim",
+  "riwayaWarsh": "Warsh kutoka kwa Nafi",
+  "riwayaQalun": "Qalun kutoka kwa Nafi",
+  "riwayaReadingOnly": "Warsh na Qalun ni kwa kusoma tu. Alamisho, tafsiri, kusikiliza na usomaji wa mwisho hutumia Hafs.",
+  "riwayaWarshNote": "Imeandikwa kwa nukta za Kimaghribi, kwa hiyo baadhi ya herufi zina nukta tofauti na kawaida.",
+  "ayahSearchTitle": "Tafuta katika aya",
+  "ayahSearchHint": "Andika neno au sehemu ya aya",
+  "ayahSearchIntro": "Andika herufi mbili za Kiarabu au zaidi, bila irabu. Utafutaji hupata tahajia ya msahafu: «الصلاة» hupata «ٱلصَّلَوٰة».",
+  "ayahSearchCount": "Aya zilizopatikana: {}",
+  "ayahSearchInAyahs": "Tafuta «{}» katika aya",
+  "ayahSearchLink": "Au tafuta katika maandishi ya aya",
   "readingSettings": "Mipangilio ya kusoma",
   "backAction": "Rudi",
   "tafsirTitle": "Tafsiri",
@@ -442,5 +454,11 @@
     "few": "Zimebaki siku {} hadi Ramadhani",
     "many": "Zimebaki siku {} hadi Ramadhani",
     "other": "Zimebaki siku {} hadi Ramadhani"
-  }
+  },
+  "goToAyahTitle": "Nenda kwenye aya",
+  "goToAyahSurah": "Sura",
+  "goToAyahNumber": "Namba ya aya",
+  "goToAyahRange": "Kuanzia 1 hadi {}",
+  "goToAyahGo": "Nenda",
+  "classicCancelDownload": "Ghairi upakuaji"
 }

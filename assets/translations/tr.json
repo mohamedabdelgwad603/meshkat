@@ -71,6 +71,18 @@
   "bookmarkRemoved": "Ayet kaydedilenlerden çıkarıldı",
   "showOtherTafsirs": "Diğer tefsirleri göster",
   "bookmarkPage": "Bu ayeti kaydet",
+  "riwayaTitle": "Rivayet",
+  "riwayaHafs": "Âsım'dan Hafs",
+  "riwayaWarsh": "Nâfi'den Verş",
+  "riwayaQalun": "Nâfi'den Kâlûn",
+  "riwayaReadingOnly": "Verş ve Kâlûn yalnızca okuma içindir. Yer imleri, tefsir, dinleme ve son okunan Hafs ile çalışır.",
+  "riwayaWarshNote": "Mağrib noktalamasıyla yazılmıştır; bazı harflerin noktaları alışılandan farklıdır.",
+  "ayahSearchTitle": "Ayetlerde ara",
+  "ayahSearchHint": "Bir kelime veya ayetin bir kısmını yazın",
+  "ayahSearchIntro": "En az iki Arapça harf yazın, harekeye gerek yok. Arama mushaf imlasını bulur: «الصلاة» yazınca «ٱلصَّلَوٰة» bulunur.",
+  "ayahSearchCount": "Bulunan ayet: {}",
+  "ayahSearchInAyahs": "Ayetlerde «{}» ara",
+  "ayahSearchLink": "Ya da ayetlerin metninde ara",
   "readingSettings": "Okuma ayarları",
   "backAction": "Geri",
   "tafsirTitle": "Tefsir",
@@ -442,5 +454,11 @@
     "few": "Ramazan'a {} gün kaldı",
     "many": "Ramazan'a {} gün kaldı",
     "other": "Ramazan'a {} gün kaldı"
-  }
+  },
+  "goToAyahTitle": "Ayete git",
+  "goToAyahSurah": "Sure",
+  "goToAyahNumber": "Ayet numarası",
+  "goToAyahRange": "1 ile {} arası",
+  "goToAyahGo": "Git",
+  "classicCancelDownload": "İndirmeyi iptal et"
 }

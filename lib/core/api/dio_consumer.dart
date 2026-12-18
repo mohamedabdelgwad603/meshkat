@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:mishkat/core/api/api_consumer.dart';
+import 'package:mishkat/core/api/download_cancel_token.dart';
 import 'package:mishkat/core/api/end_points.dart';
 import 'package:mishkat/core/errors/exceptions.dart';
 import 'package:mishkat/core/utills/text_manager.dart';
@@ -52,10 +53,16 @@ class DioConsumer implements ApiConsumer {
 
   // Downloads a remote file to a local path and reports progress from 0 to 1.
   @override
-  Future<void> download(String url, String savePath, {void Function(double progress)? onProgress}) async {
+  Future<void> download(
+    String url,
+    String savePath, {
+    void Function(double progress)? onProgress,
+    DownloadCancelToken? cancelToken,
+  }) async {
     await _guard(() => _dio.download(
           url,
           savePath,
+          cancelToken: cancelToken?.dioToken,
           onReceiveProgress: (received, total) {
             if (total > 0) onProgress?.call(received / total);
           },

@@ -15,7 +15,7 @@ abstract class ClassicDownloadsDataSource {
   // Returns the saved file of a recording, or null when it must stream.
   Future<String?> localFile(ClassicTrackModel track);
 
-  // Downloads a recording and reports progress from 0 to 1.
+  // Downloads a recording, reports progress from 0 to 1 and stops when the params' token is cancelled.
   Future<void> download(ClassicDownloadParams params, {required void Function(double progress) onProgress});
 
   // Removes a saved recording.
@@ -56,13 +56,13 @@ class ClassicDownloadsDataSourceImp implements ClassicDownloadsDataSource {
     return file.existsSync() && file.lengthSync() > 0 ? file.path : null;
   }
 
-  // Downloads into a partial file first so an interrupted download is never played.
+  // Downloads into a partial file first so an interrupted or cancelled download is never played.
   @override
   Future<void> download(ClassicDownloadParams params, {required void Function(double progress) onProgress}) async {
     final path = await _path(params.track);
     final partial = File('$path.part');
     try {
-      await _api.download(params.track.url, partial.path, onProgress: onProgress);
+      await _api.download(params.track.url, partial.path, onProgress: onProgress, cancelToken: params.cancelToken);
       await partial.rename(path);
     } finally {
       if (partial.existsSync()) await partial.delete();

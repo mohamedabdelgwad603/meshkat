@@ -14,6 +14,7 @@ import 'package:mishkat/features/prayer_times/data/models/city_model.dart';
 import 'package:mishkat/features/prayer_times/presentation/cubit/city_search_cubit.dart';
 import 'package:mishkat/features/prayer_times/presentation/cubit/city_search_state.dart';
 import 'package:mishkat/core/utills/app_icons.dart';
+import 'package:mishkat/core/utills/functions/dismiss_keyboard.dart';
 
 // Opens a searchable list of cities and returns the one the user picks.
 Future<CityModel?> showCityPicker(BuildContext context) {
@@ -61,6 +62,7 @@ class CityPickerSheet extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 20.w),
               child: TextField(
+                onTapOutside: dismissKeyboard,
                 onChanged: CitySearchCubit.get(context).search,
                 textInputAction: TextInputAction.search,
                 style: getRegularStyle(context: context, fontSize: 15.sp),

@@ -71,6 +71,18 @@
   "bookmarkRemoved": "经文已从收藏移除",
   "showOtherTafsirs": "查看其他经注",
   "bookmarkPage": "收藏当前经文",
+  "riwayaTitle": "传述",
+  "riwayaHafs": "哈夫斯（传自阿希姆）",
+  "riwayaWarsh": "沃尔什（传自纳菲）",
+  "riwayaQalun": "嘎隆（传自纳菲）",
+  "riwayaReadingOnly": "沃尔什和嘎隆仅供阅读。书签、经注、聆听和上次阅读均使用哈夫斯传述。",
+  "riwayaWarshNote": "采用马格里布点法书写，部分字母的点与常见写法不同。",
+  "ayahSearchTitle": "搜索经文",
+  "ayahSearchHint": "输入一个词或经文的一部分",
+  "ayahSearchIntro": "输入两个或以上阿拉伯字母，无需标音符号。搜索能找到经本写法：输入«الصلاة»可找到«ٱلصَّلَوٰة»。",
+  "ayahSearchCount": "找到的经文：{}",
+  "ayahSearchInAyahs": "在经文中搜索«{}»",
+  "ayahSearchLink": "或在经文内容中搜索",
   "readingSettings": "阅读设置",
   "backAction": "返回",
   "tafsirTitle": "经注",
@@ -442,5 +454,11 @@
     "few": "距离斋月还有 {} 天",
     "many": "距离斋月还有 {} 天",
     "other": "距离斋月还有 {} 天"
-  }
+  },
+  "goToAyahTitle": "跳转到经文",
+  "goToAyahSurah": "章",
+  "goToAyahNumber": "节号",
+  "goToAyahRange": "1 至 {}",
+  "goToAyahGo": "跳转",
+  "classicCancelDownload": "取消下载"
 }

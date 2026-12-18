@@ -33,14 +33,20 @@ class ReaderSuccess extends ReaderState {
   final int currentPageIndex;
   final int? selectedSurah;
   final int? selectedAyah;
+  final int? highlightedSurah;
+  final int? highlightedAyah;
+  final int jumpRequest;
 
-  // Creates the success state.
+  // Creates the success state; jumpRequest grows each time the pager must move to currentPageIndex.
   const ReaderSuccess({
     required this.mushaf,
     required this.initialPageIndex,
     required this.currentPageIndex,
     this.selectedSurah,
     this.selectedAyah,
+    this.highlightedSurah,
+    this.highlightedAyah,
+    this.jumpRequest = 0,
   });
 
   // Returns the page currently shown.
@@ -52,22 +58,38 @@ class ReaderSuccess extends ReaderState {
   // Tells whether an ayah is selected.
   bool get hasSelection => selectedSurah != null && selectedAyah != null;
 
+  // Returns the surah of the ayah to shade on the page: the selected one, or else the one opened from a search.
+  int? get shadedSurah => hasSelection ? selectedSurah : highlightedSurah;
+
+  // Returns the number of the ayah to shade on the page: the selected one, or else the one opened from a search.
+  int? get shadedAyah => hasSelection ? selectedAyah : highlightedAyah;
+
   // Returns the selected ayah, or null when nothing is selected.
   AyahModel? get selectedAyahModel => hasSelection ? mushaf.ayah(selectedSurah!, selectedAyah!) : null;
 
-  // Returns a copy with the given fields replaced; pass clearSelection to deselect.
-  ReaderSuccess copyWith({int? currentPageIndex, int? selectedSurah, int? selectedAyah, bool clearSelection = false}) =>
+  // Returns a copy with the given fields replaced; pass clearSelection to deselect and clearHighlight to drop the shading.
+  ReaderSuccess copyWith({
+    int? currentPageIndex,
+    int? selectedSurah,
+    int? selectedAyah,
+    bool clearSelection = false,
+    bool clearHighlight = false,
+  }) =>
       ReaderSuccess(
         mushaf: mushaf,
         initialPageIndex: initialPageIndex,
         currentPageIndex: currentPageIndex ?? this.currentPageIndex,
         selectedSurah: clearSelection ? null : (selectedSurah ?? this.selectedSurah),
         selectedAyah: clearSelection ? null : (selectedAyah ?? this.selectedAyah),
+        highlightedSurah: clearHighlight ? null : highlightedSurah,
+        highlightedAyah: clearHighlight ? null : highlightedAyah,
+        jumpRequest: jumpRequest,
       );
 
   // Lists the fields used for equality.
   @override
-  List<Object?> get props => [mushaf, currentPageIndex, selectedSurah, selectedAyah];
+  List<Object?> get props =>
+      [mushaf, currentPageIndex, selectedSurah, selectedAyah, highlightedSurah, highlightedAyah, jumpRequest];
 }
 
 // Mushaf failed to load; message is a translation key.

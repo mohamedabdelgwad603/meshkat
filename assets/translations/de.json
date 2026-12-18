@@ -71,6 +71,18 @@
   "bookmarkRemoved": "Vers aus Gespeichert entfernt",
   "showOtherTafsirs": "Andere Tafsire anzeigen",
   "bookmarkPage": "Aktuellen Vers speichern",
+  "riwayaTitle": "Riwaya",
+  "riwayaHafs": "Hafs nach Asim",
+  "riwayaWarsh": "Warsh nach Nafi",
+  "riwayaQalun": "Qalun nach Nafi",
+  "riwayaReadingOnly": "Warsh und Qalun sind nur zum Lesen. Lesezeichen, Tafsir, Anhören und zuletzt gelesen nutzen Hafs.",
+  "riwayaWarshNote": "Mit maghrebinischer Punktierung geschrieben, daher sind manche Buchstaben anders punktiert als gewohnt.",
+  "ayahSearchTitle": "In den Versen suchen",
+  "ayahSearchHint": "Ein Wort oder einen Versteil eingeben",
+  "ayahSearchIntro": "Gib zwei oder mehr arabische Buchstaben ein, ohne Vokalzeichen. Die Suche findet die Mushaf-Schreibung: «الصلاة» findet «ٱلصَّلَوٰة».",
+  "ayahSearchCount": "Gefundene Verse: {}",
+  "ayahSearchInAyahs": "«{}» in den Versen suchen",
+  "ayahSearchLink": "Oder im Text der Verse suchen",
   "readingSettings": "Leseeinstellungen",
   "backAction": "Zurück",
   "tafsirTitle": "Tafsir",
@@ -442,5 +454,11 @@
     "few": "Noch {} Tage bis Ramadan",
     "many": "Noch {} Tage bis Ramadan",
     "other": "Noch {} Tage bis Ramadan"
-  }
+  },
+  "goToAyahTitle": "Zu Vers springen",
+  "goToAyahSurah": "Sure",
+  "goToAyahNumber": "Versnummer",
+  "goToAyahRange": "Von 1 bis {}",
+  "goToAyahGo": "Los",
+  "classicCancelDownload": "Download abbrechen"
 }

@@ -16,7 +16,8 @@ class ReaderScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => getIt<ReaderCubit>()..load(args.surahNumber, initialAyah: args.initialAyah),
+      create: (_) =>
+          getIt<ReaderCubit>()..load(args.surahNumber, initialAyah: args.initialAyah, highlight: args.highlightAyah),
       child: ReaderBody(args: args),
     );
   }

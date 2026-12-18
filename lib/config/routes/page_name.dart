@@ -5,6 +5,7 @@ class PageName {
   static const String splash = '/splash';
   static const String mainLayout = '/';
   static const String reader = '/reader';
+  static const String riwayaReader = '/riwayaReader';
   static const String tafsir = '/tafsir';
   static const String player = '/player';
   static const String credits = '/credits';
@@ -25,4 +26,5 @@ class PageName {
   static const String language = '/language';
   static const String classicRecitations = '/classicRecitations';
   static const String quranRadio = '/quranRadio';
+  static const String ayahSearch = '/ayahSearch';
 }
